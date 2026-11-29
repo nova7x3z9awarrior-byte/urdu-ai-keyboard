@@ -1,0 +1,1260 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Create Android project files
+        run: |
+          mkdir -p app/src/main/java/com/urduai/keyboard app/src/main/res/layout app/src/main/res/xml
+
+          cat << 'EOF' > settings.gradle.kts
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "UrduAIKeyboard"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.7.3" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+          }
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          kotlin.code.style=official
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > app/build.gradle.kts
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
+
+          android {
+              namespace = "com.urduai.keyboard"
+              compileSdk = 35
+
+              defaultConfig {
+                  applicationId = "com.urduai.keyboard"
+                  minSdk = 24
+                  targetSdk = 35
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+
+              buildTypes {
+                  release {
+                      isMinifyEnabled = false
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+
+          dependencies {
+              implementation("androidx.core:core-ktx:1.15.0")
+              implementation("androidx.appcompat:appcompat:1.7.0")
+              implementation("com.google.android.material:material:1.12.0")
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+              <application
+                  android:allowBackup="true"
+                  android:label="Urdu AI Keyboard"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.Material3.Dark.NoActionBar">
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+
+                  <service
+                      android:name=".AiKeyboardService"
+                      android:exported="true"
+                      android:label="Urdu AI Keyboard"
+                      android:permission="android.permission.BIND_INPUT_METHOD">
+                      <intent-filter>
+                          <action android:name="android.view.InputMethod" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.view.im"
+                          android:resource="@xml/method" />
+                  </service>
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/method.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <input-method xmlns:android="http://schemas.android.com/apk/res/android"
+              android:settingsActivity="com.urduai.keyboard.MainActivity">
+              <subtype
+                  android:label="English (Urdu AI)"
+                  android:imeSubtypeLocale="en_US"
+                  android:imeSubtypeMode="keyboard" />
+          </input-method>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_main.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#0B0C10"
+              android:fillViewport="true">
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:padding="20dp">
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Urdu AI Keyboard"
+                      android:textColor="#F4F6FB"
+                      android:textSize="24sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="4dp"
+                      android:layout_marginBottom="20dp"
+                      android:text="Speak Urdu, type refined English in any app."
+                      android:textColor="#8F96A8"
+                      android:textSize="14sp" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Gemini API Key"
+                      android:textColor="#8F96A8"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <EditText
+                      android:id="@+id/etApiKey"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="6dp"
+                      android:background="#15171F"
+                      android:hint="Paste Gemini API Key (AIza...)"
+                      android:inputType="textPassword"
+                      android:paddingHorizontal="14dp"
+                      android:textColor="#F4F6FB"
+                      android:textColorHint="#5F6678"
+                      android:textSize="14sp" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:text="AI Model"
+                      android:textColor="#8F96A8"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <Spinner
+                      android:id="@+id/spModel"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="6dp"
+                      android:background="#15171F"
+                      android:paddingHorizontal="10dp" />
+
+                  <Button
+                      android:id="@+id/btnSaveKey"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="14dp"
+                      android:backgroundTint="#3B82F6"
+                      android:text="Save Settings"
+                      android:textColor="#FFFFFF"
+                      android:textStyle="bold" />
+
+                  <View
+                      android:layout_width="match_parent"
+                      android:layout_height="1dp"
+                      android:layout_marginVertical="20dp"
+                      android:background="#222531" />
+
+                  <Button
+                      android:id="@+id/btnMicPerm"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:backgroundTint="#1B1F2A"
+                      android:text="1. Grant Microphone Permission"
+                      android:textColor="#F4F6FB" />
+
+                  <Button
+                      android:id="@+id/btnEnableKb"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="10dp"
+                      android:backgroundTint="#1B1F2A"
+                      android:text="2. Enable Keyboard in Settings"
+                      android:textColor="#F4F6FB" />
+
+                  <Button
+                      android:id="@+id/btnSelectKb"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="10dp"
+                      android:backgroundTint="#6366F1"
+                      android:text="3. Switch to Urdu AI Keyboard"
+                      android:textColor="#FFFFFF"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="20dp"
+                      android:text="Test Your Keyboard Here"
+                      android:textColor="#8F96A8"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <EditText
+                      android:id="@+id/etTestBox"
+                      android:layout_width="match_parent"
+                      android:layout_height="90dp"
+                      android:layout_marginTop="6dp"
+                      android:background="#15171F"
+                      android:gravity="top|start"
+                      android:hint="Tap here to test your new AI keyboard..."
+                      android:padding="12dp"
+                      android:textColor="#F4F6FB"
+                      android:textColorHint="#5F6678"
+                      android:textSize="15sp" />
+
+              </LinearLayout>
+          </ScrollView>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/keyboard_view.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="#101218"
+              android:orientation="vertical"
+              android:paddingTop="6dp"
+              android:paddingBottom="10dp">
+
+              <LinearLayout
+                  android:id="@+id/aiDrawer"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:background="#161925"
+                  android:orientation="vertical"
+                  android:padding="10dp"
+                  android:visibility="gone">
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+
+                      <TextView
+                          android:id="@+id/tvDrawerStatus"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:text="Urdu to English AI"
+                          android:textColor="#38BDF8"
+                          android:textSize="12sp"
+                          android:textStyle="bold" />
+
+                      <Button
+                          android:id="@+id/btnCloseDrawer"
+                          android:layout_width="34dp"
+                          android:layout_height="30dp"
+                          android:backgroundTint="#252936"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:padding="0dp"
+                          android:text="✕"
+                          android:textColor="#8F96A8"
+                          android:textSize="12sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="6dp"
+                      android:background="#1D2130"
+                      android:orientation="vertical"
+                      android:padding="10dp">
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="1"
+                              android:text="SPOKEN / TYPED URDU"
+                              android:textColor="#8F96A8"
+                              android:textSize="10sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnTranslateNow"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="Translate"
+                              android:textColor="#38BDF8"
+                              android:textSize="11sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tvUrduText"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="3dp"
+                          android:hint="Speak in Urdu or type Roman Urdu below..."
+                          android:maxLines="2"
+                          android:textColor="#E2E8F0"
+                          android:textColorHint="#5F6678"
+                          android:textSize="14sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="6dp"
+                      android:background="#1A2639"
+                      android:orientation="vertical"
+                      android:padding="10dp">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="AI REFINED ENGLISH"
+                          android:textColor="#38BDF8"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:id="@+id/tvEnglishText"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="3dp"
+                          android:hint="Refined English will appear here..."
+                          android:maxLines="3"
+                          android:textColor="#FFFFFF"
+                          android:textColorHint="#64748B"
+                          android:textSize="14sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="8dp"
+                      android:orientation="horizontal">
+
+                      <Button
+                          android:id="@+id/btnToneCasual"
+                          android:layout_width="0dp"
+                          android:layout_height="34dp"
+                          android:layout_marginEnd="4dp"
+                          android:layout_weight="1"
+                          android:backgroundTint="#3B82F6"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:padding="0dp"
+                          android:text="Casual"
+                          android:textAllCaps="false"
+                          android:textColor="#FFFFFF"
+                          android:textSize="11sp" />
+
+                      <Button
+                          android:id="@+id/btnToneWitty"
+                          android:layout_width="0dp"
+                          android:layout_height="34dp"
+                          android:layout_marginEnd="4dp"
+                          android:layout_weight="1"
+                          android:backgroundTint="#252936"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:padding="0dp"
+                          android:text="Witty"
+                          android:textAllCaps="false"
+                          android:textColor="#9CA3AF"
+                          android:textSize="11sp" />
+
+                      <Button
+                          android:id="@+id/btnTonePolite"
+                          android:layout_width="0dp"
+                          android:layout_height="34dp"
+                          android:layout_marginEnd="4dp"
+                          android:layout_weight="1"
+                          android:backgroundTint="#252936"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:padding="0dp"
+                          android:text="Polite"
+                          android:textAllCaps="false"
+                          android:textColor="#9CA3AF"
+                          android:textSize="11sp" />
+
+                      <Button
+                          android:id="@+id/btnToneClean"
+                          android:layout_width="0dp"
+                          android:layout_height="34dp"
+                          android:layout_weight="1"
+                          android:backgroundTint="#252936"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:padding="0dp"
+                          android:text="Clean"
+                          android:textAllCaps="false"
+                          android:textColor="#9CA3AF"
+                          android:textSize="11sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="8dp"
+                      android:orientation="horizontal">
+
+                      <Button
+                          android:id="@+id/btnDrawerVoice"
+                          android:layout_width="0dp"
+                          android:layout_height="38dp"
+                          android:layout_marginEnd="6dp"
+                          android:layout_weight="1"
+                          android:backgroundTint="#252936"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:text="Speak Again"
+                          android:textAllCaps="false"
+                          android:textColor="#F4F6FB"
+                          android:textSize="12sp"
+                          android:textStyle="bold" />
+
+                      <Button
+                          android:id="@+id/btnInsertEnglish"
+                          android:layout_width="0dp"
+                          android:layout_height="38dp"
+                          android:layout_weight="1.3"
+                          android:backgroundTint="#6366F1"
+                          android:insetTop="0dp"
+                          android:insetBottom="0dp"
+                          android:text="Insert Comment ↑"
+                          android:textAllCaps="false"
+                          android:textColor="#FFFFFF"
+                          android:textSize="12sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+              </LinearLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="44dp"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingHorizontal="8dp">
+
+                  <Button
+                      android:id="@+id/btnSettings"
+                      android:layout_width="40dp"
+                      android:layout_height="34dp"
+                      android:backgroundTint="#1B1F2A"
+                      android:insetTop="0dp"
+                      android:insetBottom="0dp"
+                      android:padding="0dp"
+                      android:text="⚙"
+                      android:textColor="#9CA3AF"
+                      android:textSize="15sp" />
+
+                  <Button
+                      android:id="@+id/btnTypeUrdu"
+                      android:layout_width="wrap_content"
+                      android:layout_height="34dp"
+                      android:layout_marginStart="8dp"
+                      android:backgroundTint="#1B1F2A"
+                      android:insetTop="0dp"
+                      android:insetBottom="0dp"
+                      android:paddingHorizontal="12dp"
+                      android:text="Type Urdu"
+                      android:textAllCaps="false"
+                      android:textColor="#F4F6FB"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <View
+                      android:layout_width="0dp"
+                      android:layout_height="1dp"
+                      android:layout_weight="1" />
+
+                  <Button
+                      android:id="@+id/btnSpeakUrdu"
+                      android:layout_width="wrap_content"
+                      android:layout_height="34dp"
+                      android:backgroundTint="#3B82F6"
+                      android:insetTop="0dp"
+                      android:insetBottom="0dp"
+                      android:paddingHorizontal="16dp"
+                      android:text="Speak Urdu"
+                      android:textAllCaps="false"
+                      android:textColor="#FFFFFF"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <LinearLayout
+                  android:id="@+id/keysContainer"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:paddingHorizontal="4dp" />
+
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/urduai/keyboard/GeminiClient.kt
+          package com.urduai.keyboard
+
+          import android.util.Base64
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import java.io.File
+          import java.net.HttpURLConnection
+          import java.net.URL
+
+          data class AiTranslationResult(
+              val urdu: String,
+              val english: String
+          )
+
+          object GeminiClient {
+
+              fun translateAudio(
+                  apiKey: String,
+                  model: String,
+                  tone: String,
+                  audioFile: File
+              ): Result<AiTranslationResult> {
+                  return try {
+                      val base64Audio = Base64.encodeToString(audioFile.readBytes(), Base64.NO_WRAP)
+                      val parts = JSONArray().apply {
+                          put(JSONObject().apply {
+                              put("inlineData", JSONObject().apply {
+                                  put("mimeType", "audio/mp4")
+                                  put("data", base64Audio)
+                              })
+                          })
+                          put(JSONObject().apply {
+                              put("text", "Transcribe this Urdu / mixed Urdu-English speech and refine it into English.")
+                          })
+                      }
+                      executeRequest(apiKey, model, tone, parts)
+                  } catch (e: Exception) {
+                      Result.failure(e)
+                  }
+              }
+
+              fun translateText(
+                  apiKey: String,
+                  model: String,
+                  tone: String,
+                  inputText: String
+              ): Result<AiTranslationResult> {
+                  val parts = JSONArray().apply {
+                      put(JSONObject().apply {
+                          put("text", "User input: \"$inputText\". Provide the Urdu/original text and refined English.")
+                      })
+                  }
+                  return executeRequest(apiKey, model, tone, parts)
+              }
+
+              private fun executeRequest(
+                  apiKey: String,
+                  model: String,
+                  tone: String,
+                  parts: JSONArray
+              ): Result<AiTranslationResult> {
+                  return try {
+                      val toneDesc = when (tone) {
+                          "witty" -> "Clever, punchy, engaging English suitable for social media comments."
+                          "polite" -> "Warm, polite, respectful English."
+                          "clean" -> "Accurate translation with clean, natural English grammar."
+                          else -> "Natural, friendly, conversational English ideal for social media comments."
+                      }
+
+                      val systemPrompt = """
+                          You are an AI Android keyboard assistant.
+                          The user speaks or types in Urdu, Roman Urdu, or mixed Urdu-English.
+                          Return ONLY a valid JSON object with exactly two string fields:
+                          - "urdu": Accurate transcription in Urdu script (or the user's typed text).
+                          - "english": Refined English output using this style: $toneDesc
+                      """.trimIndent()
+
+                      val payload = JSONObject().apply {
+                          put("systemInstruction", JSONObject().apply {
+                              put("parts", JSONArray().put(JSONObject().put("text", systemPrompt)))
+                          })
+                          put("contents", JSONArray().put(JSONObject().put("parts", parts)))
+                          put("generationConfig", JSONObject().apply {
+                              put("temperature", 0.4)
+                              put("responseMimeType", "application/json")
+                          })
+                      }
+
+                      val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
+                      val conn = (url.openConnection() as HttpURLConnection).apply {
+                          requestMethod = "POST"
+                          setRequestProperty("Content-Type", "application/json")
+                          setRequestProperty("x-goog-api-key", apiKey)
+                          doOutput = true
+                          connectTimeout = 15000
+                          readTimeout = 25000
+                      }
+
+                      conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+
+                      val code = conn.responseCode
+                      val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                      val responseText = stream.bufferedReader().use { it.readText() }
+
+                      if (code !in 200..299) {
+                          val errMsg = JSONObject(responseText).optJSONObject("error")?.optString("message")
+                              ?: "HTTP $code"
+                          return Result.failure(Exception(errMsg))
+                      }
+
+                      val rawText = JSONObject(responseText)
+                          .getJSONArray("candidates")
+                          .getJSONObject(0)
+                          .getJSONObject("content")
+                          .getJSONArray("parts")
+                          .getJSONObject(0)
+                          .getString("text")
+                          .replace("```json", "")
+                          .replace("```", "")
+                          .trim()
+
+                      val parsed = JSONObject(rawText)
+                      Result.success(
+                          AiTranslationResult(
+                              urdu = parsed.optString("urdu", ""),
+                              english = parsed.optString("english", "")
+                          )
+                      )
+                  } catch (e: Exception) {
+                      Result.failure(e)
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/urduai/keyboard/MainActivity.kt
+          package com.urduai.keyboard
+
+          import android.Manifest
+          import android.content.Context
+          import android.content.Intent
+          import android.content.pm.PackageManager
+          import android.os.Bundle
+          import android.provider.Settings
+          import android.view.inputmethod.InputMethodManager
+          import android.widget.ArrayAdapter
+          import android.widget.Button
+          import android.widget.EditText
+          import android.widget.Spinner
+          import android.widget.Toast
+          import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.app.ActivityCompat
+          import androidx.core.content.ContextCompat
+
+          class MainActivity : AppCompatActivity() {
+
+              private val models = arrayOf("gemini-3.5-flash-lite", "gemini-4-hydrogen")
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContentView(R.layout.activity_main)
+
+                  val prefs = getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE)
+                  val etApiKey = findViewById<EditText>(R.id.etApiKey)
+                  val spModel = findViewById<Spinner>(R.id.spModel)
+                  val btnSaveKey = findViewById<Button>(R.id.btnSaveKey)
+                  val btnMicPerm = findViewById<Button>(R.id.btnMicPerm)
+                  val btnEnableKb = findViewById<Button>(R.id.btnEnableKb)
+                  val btnSelectKb = findViewById<Button>(R.id.btnSelectKb)
+
+                  etApiKey.setText(prefs.getString("api_key", ""))
+
+                  val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, models)
+                  spModel.adapter = adapter
+                  val savedModel = prefs.getString("model", models[0])
+                  spModel.setSelection(models.indexOf(savedModel).coerceAtLeast(0))
+
+                  btnSaveKey.setOnClickListener {
+                      prefs.edit()
+                          .putString("api_key", etApiKey.text.toString().trim())
+                          .putString("model", models[spModel.selectedItemPosition])
+                          .apply()
+                      Toast.makeText(this, "Settings saved!", Toast.LENGTH_SHORT).show()
+                  }
+
+                  btnMicPerm.setOnClickListener {
+                      if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                          == PackageManager.PERMISSION_GRANTED
+                      ) {
+                          Toast.makeText(this, "Microphone permission already granted!", Toast.LENGTH_SHORT).show()
+                      } else {
+                          ActivityCompat.requestPermissions(
+                              this,
+                              arrayOf(Manifest.permission.RECORD_AUDIO),
+                              101
+                          )
+                      }
+                  }
+
+                  btnEnableKb.setOnClickListener {
+                      startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+                  }
+
+                  btnSelectKb.setOnClickListener {
+                      val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                      imm.showInputMethodPicker()
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/urduai/keyboard/AiKeyboardService.kt
+          package com.urduai.keyboard
+
+          import android.Manifest
+          import android.content.Context
+          import android.content.Intent
+          import android.content.pm.PackageManager
+          import android.content.res.ColorStateList
+          import android.graphics.Color
+          import android.graphics.drawable.GradientDrawable
+          import android.graphics.drawable.StateListDrawable
+          import android.inputmethodservice.InputMethodService
+          import android.media.MediaRecorder
+          import android.os.Build
+          import android.os.Handler
+          import android.os.Looper
+          import android.text.TextUtils
+          import android.util.TypedValue
+          import android.view.Gravity
+          import android.view.HapticFeedbackConstants
+          import android.view.KeyEvent
+          import android.view.View
+          import android.view.inputmethod.EditorInfo
+          import android.widget.Button
+          import android.widget.LinearLayout
+          import android.widget.TextView
+          import androidx.core.content.ContextCompat
+          import java.io.File
+          import java.util.concurrent.Executors
+
+          class AiKeyboardService : InputMethodService() {
+
+              private lateinit var rootView: View
+              private lateinit var aiDrawer: LinearLayout
+              private lateinit var tvDrawerStatus: TextView
+              private lateinit var tvUrduText: TextView
+              private lateinit var tvEnglishText: TextView
+              private lateinit var btnSpeakUrdu: Button
+              private lateinit var btnDrawerVoice: Button
+              private lateinit var btnInsertEnglish: Button
+              private lateinit var keysContainer: LinearLayout
+
+              private lateinit var toneButtons: Map<String, Button>
+
+              private var isShift = false
+              private var isSymbols = false
+              private var isDrawerOpen = false
+              private var isTypingUrduMode = false
+              private var isRecording = false
+              private var selectedTone = "casual"
+
+              private var urduBuffer = StringBuilder()
+              private var refinedEnglish = ""
+
+              private var mediaRecorder: MediaRecorder? = null
+              private var audioFile: File? = null
+              private val executor = Executors.newSingleThreadExecutor()
+              private val mainHandler = Handler(Looper.getMainLooper())
+
+              override fun onCreateInputView(): View {
+                  rootView = layoutInflater.inflate(R.layout.keyboard_view, null)
+
+                  aiDrawer = rootView.findViewById(R.id.aiDrawer)
+                  tvDrawerStatus = rootView.findViewById(R.id.tvDrawerStatus)
+                  tvUrduText = rootView.findViewById(R.id.tvUrduText)
+                  tvEnglishText = rootView.findViewById(R.id.tvEnglishText)
+                  btnSpeakUrdu = rootView.findViewById(R.id.btnSpeakUrdu)
+                  btnDrawerVoice = rootView.findViewById(R.id.btnDrawerVoice)
+                  btnInsertEnglish = rootView.findViewById(R.id.btnInsertEnglish)
+                  keysContainer = rootView.findViewById(R.id.keysContainer)
+
+                  val btnSettings = rootView.findViewById<Button>(R.id.btnSettings)
+                  val btnTypeUrdu = rootView.findViewById<Button>(R.id.btnTypeUrdu)
+                  val btnCloseDrawer = rootView.findViewById<Button>(R.id.btnCloseDrawer)
+                  val btnTranslateNow = rootView.findViewById<TextView>(R.id.btnTranslateNow)
+
+                  toneButtons = mapOf(
+                      "casual" to rootView.findViewById(R.id.btnToneCasual),
+                      "witty" to rootView.findViewById(R.id.btnToneWitty),
+                      "polite" to rootView.findViewById(R.id.btnTonePolite),
+                      "clean" to rootView.findViewById(R.id.btnToneClean)
+                  )
+
+                  btnSettings.setOnClickListener {
+                      val intent = Intent(this, MainActivity::class.java).apply {
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                      }
+                      startActivity(intent)
+                  }
+
+                  btnTypeUrdu.setOnClickListener {
+                      if (isDrawerOpen && isTypingUrduMode && !isRecording) {
+                          closeDrawer()
+                      } else {
+                          openDrawer(typingMode = true)
+                      }
+                  }
+
+                  btnCloseDrawer.setOnClickListener { closeDrawer() }
+
+                  btnTranslateNow.setOnClickListener {
+                      val text = urduBuffer.toString().trim()
+                      if (text.isNotEmpty()) translateText(text)
+                  }
+
+                  btnSpeakUrdu.setOnClickListener { toggleVoiceCapture() }
+                  btnDrawerVoice.setOnClickListener { toggleVoiceCapture() }
+
+                  btnInsertEnglish.setOnClickListener {
+                      if (refinedEnglish.isNotEmpty()) {
+                          currentInputConnection?.commitText(refinedEnglish, 1)
+                          closeDrawer()
+                      }
+                  }
+
+                  toneButtons.forEach { (tone, btn) ->
+                      btn.setOnClickListener {
+                          selectedTone = tone
+                          updateToneStyles()
+                          val text = urduBuffer.toString().trim()
+                          if (text.isNotEmpty()) translateText(text)
+                      }
+                  }
+
+                  renderKeys()
+                  return rootView
+              }
+
+              private fun updateToneStyles() {
+                  toneButtons.forEach { (tone, btn) ->
+                      if (tone == selectedTone) {
+                          btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#3B82F6"))
+                          btn.setTextColor(Color.WHITE)
+                      } else {
+                          btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#252936"))
+                          btn.setTextColor(Color.parseColor("#9CA3AF"))
+                      }
+                  }
+              }
+
+              private fun openDrawer(typingMode: Boolean) {
+                  isDrawerOpen = true
+                  isTypingUrduMode = typingMode
+                  aiDrawer.visibility = View.VISIBLE
+                  rootView.requestLayout()
+                  if (typingMode) {
+                      tvDrawerStatus.text = "Type Roman Urdu below"
+                  }
+              }
+
+              private fun closeDrawer() {
+                  if (isRecording) stopVoiceCapture(processAudio = false)
+                  isDrawerOpen = false
+                  isTypingUrduMode = false
+                  aiDrawer.visibility = View.GONE
+                  rootView.requestLayout()
+              }
+
+              private fun toggleVoiceCapture() {
+                  if (isRecording) stopVoiceCapture(processAudio = true)
+                  else startVoiceCapture()
+              }
+
+              private fun startVoiceCapture() {
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                      != PackageManager.PERMISSION_GRANTED
+                  ) {
+                      openDrawer(typingMode = false)
+                      tvDrawerStatus.text = "Grant Mic permission in App Settings"
+                      return
+                  }
+
+                  if (getApiKey().isEmpty()) {
+                      openDrawer(typingMode = false)
+                      tvDrawerStatus.text = "Tap ⚙ to add Gemini API key"
+                      return
+                  }
+
+                  openDrawer(typingMode = false)
+                  urduBuffer.clear()
+                  refinedEnglish = ""
+                  tvUrduText.text = "Listening in Urdu..."
+                  tvEnglishText.text = "Waiting for speech..."
+
+                  try {
+                      audioFile = File(cacheDir, "urdu_voice.m4a")
+                      mediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                          MediaRecorder(this)
+                      } else {
+                          @Suppress("DEPRECATION")
+                          MediaRecorder()
+                      }.apply {
+                          setAudioSource(MediaRecorder.AudioSource.MIC)
+                          setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                          setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                          setAudioEncodingBitRate(64000)
+                          setAudioSamplingRate(16000)
+                          setOutputFile(audioFile!!.absolutePath)
+                          prepare()
+                          start()
+                      }
+                      isRecording = true
+                      updateVoiceButtons(true)
+                      tvDrawerStatus.text = "Listening... Tap Stop when done"
+                  } catch (e: Exception) {
+                      tvDrawerStatus.text = "Mic error: ${e.message}"
+                  }
+              }
+
+              private fun stopVoiceCapture(processAudio: Boolean) {
+                  isRecording = false
+                  updateVoiceButtons(false)
+
+                  try {
+                      mediaRecorder?.apply {
+                          stop()
+                          release()
+                      }
+                  } catch (_: Exception) {
+                  }
+                  mediaRecorder = null
+
+                  val file = audioFile
+                  if (!processAudio || file == null || !file.exists()) return
+
+                  tvDrawerStatus.text = "Translating with Gemini AI..."
+                  tvUrduText.text = "Transcribing Urdu..."
+                  tvEnglishText.text = "Refining English..."
+
+                  val apiKey = getApiKey()
+                  val model = getModel()
+                  val tone = selectedTone
+
+                  executor.execute {
+                      val result = GeminiClient.translateAudio(apiKey, model, tone, file)
+                      mainHandler.post { handleAiResult(result) }
+                  }
+              }
+
+              private fun translateText(text: String) {
+                  val apiKey = getApiKey()
+                  if (apiKey.isEmpty()) {
+                      tvDrawerStatus.text = "Tap ⚙ to add Gemini API key"
+                      return
+                  }
+
+                  tvDrawerStatus.text = "Refining with Gemini AI..."
+                  val model = getModel()
+                  val tone = selectedTone
+
+                  executor.execute {
+                      val result = GeminiClient.translateText(apiKey, model, tone, text)
+                      mainHandler.post { handleAiResult(result) }
+                  }
+              }
+
+              private fun handleAiResult(result: Result<AiTranslationResult>) {
+                  result.onSuccess { data ->
+                      if (data.urdu.isNotEmpty()) {
+                          urduBuffer.clear()
+                          urduBuffer.append(data.urdu)
+                          tvUrduText.text = data.urdu
+                      }
+                      refinedEnglish = data.english
+                      tvEnglishText.text = refinedEnglish.ifEmpty { "Could not refine." }
+                      tvDrawerStatus.text = "Ready • Tap Insert Comment ↑"
+                  }.onFailure { err ->
+                      tvDrawerStatus.text = "Error: ${err.message}"
+                  }
+              }
+
+              private fun updateVoiceButtons(recording: Boolean) {
+                  val color = if (recording) Color.parseColor("#EF4444") else Color.parseColor("#3B82F6")
+                  btnSpeakUrdu.backgroundTintList = ColorStateList.valueOf(color)
+                  btnSpeakUrdu.text = if (recording) "Stop" else "Speak Urdu"
+
+                  val drawerColor = if (recording) Color.parseColor("#EF4444") else Color.parseColor("#252936")
+                  btnDrawerVoice.backgroundTintList = ColorStateList.valueOf(drawerColor)
+                  btnDrawerVoice.text = if (recording) "Stop" else "Speak Again"
+              }
+
+              private fun getApiKey(): String =
+                  getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE).getString("api_key", "") ?: ""
+
+              private fun getModel(): String =
+                  getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE).getString("model", "gemini-3.5-flash-lite")
+                      ?: "gemini-3.5-flash-lite"
+
+              private val alphaRows = listOf(
+                  listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
+                  listOf("a", "s", "d", "f", "g", "h", "j", "k", "l"),
+                  listOf("SHIFT", "z", "x", "c", "v", "b", "n", "m", "BACK"),
+                  listOf("SYM", ",", "SPACE", ".", "ENTER")
+              )
+
+              private val symRows = listOf(
+                  listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+                  listOf("@", "#", "$", "_", "&", "-", "+", "(", ")"),
+                  listOf("ABC", "*", "\"", "'", ":", ";", "!", "?", "BACK"),
+                  listOf("ABC", ",", "SPACE", ".", "ENTER")
+              )
+
+              private fun renderKeys() {
+                  keysContainer.removeAllViews()
+                  val rows = if (isSymbols) symRows else alphaRows
+
+                  rows.forEachIndexed { rowIndex, rowKeys ->
+                      val rowLayout = LinearLayout(this).apply {
+                          orientation = LinearLayout.HORIZONTAL
+                          layoutParams = LinearLayout.LayoutParams(
+                              LinearLayout.LayoutParams.MATCH_PARENT,
+                              dp(44)
+                          ).apply {
+                              topMargin = dp(5)
+                          }
+                          if (rowIndex == 1 && !isSymbols) {
+                              setPadding(dp(16), 0, dp(16), 0)
+                          }
+                      }
+
+                      rowKeys.forEach { keyVal ->
+                          val weight = when (keyVal) {
+                              "SHIFT", "BACK", "SYM", "ABC" -> 1.45f
+                              "ENTER" -> 1.65f
+                              "SPACE" -> 4.5f
+                              else -> 1.0f
+                          }
+
+                          val isSpecial = keyVal in listOf("SHIFT", "BACK", "SYM", "ABC")
+                          val bgNormal = when {
+                              keyVal == "ENTER" -> Color.parseColor("#3B82F6")
+                              keyVal == "SHIFT" && isShift -> Color.parseColor("#3B82F6")
+                              isSpecial -> Color.parseColor("#1B1F2A")
+                              else -> Color.parseColor("#252936")
+                          }
+
+                          val label = when (keyVal) {
+                              "SHIFT" -> "⇧"
+                              "BACK" -> "⌫"
+                              "SYM" -> "?123"
+                              "ABC" -> "ABC"
+                              "SPACE" -> "English · Urdu AI"
+                              "ENTER" -> "↵"
+                              else -> if (!isSymbols && isShift) keyVal.uppercase() else keyVal
+                          }
+
+                          val btn = TextView(this).apply {
+                              text = label
+                              gravity = Gravity.CENTER
+                              setTextColor(
+                                  if (keyVal == "SPACE") Color.parseColor("#8F96A8") else Color.parseColor("#F4F6FB")
+                              )
+                              setTextSize(
+                                  TypedValue.COMPLEX_UNIT_SP,
+                                  if (keyVal == "SPACE" || keyVal == "SYM" || keyVal == "ABC") 12f else 17f
+                              )
+                              background = createKeyBackground(bgNormal, keyVal == "SPACE" || keyVal == "ENTER")
+                              layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
+                                  marginStart = dp(2)
+                                  marginEnd = dp(2)
+                              }
+                              setOnClickListener {
+                                  it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                                  handleKeyPress(keyVal)
+                              }
+                          }
+                          rowLayout.addView(btn)
+                      }
+                      keysContainer.addView(rowLayout)
+                  }
+              }
+
+              private fun handleKeyPress(keyVal: String) {
+                  when (keyVal) {
+                      "SHIFT" -> {
+                          isShift = !isShift
+                          renderKeys()
+                      }
+                      "SYM", "ABC" -> {
+                          isSymbols = !isSymbols
+                          renderKeys()
+                      }
+                      "BACK" -> {
+                          if (isDrawerOpen && isTypingUrduMode) {
+                              if (urduBuffer.isNotEmpty()) {
+                                  urduBuffer.deleteCharAt(urduBuffer.length - 1)
+                                  tvUrduText.text = urduBuffer.toString()
+                              }
+                          } else {
+                              val ic = currentInputConnection ?: return
+                              val selected = ic.getSelectedText(0)
+                              if (TextUtils.isEmpty(selected)) {
+                                  ic.deleteSurroundingText(1, 0)
+                              } else {
+                                  ic.commitText("", 1)
+                              }
+                          }
+                      }
+                      "ENTER" -> {
+                          if (isDrawerOpen && isTypingUrduMode) {
+                              val text = urduBuffer.toString().trim()
+                              if (text.isNotEmpty()) translateText(text)
+                          } else {
+                              val ic = currentInputConnection ?: return
+                              val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
+                                  ?: EditorInfo.IME_ACTION_NONE
+                              if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
+                                  ic.performEditorAction(action)
+                              } else {
+                                  ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+                                  ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+                              }
+                          }
+                      }
+                      else -> {
+                          val out = if (keyVal == "SPACE") " "
+                          else if (!isSymbols && isShift) keyVal.uppercase()
+                          else keyVal
+
+                          if (isDrawerOpen && isTypingUrduMode) {
+                              urduBuffer.append(out)
+                              tvUrduText.text = urduBuffer.toString()
+                          } else {
+                              currentInputConnection?.commitText(out, 1)
+                          }
+
+                          if (keyVal != "SPACE" && isShift && !isSymbols) {
+                              isShift = false
+                              renderKeys()
+                          }
+                      }
+                  }
+              }
+
+              private fun createKeyBackground(normalColor: Int, pill: Boolean): StateListDrawable {
+                  val radius = dp(if (pill) 22 else 8).toFloat()
+                  val normal = GradientDrawable().apply {
+                      setColor(normalColor)
+                      cornerRadius = radius
+                  }
+                  val pressed = GradientDrawable().apply {
+                      setColor(Color.parseColor("#3B4256"))
+                      cornerRadius = radius
+                  }
+                  return StateListDrawable().apply {
+                      addState(intArrayOf(android.R.attr.state_pressed), pressed)
+                      addState(intArrayOf(), normal)
+                  }
+              }
+
+              private fun dp(value: Int): Int =
+                  TypedValue.applyDimension(
+                      TypedValue.COMPLEX_UNIT_DIP,
+                      value.toFloat(),
+                      resources.displayMetrics
+                  ).toInt()
+          }
+          EOF
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: urdu-ai-keyboard-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
