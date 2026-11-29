@@ -63,8 +63,8 @@ jobs:
                   applicationId = "com.urduai.keyboard"
                   minSdk = 24
                   targetSdk = 35
-                  versionCode = 4
-                  versionName = "3.1"
+                  versionCode = 5
+                  versionName = "3.2"
               }
 
               buildTypes {
@@ -100,6 +100,8 @@ jobs:
 
               <application
                   android:allowBackup="true"
+                  android:icon="@drawable/ic_launcher"
+                  android:roundIcon="@drawable/ic_launcher"
                   android:label="Urdu AI Keyboard"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.Material3.Dark.NoActionBar">
@@ -157,6 +159,39 @@ jobs:
           </paths>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path
+                  android:fillColor="#0A0E1E"
+                  android:pathData="M24,6h60c9.94,0 18,8.06 18,18v60c0,9.94 -8.06,18 -18,18H24c-9.94,0 -18,-8.06 -18,-18V24C6,14.06 14.06,6 24,6z" />
+              <path
+                  android:fillColor="#1E2952"
+                  android:pathData="M24,10h60c7.73,0 14,6.27 14,14v60c0,7.73 -6.27,14 -14,14H24c-7.73,0 -14,-6.27 -14,-14V24C10,16.27 16.27,10 24,10z"
+                  android:strokeColor="#4F46E5"
+                  android:strokeWidth="2" />
+              <path
+                  android:fillColor="#2563EB"
+                  android:pathData="M22,38h64c3.31,0 6,2.69 6,6v34c0,3.31 -2.69,6 -6,6H22c-3.31,0 -6,-2.69 -6,-6V44C16,40.69 18.69,38 22,38z" />
+              <path
+                  android:fillColor="#11162B"
+                  android:pathData="M24,42h60c2.21,0 4,1.79 4,4v30c0,2.21 -1.79,4 -4,4H24c-2.21,0 -4,-1.79 -4,-4V46C20,43.79 21.79,42 24,42z" />
+              <path
+                  android:fillColor="#E2E8F0"
+                  android:pathData="M26,48h9v7h-9zM38,48h9v7h-9zM50,48h9v7h-9zM62,48h9v7h-9zM74,48h8v7h-8zM29,58h9v7h-9zM41,58h9v7h-9zM53,58h9v7h-9zM65,58h9v7h-9zM36,68h36v6H36z" />
+              <path
+                  android:fillColor="#38BDF8"
+                  android:pathData="M54,16l3.2,9.8L67,29l-9.8,3.2L54,42l-3.2,-9.8L41,29l9.8,-3.2z" />
+              <path
+                  android:fillColor="#A855F7"
+                  android:pathData="M75,20l1.6,4.4L81,26l-4.4,1.6L75,32l-1.6,-4.4L69,26l4.4,-1.6z" />
+          </vector>
+          EOF
+
           cat << 'EOF' > app/src/main/res/drawable/bg_voice_bar.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
@@ -186,7 +221,7 @@ jobs:
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
               <solid android:color="#121626" />
               <stroke android:width="1dp" android:color="#6D28D9" />
-              <corners android:radius="16dp" />
+              <corners android:radius="15dp" />
           </shape>
           EOF
 
@@ -292,8 +327,8 @@ jobs:
           cat << 'EOF' > app/src/main/res/drawable/ic_swap.xml
           <?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="13dp"
-              android:height="13dp"
+              android:width="12dp"
+              android:height="12dp"
               android:viewportWidth="24"
               android:viewportHeight="24">
               <path
@@ -305,8 +340,8 @@ jobs:
           cat << 'EOF' > app/src/main/res/drawable/ic_chevron_down.xml
           <?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="12dp"
-              android:height="12dp"
+              android:width="11dp"
+              android:height="11dp"
               android:viewportWidth="24"
               android:viewportHeight="24">
               <path
@@ -325,6 +360,19 @@ jobs:
               <path
                   android:fillColor="#E2E8F0"
                   android:pathData="M19,2h-4.18C14.4,0.84 13.3,0 12,0c-1.3,0 -2.4,0.84 -2.82,2H5c-1.1,0 -2,0.9 -2,2v16c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zM12,2c0.55,0 1,0.45 1,1s-0.45,1 -1,1 -1,-0.45 -1,-1 0.45,-1 1,-1zM19,20H5V4h2v3h10V4h2v16zM8,11h8v2H8v-2zM8,15h6v2H8v-2z" />
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_back.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="#E2E8F0"
+                  android:pathData="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" />
           </vector>
           EOF
 
@@ -444,437 +492,465 @@ jobs:
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:orientation="vertical"
-                  android:padding="20dp">
+                  android:padding="18dp">
 
-                  <TextView
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:text="Urdu AI Keyboard"
-                      android:textColor="#F8FAFC"
-                      android:textSize="24sp"
-                      android:textStyle="bold" />
-
-                  <TextView
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="4dp"
-                      android:layout_marginBottom="16dp"
-                      android:text="Voice Translate, Write to Translate, AI Writer, AI Refine &amp; Smart Typing"
-                      android:textColor="#94A3B8"
-                      android:textSize="13sp" />
-
-                  <TextView
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:text="Gemini API Key"
-                      android:textColor="#94A3B8"
-                      android:textSize="12sp"
-                      android:textStyle="bold" />
-
-                  <EditText
-                      android:id="@+id/etApiKey"
+                  <!-- Hero Header with App Logo -->
+                  <LinearLayout
                       android:layout_width="match_parent"
-                      android:layout_height="44dp"
-                      android:layout_marginTop="4dp"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingBottom="14dp">
+
+                      <ImageView
+                          android:layout_width="56dp"
+                          android:layout_height="56dp"
+                          android:src="@drawable/ic_launcher" />
+
+                      <LinearLayout
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="14dp"
+                          android:layout_weight="1"
+                          android:orientation="vertical">
+
+                          <TextView
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="Urdu AI Keyboard"
+                              android:textColor="#F8FAFC"
+                              android:textSize="21sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/tvSetupSummary"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginTop="2dp"
+                              android:text="Complete the steps below to start typing"
+                              android:textColor="#94A3B8"
+                              android:textSize="12.5sp" />
+                      </LinearLayout>
+                  </LinearLayout>
+
+                  <!-- Quick Setup Checklist Card -->
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
                       android:background="#121626"
-                      android:hint="Paste Gemini API Key (AIza...)"
-                      android:inputType="textPassword"
-                      android:paddingHorizontal="12dp"
-                      android:textColor="#F8FAFC"
-                      android:textColorHint="#64748B"
-                      android:textSize="14sp" />
+                      android:orientation="vertical"
+                      android:padding="14dp">
 
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="10dp"
-                      android:orientation="horizontal">
-
-                      <LinearLayout
-                          android:layout_width="0dp"
+                      <TextView
+                          android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
+                          android:text="QUICK SETUP"
+                          android:textColor="#60A5FA"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
 
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="AI Model"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spModel"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-
-                      <LinearLayout
-                          android:layout_width="0dp"
+                      <TextView
+                          android:id="@+id/tvStatusChecklist"
+                          android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:layout_marginStart="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="Keyboard Theme"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spTheme"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-                  </LinearLayout>
-
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="10dp"
-                      android:orientation="horizontal">
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="AI Output Language"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spOutputLang"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginStart="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="Translation Style"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spStyle"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-                  </LinearLayout>
-
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="10dp"
-                      android:orientation="horizontal">
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="Keyboard Height"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spHeight"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginStart="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="One-Handed Mode"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spOneHanded"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-                  </LinearLayout>
-
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="10dp"
-                      android:orientation="horizontal">
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="Vibration Strength"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spVibration"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-
-                      <LinearLayout
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginStart="6dp"
-                          android:layout_weight="1"
-                          android:orientation="vertical">
-
-                          <TextView
-                              android:layout_width="wrap_content"
-                              android:layout_height="wrap_content"
-                              android:text="Long-Press Delay"
-                              android:textColor="#94A3B8"
-                              android:textSize="11sp"
-                              android:textStyle="bold" />
-
-                          <Spinner
-                              android:id="@+id/spLongPress"
-                              android:layout_width="match_parent"
-                              android:layout_height="44dp"
-                              android:layout_marginTop="4dp"
-                              android:background="#121626" />
-                      </LinearLayout>
-                  </LinearLayout>
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swNumberRow"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:layout_marginTop="8dp"
-                      android:text="Dedicated Number Row"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swHints"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Number &amp; Symbol Key Hints"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swBorders"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Key Borders"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swHaptic"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Haptic Vibration"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swSound"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Key Click Sound"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swSuggestions"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Smart Suggestions &amp; Autocorrect"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swAutoCap"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Auto-Capitalization"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swDoubleSpace"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Double-Space Period (.)"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <androidx.appcompat.widget.SwitchCompat
-                      android:id="@+id/swLearnWords"
-                      android:layout_width="match_parent"
-                      android:layout_height="40dp"
-                      android:text="Learn Typed Words Locally"
-                      android:textColor="#E2E8F0"
-                      android:textSize="13sp" />
-
-                  <TextView
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="12dp"
-                      android:text="Personal Dictionary &amp; Shortcuts"
-                      android:textColor="#94A3B8"
-                      android:textSize="12sp"
-                      android:textStyle="bold" />
-
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="6dp"
-                      android:orientation="horizontal">
-
-                      <EditText
-                          android:id="@+id/etShortcutKey"
-                          android:layout_width="0dp"
-                          android:layout_height="42dp"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="0.9"
-                          android:background="#121626"
-                          android:hint="omw"
-                          android:paddingHorizontal="10dp"
-                          android:textColor="#F8FAFC"
-                          android:textColorHint="#64748B"
-                          android:textSize="13sp" />
-
-                      <EditText
-                          android:id="@+id/etShortcutVal"
-                          android:layout_width="0dp"
-                          android:layout_height="42dp"
-                          android:layout_marginEnd="6dp"
-                          android:layout_weight="1.5"
-                          android:background="#121626"
-                          android:hint="On my way!"
-                          android:paddingHorizontal="10dp"
-                          android:textColor="#F8FAFC"
-                          android:textColorHint="#64748B"
+                          android:layout_marginTop="6dp"
+                          android:layout_marginBottom="10dp"
+                          android:lineSpacingExtra="4dp"
+                          android:textColor="#CBD5E1"
                           android:textSize="13sp" />
 
                       <Button
-                          android:id="@+id/btnAddShortcut"
-                          android:layout_width="wrap_content"
+                          android:id="@+id/btnMicPerm"
+                          android:layout_width="match_parent"
                           android:layout_height="42dp"
-                          android:backgroundTint="#1E293B"
-                          android:text="Add"
+                          android:backgroundTint="#1E243B"
+                          android:text="1. Grant Microphone Permission"
                           android:textColor="#F8FAFC"
+                          android:textSize="13sp" />
+
+                      <Button
+                          android:id="@+id/btnEnableKb"
+                          android:layout_width="match_parent"
+                          android:layout_height="42dp"
+                          android:layout_marginTop="6dp"
+                          android:backgroundTint="#1E243B"
+                          android:text="2. Enable Keyboard in Android Settings"
+                          android:textColor="#F8FAFC"
+                          android:textSize="13sp" />
+
+                      <Button
+                          android:id="@+id/btnSelectKb"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="6dp"
+                          android:backgroundTint="#7C3AED"
+                          android:text="3. Switch Active Keyboard"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <!-- Gemini AI Configuration Card -->
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:background="#121626"
+                      android:orientation="vertical"
+                      android:padding="14dp">
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="1"
+                              android:text="GEMINI AI SETTINGS"
+                              android:textColor="#60A5FA"
+                              android:textSize="11sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnGetApiKey"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="Get Free Key ↗"
+                              android:textColor="#38BDF8"
+                              android:textSize="12sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <EditText
+                          android:id="@+id/etApiKey"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="8dp"
+                          android:background="#0B0E1A"
+                          android:hint="Paste Gemini API Key (AIza...)"
+                          android:inputType="textPassword"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#F8FAFC"
+                          android:textColorHint="#64748B"
+                          android:textSize="14sp" />
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="10dp"
+                          android:orientation="horizontal">
+
+                          <LinearLayout
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="1"
+                              android:orientation="vertical">
+
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="AI Model"
+                                  android:textColor="#94A3B8"
+                                  android:textSize="11sp" />
+
+                              <Spinner
+                                  android:id="@+id/spModel"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="42dp"
+                                  android:layout_marginTop="4dp"
+                                  android:background="#0B0E1A" />
+                          </LinearLayout>
+
+                          <LinearLayout
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="6dp"
+                              android:layout_weight="1"
+                              android:orientation="vertical">
+
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="AI Output Language"
+                                  android:textColor="#94A3B8"
+                                  android:textSize="11sp" />
+
+                              <Spinner
+                                  android:id="@+id/spOutputLang"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="42dp"
+                                  android:layout_marginTop="4dp"
+                                  android:background="#0B0E1A" />
+                          </LinearLayout>
+                      </LinearLayout>
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="10dp"
+                          android:orientation="horizontal">
+
+                          <LinearLayout
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="1"
+                              android:orientation="vertical">
+
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="Translation Style"
+                                  android:textColor="#94A3B8"
+                                  android:textSize="11sp" />
+
+                              <Spinner
+                                  android:id="@+id/spStyle"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="42dp"
+                                  android:layout_marginTop="4dp"
+                                  android:background="#0B0E1A" />
+                          </LinearLayout>
+
+                          <LinearLayout
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="6dp"
+                              android:layout_weight="1"
+                              android:orientation="vertical">
+
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="Theme"
+                                  android:textColor="#94A3B8"
+                                  android:textSize="11sp" />
+
+                              <Spinner
+                                  android:id="@+id/spTheme"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="42dp"
+                                  android:layout_marginTop="4dp"
+                                  android:background="#0B0E1A" />
+                          </LinearLayout>
+                      </LinearLayout>
+
+                      <Button
+                          android:id="@+id/btnSaveKey"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="12dp"
+                          android:backgroundTint="#2563EB"
+                          android:text="Save AI &amp; Keyboard Settings"
+                          android:textColor="#FFFFFF"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <!-- Keyboard Preferences Card -->
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:background="#121626"
+                      android:orientation="vertical"
+                      android:padding="14dp">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="TYPING &amp; LAYOUT PREFERENCES"
+                          android:textColor="#60A5FA"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="8dp"
+                          android:orientation="horizontal">
+
+                          <Spinner
+                              android:id="@+id/spHeight"
+                              android:layout_width="0dp"
+                              android:layout_height="42dp"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="1"
+                              android:background="#0B0E1A" />
+
+                          <Spinner
+                              android:id="@+id/spOneHanded"
+                              android:layout_width="0dp"
+                              android:layout_height="42dp"
+                              android:layout_marginStart="6dp"
+                              android:layout_weight="1"
+                              android:background="#0B0E1A" />
+                      </LinearLayout>
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="8dp"
+                          android:orientation="horizontal">
+
+                          <Spinner
+                              android:id="@+id/spVibration"
+                              android:layout_width="0dp"
+                              android:layout_height="42dp"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="1"
+                              android:background="#0B0E1A" />
+
+                          <Spinner
+                              android:id="@+id/spLongPress"
+                              android:layout_width="0dp"
+                              android:layout_height="42dp"
+                              android:layout_marginStart="6dp"
+                              android:layout_weight="1"
+                              android:background="#0B0E1A" />
+                      </LinearLayout>
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swNumberRow"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:layout_marginTop="8dp"
+                          android:text="Dedicated Number Row"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swHints"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Number &amp; Symbol Key Hints"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swBorders"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Key Borders"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swHaptic"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Haptic Vibration"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swSound"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Key Click Sound"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swSuggestions"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Smart Suggestions &amp; Autocorrect"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swAutoCap"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Auto-Capitalization"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swDoubleSpace"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Double-Space Period (.)"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <androidx.appcompat.widget.SwitchCompat
+                          android:id="@+id/swLearnWords"
+                          android:layout_width="match_parent"
+                          android:layout_height="38dp"
+                          android:text="Learn Typed Words Locally (Private)"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="10dp"
+                          android:text="Personal Shortcuts"
+                          android:textColor="#94A3B8"
+                          android:textSize="12sp"
+                          android:textStyle="bold" />
+
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="6dp"
+                          android:orientation="horizontal">
+
+                          <EditText
+                              android:id="@+id/etShortcutKey"
+                              android:layout_width="0dp"
+                              android:layout_height="40dp"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="0.9"
+                              android:background="#0B0E1A"
+                              android:hint="omw"
+                              android:paddingHorizontal="10dp"
+                              android:textColor="#F8FAFC"
+                              android:textColorHint="#64748B"
+                              android:textSize="13sp" />
+
+                          <EditText
+                              android:id="@+id/etShortcutVal"
+                              android:layout_width="0dp"
+                              android:layout_height="40dp"
+                              android:layout_marginEnd="6dp"
+                              android:layout_weight="1.5"
+                              android:background="#0B0E1A"
+                              android:hint="On my way!"
+                              android:paddingHorizontal="10dp"
+                              android:textColor="#F8FAFC"
+                              android:textColorHint="#64748B"
+                              android:textSize="13sp" />
+
+                          <Button
+                              android:id="@+id/btnAddShortcut"
+                              android:layout_width="wrap_content"
+                              android:layout_height="40dp"
+                              android:backgroundTint="#1E293B"
+                              android:text="Add"
+                              android:textColor="#F8FAFC"
+                              android:textSize="12sp" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tvShortcutsList"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="6dp"
+                          android:textColor="#64748B"
                           android:textSize="12sp" />
                   </LinearLayout>
 
-                  <TextView
-                      android:id="@+id/tvShortcutsList"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="6dp"
-                      android:textColor="#64748B"
-                      android:textSize="12sp" />
-
-                  <Button
-                      android:id="@+id/btnSaveKey"
-                      android:layout_width="match_parent"
-                      android:layout_height="46dp"
-                      android:layout_marginTop="12dp"
-                      android:backgroundTint="#2563EB"
-                      android:text="Save Settings"
-                      android:textColor="#FFFFFF"
-                      android:textStyle="bold" />
-
-                  <View
-                      android:layout_width="match_parent"
-                      android:layout_height="1dp"
-                      android:layout_marginVertical="14dp"
-                      android:background="#1E2438" />
-
-                  <Button
-                      android:id="@+id/btnMicPerm"
-                      android:layout_width="match_parent"
-                      android:layout_height="44dp"
-                      android:backgroundTint="#161A2B"
-                      android:text="1. Grant Microphone Permission"
-                      android:textColor="#F8FAFC" />
-
-                  <Button
-                      android:id="@+id/btnEnableKb"
-                      android:layout_width="match_parent"
-                      android:layout_height="44dp"
-                      android:layout_marginTop="8dp"
-                      android:backgroundTint="#161A2B"
-                      android:text="2. Enable Keyboard in Settings"
-                      android:textColor="#F8FAFC" />
-
-                  <Button
-                      android:id="@+id/btnSelectKb"
-                      android:layout_width="match_parent"
-                      android:layout_height="44dp"
-                      android:layout_marginTop="8dp"
-                      android:backgroundTint="#7C3AED"
-                      android:text="3. Switch to Urdu AI Keyboard"
-                      android:textColor="#FFFFFF"
-                      android:textStyle="bold" />
-
+                  <!-- Test Box -->
                   <EditText
                       android:id="@+id/etTestBox"
                       android:layout_width="match_parent"
-                      android:layout_height="84dp"
+                      android:layout_height="88dp"
                       android:layout_marginTop="14dp"
                       android:background="#121626"
                       android:gravity="top|start"
@@ -894,17 +970,21 @@ jobs:
               android:id="@+id/rootFrame"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-              android:background="#080A12">
+              android:background="#080A12"
+              android:focusable="false"
+              android:focusableInTouchMode="false">
 
               <LinearLayout
                   android:id="@+id/mainKbColumn"
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
+                  android:focusable="false"
+                  android:focusableInTouchMode="false"
                   android:orientation="vertical"
                   android:paddingTop="6dp"
                   android:paddingBottom="8dp">
 
-                  <!-- COMPACT AI VOICE / WRITE-TO-TRANSLATE / REFINE BAR (HIDDEN BY DEFAULT) -->
+                  <!-- COMPACT AI VOICE / WRITE-TO-TRANSLATE / AI WRITING TOOLBAR (HIDDEN BY DEFAULT) -->
                   <LinearLayout
                       android:id="@+id/voiceBar"
                       android:layout_width="match_parent"
@@ -943,6 +1023,22 @@ jobs:
                           android:textColor="#E2E8F0"
                           android:textSize="13sp"
                           android:textStyle="italic" />
+
+                      <!-- Built-in Mic Icon inside AI Writing Toolbar -->
+                      <FrameLayout
+                          android:id="@+id/btnAiWriteToolbarMic"
+                          android:layout_width="30dp"
+                          android:layout_height="30dp"
+                          android:layout_marginEnd="6dp"
+                          android:background="@drawable/bg_ai_icon_active"
+                          android:visibility="gone">
+
+                          <ImageView
+                              android:layout_width="15dp"
+                              android:layout_height="15dp"
+                              android:layout_gravity="center"
+                              android:src="@drawable/ic_mic" />
+                      </FrameLayout>
 
                       <TextView
                           android:id="@+id/btnGoWriteTranslate"
@@ -985,43 +1081,42 @@ jobs:
                       </FrameLayout>
                   </LinearLayout>
 
-                  <!-- TOP CONTROL ROW: Smaller Urdu Dropdown | Clipboard | 4 Compact AI Icon Buttons -->
+                  <!-- TOP CONTROL ROW: Compact Language Toggle (ا ب ج / E / RU) | Clipboard | 4 AI Icons -->
                   <LinearLayout
                       android:id="@+id/controlRow"
                       android:layout_width="match_parent"
-                      android:layout_height="40dp"
+                      android:layout_height="38dp"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
                       android:paddingHorizontal="8dp">
 
-                      <!-- Compact Urdu Selector Pill -->
                       <LinearLayout
                           android:id="@+id/btnLangSelector"
                           android:layout_width="wrap_content"
-                          android:layout_height="30dp"
+                          android:layout_height="28dp"
                           android:background="@drawable/bg_lang_pill"
                           android:gravity="center_vertical"
                           android:orientation="horizontal"
                           android:paddingHorizontal="8dp">
 
                           <ImageView
-                              android:layout_width="13dp"
-                              android:layout_height="13dp"
+                              android:layout_width="12dp"
+                              android:layout_height="12dp"
                               android:src="@drawable/ic_swap" />
 
                           <TextView
                               android:id="@+id/tvLangLabel"
                               android:layout_width="wrap_content"
                               android:layout_height="wrap_content"
-                              android:layout_marginHorizontal="4dp"
-                              android:text="Urdu"
+                              android:layout_marginHorizontal="5dp"
+                              android:text="ا ب ج"
                               android:textColor="#F8FAFC"
-                              android:textSize="11.5sp"
+                              android:textSize="11sp"
                               android:textStyle="bold" />
 
                           <ImageView
-                              android:layout_width="11dp"
-                              android:layout_height="11dp"
+                              android:layout_width="10dp"
+                              android:layout_height="10dp"
                               android:src="@drawable/ic_chevron_down" />
                       </LinearLayout>
 
@@ -1033,7 +1128,7 @@ jobs:
                       <FrameLayout
                           android:id="@+id/btnClipboard"
                           android:layout_width="32dp"
-                          android:layout_height="32dp"
+                          android:layout_height="30dp"
                           android:background="@drawable/bg_control_icon">
 
                           <ImageView
@@ -1048,79 +1143,74 @@ jobs:
                           android:layout_height="1dp"
                           android:layout_weight="1" />
 
-                      <!-- 4 Compact Icon-Only AI Controls -->
                       <LinearLayout
                           android:layout_width="wrap_content"
-                          android:layout_height="32dp"
+                          android:layout_height="30dp"
                           android:gravity="center_vertical"
                           android:orientation="horizontal">
 
-                          <!-- A. Voice to Translate -->
                           <FrameLayout
                               android:id="@+id/btnVoiceTranslate"
                               android:layout_width="32dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="5dp"
                               android:background="@drawable/bg_ai_icon_active">
 
                               <ImageView
-                                  android:layout_width="16dp"
-                                  android:layout_height="16dp"
+                                  android:layout_width="15dp"
+                                  android:layout_height="15dp"
                                   android:layout_gravity="center"
                                   android:src="@drawable/ic_mic" />
                           </FrameLayout>
 
-                          <!-- B. Write to Translate -->
                           <FrameLayout
                               android:id="@+id/btnWriteTranslate"
                               android:layout_width="32dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="5dp"
                               android:background="@drawable/bg_control_icon">
 
                               <ImageView
-                                  android:layout_width="16dp"
-                                  android:layout_height="16dp"
+                                  android:layout_width="15dp"
+                                  android:layout_height="15dp"
                                   android:layout_gravity="center"
                                   android:src="@drawable/ic_translate" />
                           </FrameLayout>
 
-                          <!-- C. AI Write for Me -->
                           <FrameLayout
                               android:id="@+id/btnAiWrite"
                               android:layout_width="32dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="5dp"
                               android:background="@drawable/bg_control_icon">
 
                               <ImageView
-                                  android:layout_width="16dp"
-                                  android:layout_height="16dp"
+                                  android:layout_width="15dp"
+                                  android:layout_height="15dp"
                                   android:layout_gravity="center"
                                   android:src="@drawable/ic_ai_write" />
                           </FrameLayout>
 
-                          <!-- D. AI Refine Existing Text -->
                           <FrameLayout
                               android:id="@+id/btnAiRefine"
                               android:layout_width="32dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:background="@drawable/bg_control_icon">
 
                               <ImageView
-                                  android:layout_width="16dp"
-                                  android:layout_height="16dp"
+                                  android:layout_width="15dp"
+                                  android:layout_height="15dp"
                                   android:layout_gravity="center"
                                   android:src="@drawable/ic_refine" />
                           </FrameLayout>
                       </LinearLayout>
                   </LinearLayout>
 
-                  <!-- WORD SUGGESTION STRIP (REPLACES CONTROL ROW WHILE TYPING A WORD) -->
+                  <!-- WORD SUGGESTION STRIP -->
                   <LinearLayout
                       android:id="@+id/suggestionRow"
                       android:layout_width="match_parent"
-                      android:layout_height="40dp"
+                      android:layout_height="38dp"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
                       android:paddingHorizontal="8dp"
@@ -1129,7 +1219,7 @@ jobs:
                       <TextView
                           android:id="@+id/tvSug1"
                           android:layout_width="0dp"
-                          android:layout_height="30dp"
+                          android:layout_height="28dp"
                           android:layout_marginEnd="4dp"
                           android:layout_weight="1"
                           android:background="@drawable/bg_control_icon"
@@ -1141,7 +1231,7 @@ jobs:
                       <TextView
                           android:id="@+id/tvSug2"
                           android:layout_width="0dp"
-                          android:layout_height="30dp"
+                          android:layout_height="28dp"
                           android:layout_marginHorizontal="4dp"
                           android:layout_weight="1"
                           android:background="@drawable/bg_control_icon"
@@ -1154,7 +1244,7 @@ jobs:
                       <TextView
                           android:id="@+id/tvSug3"
                           android:layout_width="0dp"
-                          android:layout_height="30dp"
+                          android:layout_height="28dp"
                           android:layout_marginStart="4dp"
                           android:layout_weight="1"
                           android:background="@drawable/bg_control_icon"
@@ -1164,85 +1254,85 @@ jobs:
                           android:textSize="13sp" />
                   </LinearLayout>
 
-                  <!-- CLIPBOARD + COMPACT TEXT EDITING TOOLBAR PANEL -->
+                  <!-- CLIPBOARD PANEL -->
                   <LinearLayout
                       android:id="@+id/clipboardPanel"
                       android:layout_width="match_parent"
-                      android:layout_height="220dp"
+                      android:layout_height="226dp"
                       android:layout_marginTop="4dp"
                       android:orientation="vertical"
                       android:paddingHorizontal="8dp"
                       android:visibility="gone">
 
+                      <!-- Top Clipboard Header with Visible Back Arrow -->
                       <LinearLayout
+                          android:id="@+id/clipNormalHeader"
                           android:layout_width="match_parent"
-                          android:layout_height="30dp"
+                          android:layout_height="32dp"
                           android:gravity="center_vertical"
                           android:orientation="horizontal">
 
+                          <FrameLayout
+                              android:id="@+id/btnCloseClipboard"
+                              android:layout_width="32dp"
+                              android:layout_height="28dp"
+                              android:layout_marginEnd="6dp"
+                              android:background="@drawable/bg_control_icon">
+
+                              <ImageView
+                                  android:layout_width="16dp"
+                                  android:layout_height="16dp"
+                                  android:layout_gravity="center"
+                                  android:src="@drawable/ic_back" />
+                          </FrameLayout>
+
+                          <TextView
+                              android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_weight="1"
+                              android:text="Clipboard (Last 10)"
+                              android:textColor="#E2E8F0"
+                              android:textSize="12sp"
+                              android:textStyle="bold" />
+
                           <TextView
                               android:id="@+id/btnEditUndo"
-                              android:layout_width="0dp"
+                              android:layout_width="42dp"
                               android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
-                              android:layout_weight="1"
+                              android:layout_marginEnd="4dp"
                               android:background="@drawable/bg_control_icon"
                               android:gravity="center"
                               android:text="Undo"
                               android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
+                              android:textSize="10.5sp" />
 
                           <TextView
                               android:id="@+id/btnEditRedo"
-                              android:layout_width="0dp"
+                              android:layout_width="42dp"
                               android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
-                              android:layout_weight="1"
+                              android:layout_marginEnd="4dp"
                               android:background="@drawable/bg_control_icon"
                               android:gravity="center"
                               android:text="Redo"
                               android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
-
-                          <TextView
-                              android:id="@+id/btnEditLeft"
-                              android:layout_width="32dp"
-                              android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
-                              android:background="@drawable/bg_control_icon"
-                              android:gravity="center"
-                              android:text="◀"
-                              android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
-
-                          <TextView
-                              android:id="@+id/btnEditRight"
-                              android:layout_width="32dp"
-                              android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
-                              android:background="@drawable/bg_control_icon"
-                              android:gravity="center"
-                              android:text="▶"
-                              android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
+                              android:textSize="10.5sp" />
 
                           <TextView
                               android:id="@+id/btnClearClip"
                               android:layout_width="wrap_content"
                               android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
+                              android:layout_marginEnd="4dp"
                               android:background="@drawable/bg_control_icon"
                               android:gravity="center"
                               android:paddingHorizontal="8dp"
                               android:text="Clear"
                               android:textColor="#F87171"
-                              android:textSize="11sp" />
+                              android:textSize="10.5sp" />
 
                           <FrameLayout
                               android:id="@+id/btnOpenAppSettings"
                               android:layout_width="28dp"
                               android:layout_height="26dp"
-                              android:layout_marginEnd="3dp"
                               android:background="@drawable/bg_control_icon">
 
                               <ImageView
@@ -1251,81 +1341,184 @@ jobs:
                                   android:layout_gravity="center"
                                   android:src="@drawable/ic_settings" />
                           </FrameLayout>
-
-                          <FrameLayout
-                              android:id="@+id/btnCloseClipboard"
-                              android:layout_width="28dp"
-                              android:layout_height="26dp"
-                              android:background="@drawable/bg_control_icon">
-
-                              <ImageView
-                                  android:layout_width="13dp"
-                                  android:layout_height="13dp"
-                                  android:layout_gravity="center"
-                                  android:src="@drawable/ic_close" />
-                          </FrameLayout>
                       </LinearLayout>
 
+                      <!-- Inline Clipboard Item Editor Bar (Visible when Edit tapped) -->
                       <LinearLayout
+                          android:id="@+id/clipEditBar"
                           android:layout_width="match_parent"
-                          android:layout_height="30dp"
-                          android:layout_marginTop="3dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="4dp"
+                          android:background="@drawable/bg_voice_bar"
                           android:gravity="center_vertical"
-                          android:orientation="horizontal">
+                          android:orientation="horizontal"
+                          android:padding="6dp"
+                          android:visibility="gone">
 
                           <TextView
-                              android:id="@+id/btnEditSelectAll"
+                              android:id="@+id/tvClipEditDraft"
                               android:layout_width="0dp"
+                              android:layout_height="wrap_content"
+                              android:layout_marginHorizontal="6dp"
+                              android:layout_weight="1"
+                              android:maxLines="2"
+                              android:textColor="#F8FAFC"
+                              android:textSize="12.5sp" />
+
+                          <TextView
+                              android:id="@+id/btnClipEditSave"
+                              android:layout_width="wrap_content"
                               android:layout_height="26dp"
                               android:layout_marginEnd="4dp"
-                              android:layout_weight="1"
-                              android:background="@drawable/bg_control_icon"
+                              android:background="@drawable/bg_ai_icon_active"
                               android:gravity="center"
-                              android:text="Select All"
-                              android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
+                              android:paddingHorizontal="10dp"
+                              android:text="Save"
+                              android:textColor="#FFFFFF"
+                              android:textSize="11sp"
+                              android:textStyle="bold" />
 
                           <TextView
-                              android:id="@+id/btnEditCopy"
-                              android:layout_width="0dp"
+                              android:id="@+id/btnClipEditCancel"
+                              android:layout_width="wrap_content"
                               android:layout_height="26dp"
-                              android:layout_marginEnd="4dp"
-                              android:layout_weight="1"
                               android:background="@drawable/bg_control_icon"
                               android:gravity="center"
-                              android:text="Copy"
-                              android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
-
-                          <TextView
-                              android:id="@+id/btnEditCut"
-                              android:layout_width="0dp"
-                              android:layout_height="26dp"
-                              android:layout_marginEnd="4dp"
-                              android:layout_weight="1"
-                              android:background="@drawable/bg_control_icon"
-                              android:gravity="center"
-                              android:text="Cut"
-                              android:textColor="#CBD5E1"
-                              android:textSize="11sp" />
-
-                          <TextView
-                              android:id="@+id/btnEditPaste"
-                              android:layout_width="0dp"
-                              android:layout_height="26dp"
-                              android:layout_weight="1"
-                              android:background="@drawable/bg_control_icon"
-                              android:gravity="center"
-                              android:text="Paste"
+                              android:paddingHorizontal="8dp"
+                              android:text="Cancel"
                               android:textColor="#CBD5E1"
                               android:textSize="11sp" />
                       </LinearLayout>
 
-                      <ScrollView
+                      <!-- Inline Full-Text Reader Card (Visible when Read tapped) -->
+                      <LinearLayout
+                          android:id="@+id/clipReadCard"
                           android:layout_width="match_parent"
                           android:layout_height="0dp"
                           android:layout_marginTop="6dp"
-                          android:layout_weight="1">
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_control_icon"
+                          android:orientation="vertical"
+                          android:padding="10dp"
+                          android:visibility="gone">
+
+                          <ScrollView
+                              android:layout_width="match_parent"
+                              android:layout_height="0dp"
+                              android:layout_weight="1"
+                              android:focusable="false">
+
+                              <TextView
+                                  android:id="@+id/tvClipReadFull"
+                                  android:layout_width="match_parent"
+                                  android:layout_height="wrap_content"
+                                  android:lineSpacingExtra="3dp"
+                                  android:textColor="#F8FAFC"
+                                  android:textSize="13.5sp" />
+                          </ScrollView>
+
+                          <LinearLayout
+                              android:layout_width="match_parent"
+                              android:layout_height="32dp"
+                              android:layout_marginTop="6dp"
+                              android:gravity="end|center_vertical"
+                              android:orientation="horizontal">
+
+                              <TextView
+                                  android:id="@+id/btnClipSpeakAloud"
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="28dp"
+                                  android:layout_marginEnd="8dp"
+                                  android:background="@drawable/bg_ai_icon_active"
+                                  android:gravity="center"
+                                  android:paddingHorizontal="12dp"
+                                  android:text="Read Aloud"
+                                  android:textColor="#FFFFFF"
+                                  android:textSize="11.5sp"
+                                  android:textStyle="bold" />
+
+                              <TextView
+                                  android:id="@+id/btnClipReadClose"
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="28dp"
+                                  android:background="@drawable/bg_control_icon"
+                                  android:gravity="center"
+                                  android:paddingHorizontal="12dp"
+                                  android:text="Done"
+                                  android:textColor="#CBD5E1"
+                                  android:textSize="11.5sp" />
+                          </LinearLayout>
+                      </LinearLayout>
+
+                      <!-- Long-Press Context Options (Paste, Pin, Edit, Read) -->
+                      <LinearLayout
+                          android:id="@+id/clipLongPressMenu"
+                          android:layout_width="match_parent"
+                          android:layout_height="36dp"
+                          android:layout_marginTop="4dp"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal"
+                          android:visibility="gone">
+
+                          <TextView
+                              android:id="@+id/btnMenuPaste"
+                              android:layout_width="0dp"
+                              android:layout_height="30dp"
+                              android:layout_marginEnd="4dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_ai_icon_active"
+                              android:gravity="center"
+                              android:text="Paste"
+                              android:textColor="#FFFFFF"
+                              android:textSize="11.5sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnMenuPin"
+                              android:layout_width="0dp"
+                              android:layout_height="30dp"
+                              android:layout_marginEnd="4dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_control_icon"
+                              android:gravity="center"
+                              android:text="Pin"
+                              android:textColor="#E2E8F0"
+                              android:textSize="11.5sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnMenuEdit"
+                              android:layout_width="0dp"
+                              android:layout_height="30dp"
+                              android:layout_marginEnd="4dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_control_icon"
+                              android:gravity="center"
+                              android:text="Edit"
+                              android:textColor="#E2E8F0"
+                              android:textSize="11.5sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnMenuRead"
+                              android:layout_width="0dp"
+                              android:layout_height="30dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_control_icon"
+                              android:gravity="center"
+                              android:text="Read"
+                              android:textColor="#E2E8F0"
+                              android:textSize="11.5sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <ScrollView
+                          android:id="@+id/clipListScroll"
+                          android:layout_width="match_parent"
+                          android:layout_height="0dp"
+                          android:layout_marginTop="4dp"
+                          android:layout_weight="1"
+                          android:focusable="false">
 
                           <LinearLayout
                               android:id="@+id/clipboardListContainer"
@@ -1333,6 +1526,55 @@ jobs:
                               android:layout_height="wrap_content"
                               android:orientation="vertical" />
                       </ScrollView>
+
+                      <!-- ONLY 3 OPTIONS AT BOTTOM WHEN AN ITEM IS SELECTED (NOTHING ELSE BELOW) -->
+                      <LinearLayout
+                          android:id="@+id/clipBottomThreeBar"
+                          android:layout_width="match_parent"
+                          android:layout_height="36dp"
+                          android:layout_marginTop="4dp"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal"
+                          android:visibility="gone">
+
+                          <TextView
+                              android:id="@+id/btnBottomPaste"
+                              android:layout_width="0dp"
+                              android:layout_height="32dp"
+                              android:layout_marginEnd="5dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_ai_icon_active"
+                              android:gravity="center"
+                              android:text="Paste"
+                              android:textColor="#FFFFFF"
+                              android:textSize="12sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnBottomPin"
+                              android:layout_width="0dp"
+                              android:layout_height="32dp"
+                              android:layout_marginEnd="5dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_control_icon"
+                              android:gravity="center"
+                              android:text="Pin"
+                              android:textColor="#E2E8F0"
+                              android:textSize="12sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/btnBottomDelete"
+                              android:layout_width="0dp"
+                              android:layout_height="32dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_control_icon"
+                              android:gravity="center"
+                              android:text="Delete"
+                              android:textColor="#F87171"
+                              android:textSize="12sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
                   </LinearLayout>
 
                   <!-- EMOJI & PNG STICKERS PANEL -->
@@ -1400,7 +1642,8 @@ jobs:
                       <ScrollView
                           android:layout_width="match_parent"
                           android:layout_height="150dp"
-                          android:layout_marginTop="4dp">
+                          android:layout_marginTop="4dp"
+                          android:focusable="false">
 
                           <LinearLayout
                               android:id="@+id/emojiGridContainer"
@@ -1416,19 +1659,21 @@ jobs:
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:layout_marginTop="4dp"
+                      android:focusable="false"
+                      android:focusableInTouchMode="false"
                       android:orientation="vertical"
                       android:paddingHorizontal="4dp" />
 
               </LinearLayout>
 
-              <!-- IN-LAYOUT LANGUAGE DROPDOWN (English / Roman Urdu) -->
+              <!-- LANGUAGE DROPDOWN: ا ب ج (Urdu), E (English), RU (Roman Urdu) -->
               <LinearLayout
                   android:id="@+id/langDropdown"
-                  android:layout_width="164dp"
+                  android:layout_width="154dp"
                   android:layout_height="wrap_content"
                   android:layout_gravity="top|start"
                   android:layout_marginStart="8dp"
-                  android:layout_marginTop="44dp"
+                  android:layout_marginTop="42dp"
                   android:background="@drawable/bg_control_icon"
                   android:elevation="12dp"
                   android:orientation="vertical"
@@ -1436,13 +1681,14 @@ jobs:
                   android:visibility="gone">
 
                   <TextView
+                      android:id="@+id/optUrduDefault"
                       android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:paddingHorizontal="8dp"
-                      android:paddingBottom="4dp"
-                      android:text="Translate / Output:"
-                      android:textColor="#94A3B8"
-                      android:textSize="11sp"
+                      android:layout_height="34dp"
+                      android:gravity="center_vertical"
+                      android:paddingHorizontal="10dp"
+                      android:text="ا ب ج  Urdu"
+                      android:textColor="#F8FAFC"
+                      android:textSize="13sp"
                       android:textStyle="bold" />
 
                   <TextView
@@ -1451,8 +1697,8 @@ jobs:
                       android:layout_height="34dp"
                       android:gravity="center_vertical"
                       android:paddingHorizontal="10dp"
-                      android:text="English"
-                      android:textColor="#F8FAFC"
+                      android:text="E  English"
+                      android:textColor="#E2E8F0"
                       android:textSize="13sp"
                       android:textStyle="bold" />
 
@@ -1462,24 +1708,24 @@ jobs:
                       android:layout_height="34dp"
                       android:gravity="center_vertical"
                       android:paddingHorizontal="10dp"
-                      android:text="Roman Urdu"
+                      android:text="RU  Roman Urdu"
                       android:textColor="#E2E8F0"
                       android:textSize="13sp"
                       android:textStyle="bold" />
               </LinearLayout>
 
-              <!-- IN-LAYOUT LONG-PRESS ALTERNATE CHARACTERS POPUP -->
+              <!-- SLIDE-TO-SELECT LONG-PRESS PUNCTUATION / ALTERNATE POPUP -->
               <LinearLayout
                   android:id="@+id/longPressPopup"
                   android:layout_width="wrap_content"
-                  android:layout_height="42dp"
-                  android:layout_gravity="top|center_horizontal"
-                  android:layout_marginTop="6dp"
+                  android:layout_height="44dp"
+                  android:layout_gravity="top|start"
+                  android:layout_marginTop="4dp"
                   android:background="@drawable/bg_lang_pill"
-                  android:elevation="14dp"
+                  android:elevation="16dp"
                   android:gravity="center"
                   android:orientation="horizontal"
-                  android:paddingHorizontal="8dp"
+                  android:paddingHorizontal="6dp"
                   android:visibility="gone" />
 
           </FrameLayout>
@@ -1522,10 +1768,9 @@ jobs:
                               })
                           })
                           put(JSONObject().apply {
-                              put("text", "Listen carefully to the Urdu / mixed Urdu-English speech and translate accurately.")
+                              put("text", "Listen carefully to the Urdu / English speech and convert it accurately.")
                           })
                       }
-                      val toneDesc = toneDescription(tone)
                       val targetInstruction = if (outputLanguage == "roman_urdu") {
                           "Convert the spoken Urdu (including slang and mixed Urdu-English) into clean, natural Roman Urdu using Latin letters."
                       } else {
@@ -1534,15 +1779,17 @@ jobs:
                       val systemPrompt = """
                           You are a fast AI keyboard voice translator.
                           $targetInstruction
-                          Style: $toneDesc
+                          Style: ${toneDescription(tone)}
                           If the audio has no clear speech or is silent, return empty strings for both fields.
                           Return ONLY a valid JSON object with two string fields:
-                          - "urdu": Recognized spoken Urdu text.
+                          - "urdu": Recognized spoken speech text.
                           - "outputText": Final ready-to-insert text in the requested target language.
                       """.trimIndent()
                       executeRequest(apiKey, model, systemPrompt, parts)
                   } catch (e: Exception) {
                       Result.failure(e)
+                  } finally {
+                      try { audioFile.delete() } catch (_: Exception) {}
                   }
               }
 
@@ -1551,18 +1798,17 @@ jobs:
                   model: String,
                   outputLanguage: String,
                   tone: String,
-                  typedUrdu: String
+                  typedInput: String
               ): Result<AiTranslationResult> {
                   return try {
-                      if (typedUrdu.isBlank()) {
+                      if (typedInput.isBlank()) {
                           return Result.failure(Exception("Type something first"))
                       }
                       val parts = JSONArray().apply {
                           put(JSONObject().apply {
-                              put("text", "Translate this Roman Urdu / Urdu text: \"$typedUrdu\"")
+                              put("text", "Translate this Roman Urdu / Urdu text: \"$typedInput\"")
                           })
                       }
-                      val toneDesc = toneDescription(tone)
                       val targetInstruction = if (outputLanguage == "roman_urdu") {
                           "Refine and normalize the input into clean, natural Roman Urdu using Latin letters."
                       } else {
@@ -1571,7 +1817,7 @@ jobs:
                       val systemPrompt = """
                           You are a fast AI keyboard text translator.
                           $targetInstruction
-                          Style: $toneDesc
+                          Style: ${toneDescription(tone)}
                           Return ONLY a valid JSON object with two string fields:
                           - "urdu": The original input text.
                           - "outputText": Final ready-to-insert translated text.
@@ -1602,19 +1848,52 @@ jobs:
                               })
                           })
                           put(JSONObject().apply {
-                              put("text", "Listen to the user's Urdu voice instruction and write the complete requested content.")
+                              put("text", "Understand this Urdu or English voice instruction and write the complete requested content.")
                           })
                       }
                       val langName = if (outputLanguage == "roman_urdu") "Roman Urdu" else "English"
                       val systemPrompt = """
                           You are an AI writing assistant inside a mobile keyboard.
-                          The user will speak instructions in Urdu (or mixed Urdu-English) asking you to write something such as an email, WhatsApp message, business message, formal letter, social media caption, or reply.
-                          Generate the COMPLETE, ready-to-send content in $langName matching the user's requested format and tone (${toneDescription(tone)}).
-                          Do not include meta commentary like "Here is your email:". Only output the actual written content in "outputText".
-                          If the audio has no clear instruction, return empty strings.
+                          Understand voice instructions in either Urdu or English (including mixed Urdu-English).
+                          Generate the COMPLETE, ready-to-send content in $langName matching the requested format (email, WhatsApp message, business letter, caption, reply) and style (${toneDescription(tone)}).
+                          Do not include meta commentary. Put ONLY the actual written content in "outputText".
                           Return ONLY a valid JSON object with two string fields:
-                          - "urdu": Short summary of the user's spoken instruction.
-                          - "outputText": The complete generated writing ready to insert into the app.
+                          - "urdu": Short summary of the instruction.
+                          - "outputText": The complete generated writing ready to insert.
+                      """.trimIndent()
+                      executeRequest(apiKey, model, systemPrompt, parts)
+                  } catch (e: Exception) {
+                      Result.failure(e)
+                  } finally {
+                      try { audioFile.delete() } catch (_: Exception) {}
+                  }
+              }
+
+              fun aiWriteFromText(
+                  apiKey: String,
+                  model: String,
+                  outputLanguage: String,
+                  tone: String,
+                  instruction: String
+              ): Result<AiTranslationResult> {
+                  return try {
+                      if (instruction.isBlank()) {
+                          return Result.failure(Exception("Type or speak an instruction first"))
+                      }
+                      val parts = JSONArray().apply {
+                          put(JSONObject().apply {
+                              put("text", "Write based on this Urdu/English instruction: \"$instruction\"")
+                          })
+                      }
+                      val langName = if (outputLanguage == "roman_urdu") "Roman Urdu" else "English"
+                      val systemPrompt = """
+                          You are an AI writing assistant inside a mobile keyboard.
+                          Understand instructions written in either Urdu, Roman Urdu, or English.
+                          Generate the COMPLETE, ready-to-send content in $langName matching the requested format (email, WhatsApp message, business message, formal letter, caption, reply) and style (${toneDescription(tone)}).
+                          Do not include meta commentary. Put ONLY the actual written content in "outputText".
+                          Return ONLY a valid JSON object with two string fields:
+                          - "urdu": The instruction.
+                          - "outputText": The complete generated writing ready to insert.
                       """.trimIndent()
                       executeRequest(apiKey, model, systemPrompt, parts)
                   } catch (e: Exception) {
@@ -1641,9 +1920,8 @@ jobs:
                       val langName = if (outputLanguage == "roman_urdu") "Roman Urdu" else "English"
                       val systemPrompt = """
                           You are an AI text refiner inside a mobile keyboard.
-                          The user already wrote a draft (in English, Roman Urdu, Urdu, or mixed language).
-                          Improve its grammar, clarity, flow, spelling, and punctuation, outputting a polished version in $langName with this style: ${toneDescription(tone)}.
-                          Preserve the user's original intent and meaning. Do not add explanations or quotes.
+                          Improve grammar, clarity, flow, spelling, and punctuation of the draft, outputting a polished version in $langName with style: ${toneDescription(tone)}.
+                          Preserve the user's original intent and meaning. Do not add explanations.
                           Return ONLY a valid JSON object with two string fields:
                           - "urdu": Original draft text.
                           - "outputText": The polished, ready-to-use refined text.
@@ -2020,6 +2298,7 @@ jobs:
           import android.content.Context
           import android.content.Intent
           import android.content.pm.PackageManager
+          import android.net.Uri
           import android.os.Bundle
           import android.provider.Settings
           import android.view.inputmethod.InputMethodManager
@@ -2039,8 +2318,8 @@ jobs:
               private val models = arrayOf("gemini-3.5-flash-lite", "gemini-4-hydrogen")
               private val themes = arrayOf("dark", "light")
               private val themeLabels = arrayOf("Dark Blue-Purple", "Light Minimal")
-              private val outputLangLabels = arrayOf("English", "Roman Urdu")
-              private val outputLangValues = arrayOf("english", "roman_urdu")
+              private val outputLangLabels = arrayOf("Urdu (ا ب ج)", "English (E)", "Roman Urdu (RU)")
+              private val outputLangValues = arrayOf("urdu_default", "english", "roman_urdu")
               private val styleLabels = arrayOf("Casual", "Witty", "Polite", "Clean")
               private val styleValues = arrayOf("casual", "witty", "polite", "clean")
               private val heightLabels = arrayOf("Compact", "Normal", "Tall")
@@ -2052,12 +2331,19 @@ jobs:
               private val longPressLabels = arrayOf("Short (280ms)", "Normal (450ms)", "Long (650ms)")
               private val longPressValues = arrayOf("280", "450", "650")
 
+              private lateinit var tvSetupSummary: TextView
+              private lateinit var tvStatusChecklist: TextView
+
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
                   setContentView(R.layout.activity_main)
 
                   val prefs = getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE)
+                  tvSetupSummary = findViewById(R.id.tvSetupSummary)
+                  tvStatusChecklist = findViewById(R.id.tvStatusChecklist)
+
                   val etApiKey = findViewById<EditText>(R.id.etApiKey)
+                  val btnGetApiKey = findViewById<TextView>(R.id.btnGetApiKey)
                   val spModel = findViewById<Spinner>(R.id.spModel)
                   val spTheme = findViewById<Spinner>(R.id.spTheme)
                   val spOutputLang = findViewById<Spinner>(R.id.spOutputLang)
@@ -2089,9 +2375,13 @@ jobs:
 
                   etApiKey.setText(prefs.getString("api_key", ""))
 
+                  btnGetApiKey.setOnClickListener {
+                      startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey")))
+                  }
+
                   bindSpinner(spModel, models, models, prefs.getString("model", "gemini-3.5-flash-lite"))
                   bindSpinner(spTheme, themeLabels, themes, prefs.getString("kb_theme", "dark"))
-                  bindSpinner(spOutputLang, outputLangLabels, outputLangValues, prefs.getString("output_lang", "english"))
+                  bindSpinner(spOutputLang, outputLangLabels, outputLangValues, prefs.getString("output_lang", "urdu_default"))
                   bindSpinner(spStyle, styleLabels, styleValues, prefs.getString("tone", "casual"))
                   bindSpinner(spHeight, heightLabels, heightValues, prefs.getString("kb_height", "normal"))
                   bindSpinner(spOneHanded, oneHandLabels, oneHandValues, prefs.getString("one_handed", "off"))
@@ -2107,6 +2397,17 @@ jobs:
                   swAutoCap.isChecked = prefs.getBoolean("auto_cap", true)
                   swDoubleSpace.isChecked = prefs.getBoolean("double_space_period", true)
                   swLearnWords.isChecked = prefs.getBoolean("learn_words", true)
+
+                  // Auto-save switches immediately for user-friendly experience
+                  swNumberRow.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("number_row", v).apply() }
+                  swHints.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("symbol_hints", v).apply() }
+                  swBorders.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("key_borders", v).apply() }
+                  swHaptic.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("haptic_enabled", v).apply() }
+                  swSound.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("sound_enabled", v).apply() }
+                  swSuggestions.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("suggestions_enabled", v).apply() }
+                  swAutoCap.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("auto_cap", v).apply() }
+                  swDoubleSpace.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("double_space_period", v).apply() }
+                  swLearnWords.setOnCheckedChangeListener { _, v -> prefs.edit().putBoolean("learn_words", v).apply() }
 
                   fun refreshShortcutsText() {
                       val map = DictionaryManager.loadShortcuts(prefs)
@@ -2136,17 +2437,9 @@ jobs:
                           .putString("one_handed", oneHandValues[spOneHanded.selectedItemPosition])
                           .putString("vib_strength", vibValues[spVibration.selectedItemPosition])
                           .putString("long_press_ms", longPressValues[spLongPress.selectedItemPosition])
-                          .putBoolean("number_row", swNumberRow.isChecked)
-                          .putBoolean("symbol_hints", swHints.isChecked)
-                          .putBoolean("key_borders", swBorders.isChecked)
-                          .putBoolean("haptic_enabled", swHaptic.isChecked)
-                          .putBoolean("sound_enabled", swSound.isChecked)
-                          .putBoolean("suggestions_enabled", swSuggestions.isChecked)
-                          .putBoolean("auto_cap", swAutoCap.isChecked)
-                          .putBoolean("double_space_period", swDoubleSpace.isChecked)
-                          .putBoolean("learn_words", swLearnWords.isChecked)
                           .apply()
                       Toast.makeText(this, "Settings saved!", Toast.LENGTH_SHORT).show()
+                      refreshSetupStatus()
                   }
 
                   btnMicPerm.setOnClickListener {
@@ -2166,6 +2459,43 @@ jobs:
                   btnSelectKb.setOnClickListener {
                       val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
                       imm.showInputMethodPicker()
+                  }
+              }
+
+              override fun onResume() {
+                  super.onResume()
+                  refreshSetupStatus()
+              }
+
+              override fun onWindowFocusChanged(hasFocus: Boolean) {
+                  super.onWindowFocusChanged(hasFocus)
+                  if (hasFocus) refreshSetupStatus()
+              }
+
+              private fun refreshSetupStatus() {
+                  val prefs = getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE)
+                  val hasKey = (prefs.getString("api_key", "") ?: "").isNotBlank()
+                  val hasMic = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+                  val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                  val isEnabled = imm.enabledInputMethodList.any { it.packageName == packageName }
+                  val defaultIme = try {
+                      Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD) ?: ""
+                  } catch (_: Exception) {
+                      ""
+                  }
+                  val isSelected = defaultIme.contains(packageName)
+
+                  tvStatusChecklist.text = buildString {
+                      append(if (hasMic) "✅ Microphone Permission Ready\n" else "⚠️ Microphone Permission Needed (Tap Step 1)\n")
+                      append(if (isEnabled) "✅ Keyboard Enabled in Settings\n" else "⚠️ Keyboard Not Enabled Yet (Tap Step 2)\n")
+                      append(if (isSelected) "✅ Selected as Active Keyboard\n" else "⚠️ Not Active Yet (Tap Step 3)\n")
+                      append(if (hasKey) "✅ Gemini API Key Saved" else "⚠️ Add Gemini API Key Below")
+                  }
+
+                  tvSetupSummary.text = if (hasMic && isEnabled && isSelected && hasKey) {
+                      "Everything is ready! Tap the test box below."
+                  } else {
+                      "Complete the quick steps below to start typing"
                   }
               }
 
@@ -2207,6 +2537,7 @@ jobs:
           import android.os.VibrationEffect
           import android.os.Vibrator
           import android.os.VibratorManager
+          import android.speech.tts.TextToSpeech
           import android.text.InputType
           import android.text.TextUtils
           import android.util.TypedValue
@@ -2217,10 +2548,12 @@ jobs:
           import android.view.View
           import android.view.ViewConfiguration
           import android.view.inputmethod.EditorInfo
+          import android.view.inputmethod.InputConnection
           import android.view.inputmethod.InputMethodManager
           import android.widget.FrameLayout
           import android.widget.ImageView
           import android.widget.LinearLayout
+          import android.widget.ScrollView
           import android.widget.TextView
           import androidx.core.content.ContextCompat
           import androidx.core.content.FileProvider
@@ -2231,6 +2564,7 @@ jobs:
           import org.json.JSONObject
           import java.io.File
           import java.io.FileOutputStream
+          import java.util.Locale
           import java.util.concurrent.Executors
           import kotlin.math.abs
 
@@ -2247,6 +2581,7 @@ jobs:
               private lateinit var voiceMicRing: FrameLayout
               private lateinit var ivVoiceBarIcon: ImageView
               private lateinit var tvVoiceStatus: TextView
+              private lateinit var btnAiWriteToolbarMic: FrameLayout
               private lateinit var btnGoWriteTranslate: TextView
               private lateinit var btnStopVoice: TextView
               private lateinit var btnCancelVoice: FrameLayout
@@ -2266,12 +2601,25 @@ jobs:
               private lateinit var tvSug3: TextView
 
               private lateinit var langDropdown: LinearLayout
+              private lateinit var optUrduDefault: TextView
               private lateinit var optEnglish: TextView
               private lateinit var optRomanUrdu: TextView
               private lateinit var longPressPopup: LinearLayout
 
               private lateinit var clipboardPanel: LinearLayout
+              private lateinit var clipNormalHeader: LinearLayout
+              private lateinit var clipEditBar: LinearLayout
+              private lateinit var tvClipEditDraft: TextView
+              private lateinit var clipReadCard: LinearLayout
+              private lateinit var tvClipReadFull: TextView
+              private lateinit var btnClipSpeakAloud: TextView
+              private lateinit var clipLongPressMenu: LinearLayout
+              private lateinit var btnMenuPin: TextView
+              private lateinit var clipListScroll: ScrollView
               private lateinit var clipboardListContainer: LinearLayout
+              private lateinit var clipBottomThreeBar: LinearLayout
+              private lateinit var btnBottomPin: TextView
+
               private lateinit var emojiPanel: LinearLayout
               private lateinit var tvEmojiSearchBar: TextView
               private lateinit var emojiCategoryTabs: LinearLayout
@@ -2288,6 +2636,7 @@ jobs:
               private var isRecording = false
               private var isTranslating = false
               private var isWriteTranslateMode = false
+              private var isAiWriteToolbarOpen = false
               private var activeVoiceMode = "translate"
               private var isPasswordField = false
               private var isClipboardOpen = false
@@ -2296,8 +2645,13 @@ jobs:
               private var emojiSearchQuery = StringBuilder()
               private var activeEmojiCategory = 0
 
+              private var selectedClipIndex = -1
+              private var editingClipIndex = -1
+              private var clipEditBuffer = StringBuilder()
+              private var lastAppPackage = ""
+
               private var currentWord = StringBuilder()
-              private var writeTranslateBuffer = StringBuilder()
+              private var toolbarTextBuffer = StringBuilder()
               private var micPulseAnimator: ObjectAnimator? = null
               private var buttonBlinkAnimator: ObjectAnimator? = null
               private var blinkingButton: View? = null
@@ -2308,6 +2662,8 @@ jobs:
               private val undoStack = ArrayDeque<EditAction>()
               private val redoStack = ArrayDeque<EditAction>()
 
+              private var tts: TextToSpeech? = null
+              private var ttsReady = false
               private var mediaRecorder: MediaRecorder? = null
               private var audioFile: File? = null
               private val executor = Executors.newSingleThreadExecutor()
@@ -2344,7 +2700,7 @@ jobs:
                   "h" to listOf("-"), "j" to listOf("+"), "k" to listOf("(", "["), "l" to listOf(")", "]"),
                   "z" to listOf("*"), "x" to listOf("\""), "c" to listOf("'", "ç"),
                   "v" to listOf(":"), "b" to listOf(";"), "n" to listOf("!", "ñ"), "m" to listOf("?"),
-                  "." to listOf(",", "?", "!", ":", ";", "-")
+                  "." to listOf(":", ",", "?", "!", ";", "-", "\"", "'", "/")
               )
 
               private val stickers = listOf(
@@ -2395,6 +2751,9 @@ jobs:
                       clipboardManager?.removePrimaryClipChangedListener(clipListener)
                   } catch (_: Exception) {
                   }
+                  tts?.stop()
+                  tts?.shutdown()
+                  tts = null
                   stopMicAnimation()
                   stopButtonBlink()
                   releaseRecorder()
@@ -2409,6 +2768,7 @@ jobs:
                   voiceMicRing = rootView.findViewById(R.id.voiceMicRing)
                   ivVoiceBarIcon = rootView.findViewById(R.id.ivVoiceBarIcon)
                   tvVoiceStatus = rootView.findViewById(R.id.tvVoiceStatus)
+                  btnAiWriteToolbarMic = rootView.findViewById(R.id.btnAiWriteToolbarMic)
                   btnGoWriteTranslate = rootView.findViewById(R.id.btnGoWriteTranslate)
                   btnStopVoice = rootView.findViewById(R.id.btnStopVoice)
                   btnCancelVoice = rootView.findViewById(R.id.btnCancelVoice)
@@ -2428,12 +2788,25 @@ jobs:
                   tvSug3 = rootView.findViewById(R.id.tvSug3)
 
                   langDropdown = rootView.findViewById(R.id.langDropdown)
+                  optUrduDefault = rootView.findViewById(R.id.optUrduDefault)
                   optEnglish = rootView.findViewById(R.id.optEnglish)
                   optRomanUrdu = rootView.findViewById(R.id.optRomanUrdu)
                   longPressPopup = rootView.findViewById(R.id.longPressPopup)
 
                   clipboardPanel = rootView.findViewById(R.id.clipboardPanel)
+                  clipNormalHeader = rootView.findViewById(R.id.clipNormalHeader)
+                  clipEditBar = rootView.findViewById(R.id.clipEditBar)
+                  tvClipEditDraft = rootView.findViewById(R.id.tvClipEditDraft)
+                  clipReadCard = rootView.findViewById(R.id.clipReadCard)
+                  tvClipReadFull = rootView.findViewById(R.id.tvClipReadFull)
+                  btnClipSpeakAloud = rootView.findViewById(R.id.btnClipSpeakAloud)
+                  clipLongPressMenu = rootView.findViewById(R.id.clipLongPressMenu)
+                  btnMenuPin = rootView.findViewById(R.id.btnMenuPin)
+                  clipListScroll = rootView.findViewById(R.id.clipListScroll)
                   clipboardListContainer = rootView.findViewById(R.id.clipboardListContainer)
+                  clipBottomThreeBar = rootView.findViewById(R.id.clipBottomThreeBar)
+                  btnBottomPin = rootView.findViewById(R.id.btnBottomPin)
+
                   emojiPanel = rootView.findViewById(R.id.emojiPanel)
                   tvEmojiSearchBar = rootView.findViewById(R.id.tvEmojiSearchBar)
                   emojiCategoryTabs = rootView.findViewById(R.id.emojiCategoryTabs)
@@ -2461,6 +2834,10 @@ jobs:
 
               override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
                   super.onStartInputView(info, restarting)
+                  val pkg = info?.packageName ?: ""
+                  val switchedApp = !restarting || pkg != lastAppPackage
+                  lastAppPackage = pkg
+
                   isPasswordField = isSensitiveField(info)
                   currentWord.clear()
                   undoStack.clear()
@@ -2468,20 +2845,38 @@ jobs:
                   hideSuggestions()
                   langDropdown.visibility = View.GONE
                   longPressPopup.visibility = View.GONE
-                  if (!isRecording && !isTranslating && !isWriteTranslateMode) {
-                      voiceBar.visibility = View.GONE
-                      stopButtonBlink()
+
+                  // Always show standard default keyboard screen when switching apps
+                  if (switchedApp) {
+                      symbolsPage = 0
+                      isShift = false
+                      isCapsLock = false
+                      isUrduInput = false
+                      selectedClipIndex = -1
+                      editingClipIndex = -1
+                      clipReadCard.visibility = View.GONE
+                      clipEditBar.visibility = View.GONE
+                      closeSubPanels()
+                      cancelVoiceOrWriteMode()
                   }
+
                   applyAutoCapitalization(info)
                   applyTheme()
                   renderKeys()
                   refreshLanguageUi()
+
+                  try {
+                      currentInputConnection?.finishComposingText()
+                      currentInputConnection?.requestCursorUpdates(InputConnection.CURSOR_UPDATE_IMMEDIATE)
+                  } catch (_: Exception) {
+                  }
+
                   mainHandler.postDelayed({ captureSystemClipboard() }, 140)
               }
 
               override fun onFinishInputView(finishingInput: Boolean) {
                   super.onFinishInputView(finishingInput)
-                  if (isRecording || isWriteTranslateMode) cancelVoiceOrWriteMode()
+                  if (isRecording || isWriteTranslateMode || isAiWriteToolbarOpen) cancelVoiceOrWriteMode()
                   stopButtonBlink()
                   currentWord.clear()
                   hideSuggestions()
@@ -2527,6 +2922,10 @@ jobs:
                       true
                   }
 
+                  optUrduDefault.setOnClickListener {
+                      setOutputLang("urdu_default")
+                      langDropdown.visibility = View.GONE
+                  }
                   optEnglish.setOnClickListener {
                       setOutputLang("english")
                       langDropdown.visibility = View.GONE
@@ -2557,16 +2956,28 @@ jobs:
                       langDropdown.visibility = View.GONE
                       if (isTranslating) return@setOnClickListener
                       if (isWriteTranslateMode) {
-                          if (writeTranslateBuffer.isNotEmpty()) submitWriteToTranslate()
+                          if (toolbarTextBuffer.isNotEmpty()) submitWriteToTranslate()
                           else cancelVoiceOrWriteMode()
                       } else {
                           startWriteTranslateMode()
                       }
                   }
 
-                  // C. AI Write for Me
+                  // C. AI Write for Me (opens Writing Toolbar with Mic + English typing!)
                   btnAiWrite.setOnClickListener {
                       langDropdown.visibility = View.GONE
+                      if (isTranslating) return@setOnClickListener
+                      if (isRecording && activeVoiceMode == "ai_write") {
+                          stopAudioAndProcess()
+                      } else if (isAiWriteToolbarOpen) {
+                          cancelVoiceOrWriteMode()
+                      } else {
+                          openAiWriteToolbar()
+                      }
+                  }
+
+                  // Mic icon inside AI Writing Toolbar
+                  btnAiWriteToolbarMic.setOnClickListener {
                       if (isTranslating) return@setOnClickListener
                       if (isRecording && activeVoiceMode == "ai_write") {
                           stopAudioAndProcess()
@@ -2583,7 +2994,8 @@ jobs:
                   }
 
                   btnGoWriteTranslate.setOnClickListener {
-                      submitWriteToTranslate()
+                      if (isAiWriteToolbarOpen) submitAiWriteText()
+                      else submitWriteToTranslate()
                   }
 
                   btnStopVoice.setOnClickListener {
@@ -2594,30 +3006,65 @@ jobs:
                       cancelVoiceOrWriteMode()
                   }
 
-                  // Clipboard & Editing Toolbar
-                  rootView.findViewById<View>(R.id.btnCloseClipboard).setOnClickListener { closeSubPanels() }
+                  // Clipboard Back Arrow & Controls
+                  rootView.findViewById<View>(R.id.btnCloseClipboard).setOnClickListener {
+                      selectedClipIndex = -1
+                      editingClipIndex = -1
+                      clipReadCard.visibility = View.GONE
+                      clipEditBar.visibility = View.GONE
+                      closeSubPanels()
+                  }
                   rootView.findViewById<View>(R.id.btnOpenAppSettings).setOnClickListener { openAppSettings() }
                   rootView.findViewById<View>(R.id.btnClearClip).setOnClickListener {
                       clearClipboardHistory()
+                      selectedClipIndex = -1
                       renderClipboardList()
                   }
                   rootView.findViewById<View>(R.id.btnEditUndo).setOnClickListener { performUndo() }
                   rootView.findViewById<View>(R.id.btnEditRedo).setOnClickListener { performRedo() }
-                  rootView.findViewById<View>(R.id.btnEditLeft).setOnClickListener { sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_LEFT) }
-                  rootView.findViewById<View>(R.id.btnEditRight).setOnClickListener { sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_RIGHT) }
-                  rootView.findViewById<View>(R.id.btnEditSelectAll).setOnClickListener {
-                      currentInputConnection?.performContextMenuAction(android.R.id.selectAll)
+
+                  // Long-Press 4 Menu Options (Paste, Pin, Edit, Read)
+                  rootView.findViewById<View>(R.id.btnMenuPaste).setOnClickListener { pasteSelectedClip() }
+                  btnMenuPin.setOnClickListener { togglePinSelectedClip() }
+                  rootView.findViewById<View>(R.id.btnMenuEdit).setOnClickListener { startEditSelectedClip() }
+                  rootView.findViewById<View>(R.id.btnMenuRead).setOnClickListener { openReadSelectedClip() }
+
+                  // Bottom 3 Options when item selected (Paste, Pin, Delete — nothing else below)
+                  rootView.findViewById<View>(R.id.btnBottomPaste).setOnClickListener { pasteSelectedClip() }
+                  btnBottomPin.setOnClickListener { togglePinSelectedClip() }
+                  rootView.findViewById<View>(R.id.btnBottomDelete).setOnClickListener { deleteSelectedClip() }
+
+                  // Clipboard Edit Save / Cancel
+                  rootView.findViewById<View>(R.id.btnClipEditSave).setOnClickListener {
+                      val items = loadClipboardItems()
+                      if (editingClipIndex in items.indices) {
+                          val newTxt = clipEditBuffer.toString().trim()
+                          if (newTxt.isNotEmpty()) {
+                              items[editingClipIndex] = items[editingClipIndex].copy(text = newTxt)
+                              saveClipboardItems(items)
+                          }
+                      }
+                      editingClipIndex = -1
+                      clipEditBar.visibility = View.GONE
+                      keysContainer.visibility = View.GONE
+                      renderClipboardList()
                   }
-                  rootView.findViewById<View>(R.id.btnEditCopy).setOnClickListener {
-                      currentInputConnection?.performContextMenuAction(android.R.id.copy)
-                      mainHandler.postDelayed({ captureSystemClipboard(); renderClipboardList() }, 160)
+                  rootView.findViewById<View>(R.id.btnClipEditCancel).setOnClickListener {
+                      editingClipIndex = -1
+                      clipEditBar.visibility = View.GONE
+                      keysContainer.visibility = View.GONE
+                      renderClipboardList()
                   }
-                  rootView.findViewById<View>(R.id.btnEditCut).setOnClickListener {
-                      currentInputConnection?.performContextMenuAction(android.R.id.cut)
-                      mainHandler.postDelayed({ captureSystemClipboard(); renderClipboardList() }, 160)
+
+                  // Clipboard Full-Text Reader Actions
+                  btnClipSpeakAloud.setOnClickListener {
+                      val txt = tvClipReadFull.text.toString()
+                      speakTextAloud(txt)
                   }
-                  rootView.findViewById<View>(R.id.btnEditPaste).setOnClickListener {
-                      currentInputConnection?.performContextMenuAction(android.R.id.paste)
+                  rootView.findViewById<View>(R.id.btnClipReadClose).setOnClickListener {
+                      tts?.stop()
+                      clipReadCard.visibility = View.GONE
+                      renderClipboardList()
                   }
 
                   // Emoji Panel
@@ -2657,7 +3104,14 @@ jobs:
               }
 
               private fun prefs() = getSharedPreferences("urdu_ai_prefs", Context.MODE_PRIVATE)
-              private fun getOutputLang(): String = prefs().getString("output_lang", "english") ?: "english"
+              private fun getOutputLangPref(): String = prefs().getString("output_lang", "urdu_default") ?: "urdu_default"
+
+              private fun getAiTargetLang(): String {
+                  return when (getOutputLangPref()) {
+                      "roman_urdu" -> "roman_urdu"
+                      else -> "english"
+                  }
+              }
 
               private fun setOutputLang(lang: String) {
                   prefs().edit().putString("output_lang", lang).apply()
@@ -2665,15 +3119,22 @@ jobs:
               }
 
               private fun refreshLanguageUi() {
-                  val lang = getOutputLang()
-                  tvLangLabel.text = "Urdu"
-                  optEnglish.text = if (lang == "english") "✓ English" else "  English"
-                  optRomanUrdu.text = if (lang == "roman_urdu") "✓ Roman Urdu" else "  Roman Urdu"
+                  val lang = getOutputLangPref()
+                  tvLangLabel.text = when (lang) {
+                      "english" -> "E"
+                      "roman_urdu" -> "RU"
+                      else -> "ا ب ج"
+                  }
+                  optUrduDefault.text = if (lang == "urdu_default") "✓ ا ب ج  Urdu" else "   ا ب ج  Urdu"
+                  optEnglish.text = if (lang == "english") "✓ E  English" else "   E  English"
+                  optRomanUrdu.text = if (lang == "roman_urdu") "✓ RU  Roman Urdu" else "   RU  Roman Urdu"
+
+                  optUrduDefault.setTextColor(if (lang == "urdu_default") Color.parseColor("#60A5FA") else Color.parseColor("#E2E8F0"))
                   optEnglish.setTextColor(if (lang == "english") Color.parseColor("#60A5FA") else Color.parseColor("#E2E8F0"))
                   optRomanUrdu.setTextColor(if (lang == "roman_urdu") Color.parseColor("#60A5FA") else Color.parseColor("#E2E8F0"))
               }
 
-              // ================= BLINKING ACTIVE BUTTON ANIMATION =================
+              // ================= BLINKING ACTIVE BUTTON =================
               private fun startButtonBlink(btn: View) {
                   stopButtonBlink()
                   blinkingButton = btn
@@ -2697,7 +3158,59 @@ jobs:
                   btnAiRefine.setBackgroundResource(R.drawable.bg_control_icon)
               }
 
-              // ================= FOUR AI MODES =================
+              // ================= AI MODES =================
+              private fun openAiWriteToolbar() {
+                  if ((prefs().getString("api_key", "") ?: "").isEmpty()) {
+                      showCompactBarMessage("Add Gemini API key in Settings", autoHide = true)
+                      return
+                  }
+                  if (isRecording) releaseRecorder()
+                  closeSubPanels()
+                  hideSuggestions()
+                  isWriteTranslateMode = false
+                  isAiWriteToolbarOpen = true
+                  isUrduInput = false // Always keep English keyboard layout
+                  symbolsPage = 0
+                  toolbarTextBuffer.clear()
+                  startButtonBlink(btnAiWrite)
+                  renderKeys()
+
+                  voiceBar.visibility = View.VISIBLE
+                  voiceBar.alpha = 1f
+                  ivVoiceBarIcon.setImageResource(R.drawable.ic_ai_write)
+                  btnAiWriteToolbarMic.visibility = View.VISIBLE
+                  btnGoWriteTranslate.visibility = View.VISIBLE
+                  btnStopVoice.visibility = View.GONE
+                  tvVoiceStatus.text = "Type or tap mic to AI-write..."
+                  rootView.requestLayout()
+              }
+
+              private fun submitAiWriteText() {
+                  val instruction = toolbarTextBuffer.toString().trim()
+                  if (instruction.isEmpty() || isTranslating) return
+
+                  isTranslating = true
+                  btnGoWriteTranslate.visibility = View.GONE
+                  btnAiWriteToolbarMic.visibility = View.GONE
+                  tvVoiceStatus.text = "AI writing..."
+
+                  val apiKey = prefs().getString("api_key", "") ?: ""
+                  val model = prefs().getString("model", "gemini-3.5-flash-lite") ?: "gemini-3.5-flash-lite"
+                  val outLang = getAiTargetLang()
+                  val tone = prefs().getString("tone", "casual") ?: "casual"
+
+                  executor.execute {
+                      val result = GeminiClient.aiWriteFromText(apiKey, model, outLang, tone, instruction)
+                      mainHandler.post {
+                          isTranslating = false
+                          isAiWriteToolbarOpen = false
+                          toolbarTextBuffer.clear()
+                          stopButtonBlink()
+                          handleAiOutputResult(result)
+                      }
+                  }
+              }
+
               private fun startAudioMode(mode: String) {
                   if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                       != PackageManager.PERMISSION_GRANTED
@@ -2712,7 +3225,8 @@ jobs:
 
                   if (isRecording) releaseRecorder()
                   isWriteTranslateMode = false
-                  writeTranslateBuffer.clear()
+                  isAiWriteToolbarOpen = (mode == "ai_write")
+                  toolbarTextBuffer.clear()
                   activeVoiceMode = mode
 
                   closeSubPanels()
@@ -2722,13 +3236,12 @@ jobs:
                   startButtonBlink(activeBtn)
 
                   voiceBar.visibility = View.VISIBLE
-                  voiceBar.alpha = 0f
-                  voiceBar.animate().alpha(1f).setDuration(170).start()
-
+                  voiceBar.alpha = 1f
+                  btnAiWriteToolbarMic.visibility = View.GONE
                   btnGoWriteTranslate.visibility = View.GONE
                   btnStopVoice.visibility = View.VISIBLE
                   ivVoiceBarIcon.setImageResource(if (mode == "ai_write") R.drawable.ic_ai_write else R.drawable.ic_mic)
-                  tvVoiceStatus.text = if (mode == "ai_write") "Tell AI what to write (in Urdu)..." else "Listening in Urdu..."
+                  tvVoiceStatus.text = if (mode == "ai_write") "Tell AI what to write (Urdu/English)..." else "Listening in Urdu..."
 
                   try {
                       audioFile = File(cacheDir, "urdu_voice.m4a")
@@ -2775,7 +3288,7 @@ jobs:
 
                   val apiKey = prefs().getString("api_key", "") ?: ""
                   val model = prefs().getString("model", "gemini-3.5-flash-lite") ?: "gemini-3.5-flash-lite"
-                  val outLang = getOutputLang()
+                  val outLang = getAiTargetLang()
                   val tone = prefs().getString("tone", "casual") ?: "casual"
                   val mode = activeVoiceMode
 
@@ -2787,6 +3300,7 @@ jobs:
                       }
                       mainHandler.post {
                           isTranslating = false
+                          isAiWriteToolbarOpen = false
                           stopButtonBlink()
                           handleAiOutputResult(result)
                       }
@@ -2805,18 +3319,18 @@ jobs:
                   }
                   closeSubPanels()
                   hideSuggestions()
+                  isAiWriteToolbarOpen = false
                   isWriteTranslateMode = true
-                  // Keep English keyboard active for Roman Urdu typing!
-                  isUrduInput = false
+                  isUrduInput = false // Keep English keyboard for Roman Urdu
                   symbolsPage = 0
-                  writeTranslateBuffer.clear()
+                  toolbarTextBuffer.clear()
                   startButtonBlink(btnWriteTranslate)
                   renderKeys()
 
                   voiceBar.visibility = View.VISIBLE
-                  voiceBar.alpha = 0f
-                  voiceBar.animate().alpha(1f).setDuration(170).start()
+                  voiceBar.alpha = 1f
                   ivVoiceBarIcon.setImageResource(R.drawable.ic_translate)
+                  btnAiWriteToolbarMic.visibility = View.GONE
                   btnStopVoice.visibility = View.GONE
                   btnGoWriteTranslate.visibility = View.VISIBLE
                   tvVoiceStatus.text = "Type Roman Urdu, tap Go..."
@@ -2824,7 +3338,7 @@ jobs:
               }
 
               private fun submitWriteToTranslate() {
-                  val typed = writeTranslateBuffer.toString().trim()
+                  val typed = toolbarTextBuffer.toString().trim()
                   if (typed.isEmpty() || isTranslating) return
 
                   isTranslating = true
@@ -2833,7 +3347,7 @@ jobs:
 
                   val apiKey = prefs().getString("api_key", "") ?: ""
                   val model = prefs().getString("model", "gemini-3.5-flash-lite") ?: "gemini-3.5-flash-lite"
-                  val outLang = getOutputLang()
+                  val outLang = getAiTargetLang()
                   val tone = prefs().getString("tone", "casual") ?: "casual"
 
                   executor.execute {
@@ -2841,7 +3355,7 @@ jobs:
                       mainHandler.post {
                           isTranslating = false
                           isWriteTranslateMode = false
-                          writeTranslateBuffer.clear()
+                          toolbarTextBuffer.clear()
                           stopButtonBlink()
                           handleAiOutputResult(result)
                       }
@@ -2881,6 +3395,7 @@ jobs:
 
                   voiceBar.visibility = View.VISIBLE
                   voiceBar.alpha = 1f
+                  btnAiWriteToolbarMic.visibility = View.GONE
                   btnStopVoice.visibility = View.GONE
                   btnGoWriteTranslate.visibility = View.GONE
                   ivVoiceBarIcon.setImageResource(R.drawable.ic_refine)
@@ -2888,7 +3403,7 @@ jobs:
                   rootView.requestLayout()
 
                   val model = prefs().getString("model", "gemini-3.5-flash-lite") ?: "gemini-3.5-flash-lite"
-                  val outLang = getOutputLang()
+                  val outLang = getAiTargetLang()
                   val tone = prefs().getString("tone", "casual") ?: "casual"
 
                   executor.execute {
@@ -2901,10 +3416,17 @@ jobs:
                               if (refined.isNotEmpty()) {
                                   val activeIc = currentInputConnection
                                   if (activeIc != null) {
+                                      activeIc.beginBatchEdit()
+                                      activeIc.finishComposingText()
                                       if (!hasSelection) {
                                           activeIc.deleteSurroundingText(before.length, after.length)
                                       }
                                       activeIc.commitText(refined, 1)
+                                      activeIc.endBatchEdit()
+                                      try {
+                                          activeIc.requestCursorUpdates(InputConnection.CURSOR_UPDATE_IMMEDIATE)
+                                      } catch (_: Exception) {
+                                      }
                                       recordEdit(draft, refined)
                                       currentWord.clear()
                                       saveToClipboardHistory(refined)
@@ -2930,7 +3452,14 @@ jobs:
                           val ic = currentInputConnection
                           if (ic != null) {
                               val insertion = "$textToInsert "
+                              ic.beginBatchEdit()
+                              ic.finishComposingText()
                               ic.commitText(insertion, 1)
+                              ic.endBatchEdit()
+                              try {
+                                  ic.requestCursorUpdates(InputConnection.CURSOR_UPDATE_IMMEDIATE)
+                              } catch (_: Exception) {
+                              }
                               recordEdit("", insertion)
                               if (!isPasswordField) saveToClipboardHistory(textToInsert)
                               collapseVoiceBar()
@@ -2950,7 +3479,8 @@ jobs:
                   isRecording = false
                   isTranslating = false
                   isWriteTranslateMode = false
-                  writeTranslateBuffer.clear()
+                  isAiWriteToolbarOpen = false
+                  toolbarTextBuffer.clear()
                   stopMicAnimation()
                   stopButtonBlink()
                   releaseRecorder()
@@ -2959,19 +3489,22 @@ jobs:
 
               private fun showCompactBarMessage(msg: String, autoHide: Boolean) {
                   voiceBar.visibility = View.VISIBLE
+                  btnAiWriteToolbarMic.visibility = View.GONE
                   btnStopVoice.visibility = View.GONE
                   btnGoWriteTranslate.visibility = View.GONE
                   tvVoiceStatus.text = msg
                   if (autoHide) {
                       mainHandler.postDelayed({
-                          if (!isRecording && !isTranslating && !isWriteTranslateMode) collapseVoiceBar()
+                          if (!isRecording && !isTranslating && !isWriteTranslateMode && !isAiWriteToolbarOpen) {
+                              collapseVoiceBar()
+                          }
                       }, 1800)
                   }
               }
 
               private fun collapseVoiceBar() {
                   stopButtonBlink()
-                  voiceBar.animate().alpha(0f).setDuration(150).withEndAction {
+                  voiceBar.animate().alpha(0f).setDuration(140).withEndAction {
                       voiceBar.visibility = View.GONE
                       voiceBar.alpha = 1f
                       rootView.requestLayout()
@@ -3009,7 +3542,7 @@ jobs:
                   mediaRecorder = null
               }
 
-              // ================= UNDO / REDO & EDITING =================
+              // ================= UNDO / REDO =================
               private fun recordEdit(deleted: String, inserted: String) {
                   if (isPasswordField || (deleted.isEmpty() && inserted.isEmpty())) return
                   undoStack.addLast(EditAction(deleted, inserted))
@@ -3025,12 +3558,10 @@ jobs:
                       return
                   }
                   val action = undoStack.removeLast()
-                  if (action.inserted.isNotEmpty()) {
-                      ic.deleteSurroundingText(action.inserted.length, 0)
-                  }
-                  if (action.deleted.isNotEmpty()) {
-                      ic.commitText(action.deleted, 1)
-                  }
+                  ic.beginBatchEdit()
+                  if (action.inserted.isNotEmpty()) ic.deleteSurroundingText(action.inserted.length, 0)
+                  if (action.deleted.isNotEmpty()) ic.commitText(action.deleted, 1)
+                  ic.endBatchEdit()
                   redoStack.addLast(action)
               }
 
@@ -3038,16 +3569,14 @@ jobs:
                   val ic = currentInputConnection ?: return
                   if (redoStack.isEmpty()) return
                   val action = redoStack.removeLast()
-                  if (action.deleted.isNotEmpty()) {
-                      ic.deleteSurroundingText(action.deleted.length, 0)
-                  }
-                  if (action.inserted.isNotEmpty()) {
-                      ic.commitText(action.inserted, 1)
-                  }
+                  ic.beginBatchEdit()
+                  if (action.deleted.isNotEmpty()) ic.deleteSurroundingText(action.deleted.length, 0)
+                  if (action.inserted.isNotEmpty()) ic.commitText(action.inserted, 1)
+                  ic.endBatchEdit()
                   undoStack.addLast(action)
               }
 
-              // ================= CLIPBOARD SYNCHRONIZATION =================
+              // ================= CLIPBOARD (LAST 10 + LONG-PRESS + 3 BOTTOM OPTIONS) =================
               private fun captureSystemClipboard() {
                   if (isPasswordField || isCapturingClip) return
                   isCapturingClip = true
@@ -3084,12 +3613,12 @@ jobs:
                       }
                   } catch (_: Exception) {
                   }
-                  return list
+                  return list.take(10).toMutableList()
               }
 
               private fun saveClipboardItems(items: List<ClipItem>) {
                   val arr = JSONArray()
-                  items.take(30).forEach { item ->
+                  items.take(10).forEach { item ->
                       arr.put(JSONObject().apply {
                           put("text", item.text)
                           put("pinned", item.pinned)
@@ -3106,7 +3635,7 @@ jobs:
                   val wasPinned = existing?.pinned ?: false
                   items.removeAll { it.text == trimmed }
                   items.add(0, ClipItem(trimmed, wasPinned))
-                  saveClipboardItems(items.sortedByDescending { it.pinned })
+                  saveClipboardItems(items.sortedByDescending { it.pinned }.take(10))
               }
 
               private fun clearClipboardHistory() {
@@ -3117,6 +3646,10 @@ jobs:
                   isClipboardOpen = true
                   isEmojiOpen = false
                   isEmojiSearching = false
+                  selectedClipIndex = -1
+                  editingClipIndex = -1
+                  clipReadCard.visibility = View.GONE
+                  clipEditBar.visibility = View.GONE
                   captureSystemClipboard()
                   clipboardPanel.visibility = View.VISIBLE
                   emojiPanel.visibility = View.GONE
@@ -3128,12 +3661,33 @@ jobs:
               private fun renderClipboardList() {
                   clipboardListContainer.removeAllViews()
                   val items = loadClipboardItems()
+                  val isReading = clipReadCard.visibility == View.VISIBLE
+
+                  if (isReading) {
+                      clipListScroll.visibility = View.GONE
+                      clipLongPressMenu.visibility = View.GONE
+                      clipBottomThreeBar.visibility = View.GONE
+                      return
+                  }
+                  clipListScroll.visibility = View.VISIBLE
+
+                  val hasSelection = selectedClipIndex in items.indices
+                  clipLongPressMenu.visibility = if (hasSelection) View.VISIBLE else View.GONE
+                  clipBottomThreeBar.visibility = if (hasSelection) View.VISIBLE else View.GONE
+
+                  if (hasSelection) {
+                      val sel = items[selectedClipIndex]
+                      val pinLabel = if (sel.pinned) "Unpin" else "Pin"
+                      btnMenuPin.text = pinLabel
+                      btnBottomPin.text = pinLabel
+                  }
+
                   if (items.isEmpty()) {
                       val empty = TextView(this).apply {
-                          text = "Clipboard is empty. Text copied from ChatGPT or other apps appears here."
+                          text = "Clipboard is empty. Copied text appears here."
                           setTextColor(Color.parseColor("#64748B"))
                           setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                          setPadding(dp(8), dp(20), dp(8), dp(20))
+                          setPadding(dp(8), dp(24), dp(8), dp(24))
                           gravity = Gravity.CENTER
                       }
                       clipboardListContainer.addView(empty)
@@ -3141,15 +3695,33 @@ jobs:
                   }
 
                   items.forEachIndexed { idx, item ->
+                      val isSelected = idx == selectedClipIndex
                       val row = LinearLayout(this).apply {
                           orientation = LinearLayout.HORIZONTAL
                           gravity = Gravity.CENTER_VERTICAL
                           background = GradientDrawable().apply {
-                              setColor(Color.parseColor(if (item.pinned) "#1A2238" else "#121626"))
-                              setStroke(dp(1), Color.parseColor(if (item.pinned) "#3B82F6" else "#232942"))
+                              setColor(
+                                  Color.parseColor(
+                                      when {
+                                          isSelected -> "#1E2A4A"
+                                          item.pinned -> "#161E34"
+                                          else -> "#121626"
+                                      }
+                                  )
+                              )
+                              setStroke(
+                                  dp(1),
+                                  Color.parseColor(
+                                      when {
+                                          isSelected -> "#60A5FA"
+                                          item.pinned -> "#3B82F6"
+                                          else -> "#232942"
+                                      }
+                                  )
+                              )
                               cornerRadius = dp(10).toFloat()
                           }
-                          setPadding(dp(10), dp(7), dp(8), dp(7))
+                          setPadding(dp(12), dp(9), dp(12), dp(9))
                           layoutParams = LinearLayout.LayoutParams(
                               LinearLayout.LayoutParams.MATCH_PARENT,
                               LinearLayout.LayoutParams.WRAP_CONTENT
@@ -3157,55 +3729,105 @@ jobs:
                       }
 
                       val tvText = TextView(this).apply {
-                          text = item.text
+                          text = if (item.pinned) "📌 ${item.text}" else item.text
                           maxLines = 2
                           ellipsize = TextUtils.TruncateAt.END
                           setTextColor(Color.parseColor("#F1F5F9"))
-                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
                           layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                          setOnClickListener {
+                      }
+
+                      row.setOnClickListener {
+                          if (selectedClipIndex == idx) {
+                              selectedClipIndex = -1
+                              renderClipboardList()
+                          } else {
                               currentInputConnection?.commitText(item.text, 1)
                               recordEdit("", item.text)
+                              selectedClipIndex = -1
                               closeSubPanels()
                           }
                       }
 
-                      val btnPin = TextView(this).apply {
-                          text = if (item.pinned) "PINNED" else "PIN"
-                          setTextColor(Color.parseColor(if (item.pinned) "#60A5FA" else "#94A3B8"))
-                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
-                          setTypeface(null, Typeface.BOLD)
-                          setPadding(dp(8), dp(5), dp(8), dp(5))
-                          setOnClickListener {
-                              val updated = loadClipboardItems().toMutableList()
-                              if (idx < updated.size) {
-                                  updated[idx] = updated[idx].copy(pinned = !updated[idx].pinned)
-                                  saveClipboardItems(updated.sortedByDescending { it.pinned })
-                                  renderClipboardList()
-                              }
-                          }
-                      }
-
-                      val btnDel = TextView(this).apply {
-                          text = "DEL"
-                          setTextColor(Color.parseColor("#F87171"))
-                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
-                          setTypeface(null, Typeface.BOLD)
-                          setPadding(dp(6), dp(5), dp(6), dp(5))
-                          setOnClickListener {
-                              val updated = loadClipboardItems().toMutableList()
-                              if (idx < updated.size) {
-                                  updated.removeAt(idx)
-                                  saveClipboardItems(updated)
-                                  renderClipboardList()
-                              }
-                          }
+                      row.setOnLongClickListener {
+                          performKeyFeedback(it)
+                          selectedClipIndex = idx
+                          renderClipboardList()
+                          true
                       }
 
                       row.addView(tvText)
-                      row.addView(btnPin)
-                      row.addView(btnDel)
                       clipboardListContainer.addView(row)
+                  }
+              }
+
+              private fun pasteSelectedClip() {
+                  val items = loadClipboardItems()
+                  if (selectedClipIndex in items.indices) {
+                      val txt = items[selectedClipIndex].text
+                      currentInputConnection?.commitText(txt, 1)
+                      recordEdit("", txt)
+                      selectedClipIndex = -1
+                      closeSubPanels()
+                  }
+              }
+
+              private fun togglePinSelectedClip() {
+                  val items = loadClipboardItems()
+                  if (selectedClipIndex in items.indices) {
+                      items[selectedClipIndex] = items[selectedClipIndex].copy(pinned = !items[selectedClipIndex].pinned)
+                      saveClipboardItems(items.sortedByDescending { it.pinned })
+                      selectedClipIndex = -1
+                      renderClipboardList()
+                  }
+              }
+
+              private fun deleteSelectedClip() {
+                  val items = loadClipboardItems()
+                  if (selectedClipIndex in items.indices) {
+                      items.removeAt(selectedClipIndex)
+                      saveClipboardItems(items)
+                      selectedClipIndex = -1
+                      renderClipboardList()
+                  }
+              }
+
+              private fun startEditSelectedClip() {
+                  val items = loadClipboardItems()
+                  if (selectedClipIndex !in items.indices) return
+                  editingClipIndex = selectedClipIndex
+                  clipEditBuffer.clear()
+                  clipEditBuffer.append(items[editingClipIndex].text)
+                  tvClipEditDraft.text = clipEditBuffer.toString()
+                  clipEditBar.visibility = View.VISIBLE
+                  clipLongPressMenu.visibility = View.GONE
+                  clipBottomThreeBar.visibility = View.GONE
+                  keysContainer.visibility = View.VISIBLE
+                  renderKeys()
+                  rootView.requestLayout()
+              }
+
+              private fun openReadSelectedClip() {
+                  val items = loadClipboardItems()
+                  if (selectedClipIndex !in items.indices) return
+                  tvClipReadFull.text = items[selectedClipIndex].text
+                  clipReadCard.visibility = View.VISIBLE
+                  renderClipboardList()
+                  rootView.requestLayout()
+              }
+
+              private fun speakTextAloud(text: String) {
+                  if (text.isBlank()) return
+                  if (tts == null) {
+                      tts = TextToSpeech(this) { status ->
+                          if (status == TextToSpeech.SUCCESS) {
+                              ttsReady = true
+                              tts?.language = Locale.US
+                              tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "clip_read")
+                          }
+                      }
+                  } else if (ttsReady) {
+                      tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "clip_read")
                   }
               }
 
@@ -3435,6 +4057,8 @@ jobs:
                   isClipboardOpen = false
                   isEmojiOpen = false
                   isEmojiSearching = false
+                  selectedClipIndex = -1
+                  editingClipIndex = -1
                   emojiSearchQuery.clear()
                   clipboardPanel.visibility = View.GONE
                   emojiPanel.visibility = View.GONE
@@ -3446,7 +4070,7 @@ jobs:
               // ================= SMART TYPING & GLIDE =================
               private fun updateSuggestions(nextWordsForLast: List<String> = emptyList()) {
                   val enabled = prefs().getBoolean("suggestions_enabled", true)
-                  if (!enabled || isPasswordField || isEmojiOpen || isClipboardOpen || isWriteTranslateMode) {
+                  if (!enabled || isPasswordField || isEmojiOpen || isClipboardOpen || isWriteTranslateMode || isAiWriteToolbarOpen) {
                       hideSuggestions()
                       return
                   }
@@ -3483,7 +4107,9 @@ jobs:
                       word.replaceFirstChar { it.uppercase() }
                   } else word
                   val inserted = "$finalWord "
+                  ic.beginBatchEdit()
                   ic.commitText(inserted, 1)
+                  ic.endBatchEdit()
                   recordEdit(deleted, inserted)
                   currentWord.clear()
                   if (prefs().getBoolean("learn_words", true) && !isPasswordField) {
@@ -3493,14 +4119,16 @@ jobs:
               }
 
               private fun handleGlideResult(visited: List<String>) {
-                  if (isWriteTranslateMode) return
+                  if (isWriteTranslateMode || isAiWriteToolbarOpen || editingClipIndex >= 0) return
                   val matches = DictionaryManager.matchGlideWord(prefs(), visited)
                   if (matches.isEmpty()) return
                   val best = matches.first()
                   val ic = currentInputConnection ?: return
                   val finalWord = if (isShift || isCapsLock) best.replaceFirstChar { it.uppercase() } else best
                   val inserted = "$finalWord "
+                  ic.beginBatchEdit()
                   ic.commitText(inserted, 1)
+                  ic.endBatchEdit()
                   recordEdit("", inserted)
                   currentWord.clear()
                   if (isShift && !isCapsLock) {
@@ -3592,7 +4220,7 @@ jobs:
                   val rows = if (showNumRow) listOf(numberRow) + baseRows else baseRows
 
                   val keyHeight = dp(getKeyHeightDp())
-                  val outLangText = if (isUrduInput) "اردو · AI" else if (getOutputLang() == "roman_urdu") "Roman Urdu · AI" else "English · Urdu AI"
+                  val outLangText = if (isUrduInput) "اردو · AI" else "English · Urdu AI"
                   val alphaViews = mutableListOf<Pair<String, View>>()
 
                   rows.forEachIndexed { rowIndex, rowKeys ->
@@ -3758,15 +4386,20 @@ jobs:
                   }
               }
 
+              // ================= SLIDE-TO-SELECT & AUTO-DISMISS LONG-PRESS POPUP =================
               private fun setupAlphaOrCharKeyTouch(view: View, keyVal: String, longPressMs: Long) {
                   val alts = if (!isUrduInput && symbolsPage == 0) alternateChars[keyVal] else null
                   val lpHandler = Handler(Looper.getMainLooper())
                   var didLongPress = false
+                  var selectedAltIndex = 0
+                  var altViews = listOf<TextView>()
+
                   val lpRunnable = Runnable {
                       if (alts != null) {
                           didLongPress = true
+                          selectedAltIndex = 0
                           performKeyFeedback(view)
-                          showLongPressAlternates(alts)
+                          altViews = showSlideLongPressPopup(view, alts, selectedAltIndex)
                       }
                   }
 
@@ -3778,10 +4411,30 @@ jobs:
                               if (alts != null) lpHandler.postDelayed(lpRunnable, longPressMs)
                               true
                           }
+                          MotionEvent.ACTION_MOVE -> {
+                              if (didLongPress && alts != null && altViews.isNotEmpty()) {
+                                  val popupLoc = IntArray(2)
+                                  longPressPopup.getLocationOnScreen(popupLoc)
+                                  val relX = event.rawX - popupLoc[0]
+                                  val totalW = longPressPopup.width.coerceAtLeast(1)
+                                  val idx = ((relX / totalW) * altViews.size).toInt().coerceIn(0, altViews.size - 1)
+                                  if (idx != selectedAltIndex) {
+                                      selectedAltIndex = idx
+                                      highlightAltItem(altViews, selectedAltIndex)
+                                      v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                  }
+                              }
+                              true
+                          }
                           MotionEvent.ACTION_UP -> {
                               v.isPressed = false
                               lpHandler.removeCallbacks(lpRunnable)
-                              if (!didLongPress) {
+                              if (didLongPress && alts != null) {
+                                  val chosen = alts.getOrElse(selectedAltIndex) { alts.first() }
+                                  longPressPopup.visibility = View.GONE
+                                  commitCharacter(chosen)
+                                  didLongPress = false
+                              } else {
                                   longPressPopup.visibility = View.GONE
                                   performKeyFeedback(v)
                                   handleKeyTap(keyVal)
@@ -3791,6 +4444,8 @@ jobs:
                           MotionEvent.ACTION_CANCEL -> {
                               v.isPressed = false
                               lpHandler.removeCallbacks(lpRunnable)
+                              longPressPopup.visibility = View.GONE
+                              didLongPress = false
                               true
                           }
                           else -> false
@@ -3798,28 +4453,57 @@ jobs:
                   }
               }
 
-              private fun showLongPressAlternates(alts: List<String>) {
-                  if (alts.size == 1) {
-                      commitCharacter(alts[0])
-                      return
-                  }
+              private fun showSlideLongPressPopup(anchor: View, alts: List<String>, selectedIdx: Int): List<TextView> {
                   longPressPopup.removeAllViews()
-                  alts.forEach { ch ->
-                      val btn = TextView(this).apply {
+                  val created = mutableListOf<TextView>()
+                  alts.forEachIndexed { idx, ch ->
+                      val tv = TextView(this).apply {
                           text = ch
                           gravity = Gravity.CENTER
-                          setTextColor(Color.parseColor("#F8FAFC"))
+                          setTextColor(Color.WHITE)
                           setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-                          setPadding(dp(10), dp(4), dp(10), dp(4))
-                          setOnClickListener {
-                              performKeyFeedback(it)
-                              commitCharacter(ch)
-                              longPressPopup.visibility = View.GONE
+                          setTypeface(null, Typeface.BOLD)
+                          layoutParams = LinearLayout.LayoutParams(dp(34), dp(34)).apply {
+                              marginStart = dp(2)
+                              marginEnd = dp(2)
                           }
                       }
-                      longPressPopup.addView(btn)
+                      created.add(tv)
+                      longPressPopup.addView(tv)
                   }
+                  highlightAltItem(created, selectedIdx)
                   longPressPopup.visibility = View.VISIBLE
+
+                  // Position popup neatly above the pressed key
+                  longPressPopup.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+                  val anchorLoc = IntArray(2)
+                  val rootLoc = IntArray(2)
+                  anchor.getLocationInWindow(anchorLoc)
+                  rootFrame.getLocationInWindow(rootLoc)
+
+                  val popupW = longPressPopup.measuredWidth
+                  val popupH = longPressPopup.measuredHeight
+                  val anchorCenterX = (anchorLoc[0] - rootLoc[0]) + anchor.width / 2
+                  val anchorTopY = anchorLoc[1] - rootLoc[1]
+
+                  val lp = longPressPopup.layoutParams as FrameLayout.LayoutParams
+                  lp.leftMargin = (anchorCenterX - popupW / 2).coerceIn(dp(6), (rootFrame.width - popupW - dp(6)).coerceAtLeast(dp(6)))
+                  lp.topMargin = (anchorTopY - popupH - dp(6)).coerceAtLeast(dp(2))
+                  longPressPopup.layoutParams = lp
+                  return created
+              }
+
+              private fun highlightAltItem(views: List<TextView>, activeIdx: Int) {
+                  views.forEachIndexed { idx, tv ->
+                      if (idx == activeIdx) {
+                          tv.background = GradientDrawable().apply {
+                              setColor(Color.parseColor("#2563EB"))
+                              cornerRadius = dp(10).toFloat()
+                          }
+                      } else {
+                          tv.background = null
+                      }
+                  }
               }
 
               private fun setupSpacebarTouch(spaceView: View) {
@@ -3901,7 +4585,7 @@ jobs:
                                   override fun run() {
                                       if (isSwipeDeleting) return
                                       val heldMs = System.currentTimeMillis() - backHoldStart
-                                      if (heldMs >= 1200L && !isEmojiSearching && !isWriteTranslateMode) {
+                                      if (heldMs >= 1200L && !isEmojiSearching && !isWriteTranslateMode && !isAiWriteToolbarOpen && editingClipIndex < 0) {
                                           deleteWordBeforeCursor()
                                           backHandler.postDelayed(this, 90L)
                                       } else {
@@ -3915,7 +4599,7 @@ jobs:
                               true
                           }
                           MotionEvent.ACTION_MOVE -> {
-                              if (event.x - downX < -dp(22) && !isWriteTranslateMode && !isEmojiSearching) {
+                              if (event.x - downX < -dp(22) && !isWriteTranslateMode && !isAiWriteToolbarOpen && !isEmojiSearching && editingClipIndex < 0) {
                                   isSwipeDeleting = true
                                   backRunnable?.let { backHandler.removeCallbacks(it) }
                                   if (lastSwipeX - event.x >= swipeStep) {
@@ -3939,10 +4623,19 @@ jobs:
               }
 
               private fun deleteOneChar() {
-                  if (isWriteTranslateMode) {
-                      if (writeTranslateBuffer.isNotEmpty()) {
-                          writeTranslateBuffer.deleteCharAt(writeTranslateBuffer.length - 1)
-                          tvVoiceStatus.text = if (writeTranslateBuffer.isEmpty()) "Type Roman Urdu, tap Go..." else writeTranslateBuffer.toString()
+                  if (editingClipIndex >= 0) {
+                      if (clipEditBuffer.isNotEmpty()) {
+                          clipEditBuffer.deleteCharAt(clipEditBuffer.length - 1)
+                          tvClipEditDraft.text = clipEditBuffer.toString()
+                      }
+                      return
+                  }
+                  if (isWriteTranslateMode || isAiWriteToolbarOpen) {
+                      if (toolbarTextBuffer.isNotEmpty()) {
+                          toolbarTextBuffer.deleteCharAt(toolbarTextBuffer.length - 1)
+                          tvVoiceStatus.text = if (toolbarTextBuffer.isEmpty()) {
+                              if (isAiWriteToolbarOpen) "Type or tap mic to AI-write..." else "Type Roman Urdu, tap Go..."
+                          } else toolbarTextBuffer.toString()
                       }
                       return
                   }
@@ -3986,9 +4679,14 @@ jobs:
               }
 
               private fun handleSpaceTap() {
-                  if (isWriteTranslateMode) {
-                      writeTranslateBuffer.append(" ")
-                      tvVoiceStatus.text = writeTranslateBuffer.toString()
+                  if (editingClipIndex >= 0) {
+                      clipEditBuffer.append(" ")
+                      tvClipEditDraft.text = clipEditBuffer.toString()
+                      return
+                  }
+                  if (isWriteTranslateMode || isAiWriteToolbarOpen) {
+                      toolbarTextBuffer.append(" ")
+                      tvVoiceStatus.text = toolbarTextBuffer.toString()
                       return
                   }
                   if (isEmojiSearching) {
@@ -4003,8 +4701,10 @@ jobs:
                   if (doubleSpaceEnabled && currentWord.isEmpty() && now - lastSpaceTapTime < 350L) {
                       val before = ic.getTextBeforeCursor(2, 0)?.toString() ?: ""
                       if (before.endsWith(" ") && !before.endsWith(". ")) {
+                          ic.beginBatchEdit()
                           ic.deleteSurroundingText(1, 0)
                           ic.commitText(". ", 1)
+                          ic.endBatchEdit()
                           recordEdit(" ", ". ")
                           lastSpaceTapTime = 0L
                           applyAutoCapitalization(currentInputEditorInfo)
@@ -4019,8 +4719,10 @@ jobs:
                   if (suggestionsOn && !isPasswordField && currentWord.isNotEmpty()) {
                       val correction = DictionaryManager.getCorrectionOrShortcut(prefs(), completedWord)
                       if (correction != null) {
+                          ic.beginBatchEdit()
                           ic.deleteSurroundingText(completedWord.length, 0)
                           ic.commitText("$correction ", 1)
+                          ic.endBatchEdit()
                           recordEdit(completedWord, "$correction ")
                           completedWord = correction
                           currentWord.clear()
@@ -4070,6 +4772,10 @@ jobs:
                           if (isEmojiOpen) closeSubPanels() else openEmojiPanel()
                       }
                       "ENTER" -> {
+                          if (isAiWriteToolbarOpen) {
+                              submitAiWriteText()
+                              return
+                          }
                           if (isWriteTranslateMode) {
                               submitWriteToTranslate()
                               return
@@ -4103,9 +4809,14 @@ jobs:
               }
 
               private fun commitCharacter(out: String) {
-                  if (isWriteTranslateMode) {
-                      writeTranslateBuffer.append(out)
-                      tvVoiceStatus.text = writeTranslateBuffer.toString()
+                  if (editingClipIndex >= 0) {
+                      clipEditBuffer.append(out)
+                      tvClipEditDraft.text = clipEditBuffer.toString()
+                      return
+                  }
+                  if (isWriteTranslateMode || isAiWriteToolbarOpen) {
+                      toolbarTextBuffer.append(out)
+                      tvVoiceStatus.text = toolbarTextBuffer.toString()
                       return
                   }
                   if (isEmojiSearching) {
