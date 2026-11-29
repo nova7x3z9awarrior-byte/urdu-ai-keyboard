@@ -652,7 +652,6 @@ jobs:
                   android:paddingTop="6dp"
                   android:paddingBottom="8dp">
 
-                  <!-- COMPACT VOICE INPUT BAR (HIDDEN BY DEFAULT) -->
                   <LinearLayout
                       android:id="@+id/voiceBar"
                       android:layout_width="match_parent"
@@ -718,7 +717,6 @@ jobs:
                       </FrameLayout>
                   </LinearLayout>
 
-                  <!-- TOP CONTROL ROW: EXACTLY 3 PRIMARY CONTROLS (Language, Clipboard, Tap to Speak) -->
                   <LinearLayout
                       android:id="@+id/controlRow"
                       android:layout_width="match_parent"
@@ -727,7 +725,6 @@ jobs:
                       android:orientation="horizontal"
                       android:paddingHorizontal="8dp">
 
-                      <!-- 1. Language Selector -->
                       <LinearLayout
                           android:id="@+id/btnLangSelector"
                           android:layout_width="wrap_content"
@@ -763,7 +760,6 @@ jobs:
                           android:layout_height="1dp"
                           android:layout_weight="1" />
 
-                      <!-- 2. Clipboard -->
                       <FrameLayout
                           android:id="@+id/btnClipboard"
                           android:layout_width="38dp"
@@ -782,7 +778,6 @@ jobs:
                           android:layout_height="1dp"
                           android:layout_weight="1" />
 
-                      <!-- 3. Tap to Speak -->
                       <LinearLayout
                           android:id="@+id/btnTapToSpeak"
                           android:layout_width="wrap_content"
@@ -809,7 +804,6 @@ jobs:
                       </LinearLayout>
                   </LinearLayout>
 
-                  <!-- WORD SUGGESTION STRIP (SHOWN ONLY WHILE TYPING A WORD) -->
                   <LinearLayout
                       android:id="@+id/suggestionRow"
                       android:layout_width="match_parent"
@@ -857,7 +851,6 @@ jobs:
                           android:textSize="13sp" />
                   </LinearLayout>
 
-                  <!-- CLIPBOARD PANEL (SHOWN WHEN CLIPBOARD TAPPED) -->
                   <LinearLayout
                       android:id="@+id/clipboardPanel"
                       android:layout_width="match_parent"
@@ -975,7 +968,6 @@ jobs:
                       </ScrollView>
                   </LinearLayout>
 
-                  <!-- EMOJI PANEL (SHOWN WHEN EMOJI KEY TAPPED) -->
                   <LinearLayout
                       android:id="@+id/emojiPanel"
                       android:layout_width="match_parent"
@@ -1051,7 +1043,6 @@ jobs:
                       </ScrollView>
                   </LinearLayout>
 
-                  <!-- QWERTY / SYMBOLS KEYS CONTAINER -->
                   <LinearLayout
                       android:id="@+id/keysContainer"
                       android:layout_width="match_parent"
@@ -1062,7 +1053,6 @@ jobs:
 
               </LinearLayout>
 
-              <!-- IN-LAYOUT LANGUAGE DROPDOWN (English / Roman Urdu) -->
               <LinearLayout
                   android:id="@+id/langDropdown"
                   android:layout_width="168dp"
@@ -1109,7 +1099,6 @@ jobs:
                       android:textStyle="bold" />
               </LinearLayout>
 
-              <!-- IN-LAYOUT LONG-PRESS ALTERNATE CHARACTERS POPUP -->
               <LinearLayout
                   android:id="@+id/longPressPopup"
                   android:layout_width="wrap_content"
@@ -1466,7 +1455,7 @@ jobs:
               private var isShift = false
               private var isCapsLock = false
               private var lastShiftTapTime = 0L
-              private var symbolsPage = 0 // 0 = alpha, 1 = ?123, 2 = =\<
+              private var symbolsPage = 0
 
               private var isRecording = false
               private var isTranslating = false
@@ -1794,7 +1783,6 @@ jobs:
                   optRomanUrdu.setTextColor(if (lang == "roman_urdu") Color.parseColor("#60A5FA") else Color.parseColor("#E2E8F0"))
               }
 
-              // ================= COMPACT VOICE INPUT FLOW =================
               private fun startVoiceCapture() {
                   if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                       != PackageManager.PERMISSION_GRANTED
@@ -1951,7 +1939,6 @@ jobs:
                   mediaRecorder = null
               }
 
-              // ================= CLIPBOARD HISTORY =================
               private fun captureSystemClipboard() {
                   if (isPasswordField) return
                   try {
@@ -2103,7 +2090,6 @@ jobs:
                   }
               }
 
-              // ================= EMOJI PICKER =================
               private fun openEmojiPanel() {
                   isEmojiOpen = true
                   isClipboardOpen = false
@@ -2228,7 +2214,6 @@ jobs:
                   rootView.requestLayout()
               }
 
-              // ================= WORD SUGGESTIONS & AUTOCORRECT =================
               private fun updateSuggestions() {
                   val enabled = prefs().getBoolean("suggestions_enabled", true)
                   if (!enabled || isPasswordField || isEmojiOpen || isClipboardOpen || currentWord.isEmpty()) {
@@ -2267,7 +2252,6 @@ jobs:
                   hideSuggestions()
               }
 
-              // ================= KEYBOARD RENDERING =================
               private val alphaRows = listOf(
                   listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
                   listOf("a", "s", "d", "f", "g", "h", "j", "k", "l"),
@@ -2287,511 +2271,3 @@ jobs:
                   listOf("£", "€", "¥", "₨", "₹", "^", "°", "=", "{", "}"),
                   listOf("SYM1", "\\", "©", "®", "™", "%", "[", "]", "BACK"),
                   listOf("ABC", "EMOJI", "<", "SPACE", ">", "ENTER")
-              )
-
-              private fun applyOneHandedPadding() {
-                  val mode = prefs().getString("one_handed", "off") ?: "off"
-                  val pad = dp(52)
-                  when (mode) {
-                      "left" -> keysContainer.setPadding(dp(4), 0, pad, 0)
-                      "right" -> keysContainer.setPadding(pad, 0, dp(4), 0)
-                      else -> keysContainer.setPadding(dp(4), 0, dp(4), 0)
-                  }
-              }
-
-              private fun getKeyHeightDp(): Int {
-                  val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-                  val base = when (prefs().getString("kb_height", "normal")) {
-                      "compact" -> 40
-                      "tall" -> 52
-                      else -> 46
-                  }
-                  return if (isLandscape) (base * 0.78f).toInt() else base
-              }
-
-              private fun renderKeys() {
-                  keysContainer.removeAllViews()
-                  applyOneHandedPadding()
-                  val rows = when (symbolsPage) {
-                      1 -> symPage1
-                      2 -> symPage2
-                      else -> alphaRows
-                  }
-                  val keyHeight = dp(getKeyHeightDp())
-                  val outLangText = if (getOutputLang() == "roman_urdu") "Roman Urdu · AI" else "English · Urdu AI"
-
-                  rows.forEachIndexed { rowIndex, rowKeys ->
-                      val rowLayout = LinearLayout(this).apply {
-                          orientation = LinearLayout.HORIZONTAL
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.MATCH_PARENT,
-                              keyHeight
-                          ).apply {
-                              topMargin = dp(5)
-                          }
-                          if (rowIndex == 1 && symbolsPage == 0) {
-                              setPadding(dp(15), 0, dp(15), 0)
-                          }
-                      }
-
-                      rowKeys.forEach { keyVal ->
-                          val weight = when (keyVal) {
-                              "SHIFT", "BACK", "SYM1", "SYM2", "ABC" -> 1.45f
-                              "EMOJI" -> 1.05f
-                              ",", ".", "<", ">" -> 0.9f
-                              "ENTER" -> 1.55f
-                              "SPACE" -> 3.85f
-                              else -> 1.0f
-                          }
-
-                          val keyFrame = FrameLayout(this).apply {
-                              layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
-                                  marginStart = dp(2.5f)
-                                  marginEnd = dp(2.5f)
-                              }
-                          }
-
-                          val isSpecial = keyVal in listOf("SHIFT", "BACK", "SYM1", "SYM2", "ABC", "EMOJI", ",", ".", "<", ">")
-                          val isPill = keyVal in listOf("SPACE", "ENTER")
-
-                          when (keyVal) {
-                              "ENTER" -> keyFrame.setBackgroundResource(R.drawable.bg_enter_pill)
-                              "SHIFT" -> {
-                                  val bg = if (isCapsLock) "#7C3AED" else if (isShift) "#2563EB" else "#0F1320"
-                                  keyFrame.background = createKeyBg(Color.parseColor(bg), "#232B45", false)
-                              }
-                              "SPACE" -> keyFrame.background = createKeyBg(Color.parseColor("#131724"), "#1E253B", true)
-                              isSpecial -> keyFrame.background = createKeyBg(Color.parseColor("#0F1320"), "#1E253B", false)
-                              else -> keyFrame.background = createKeyBg(Color.parseColor("#161A28"), "#252C42", false)
-                          }
-
-                          if (keyVal == "SPACE") {
-                              val spaceRow = LinearLayout(this).apply {
-                                  orientation = LinearLayout.HORIZONTAL
-                                  gravity = Gravity.CENTER
-                                  layoutParams = FrameLayout.LayoutParams(
-                                      FrameLayout.LayoutParams.MATCH_PARENT,
-                                      FrameLayout.LayoutParams.MATCH_PARENT
-                                  )
-                              }
-                              val icon = ImageView(this).apply {
-                                  setImageResource(R.drawable.ic_sparkle)
-                                  layoutParams = LinearLayout.LayoutParams(dp(14), dp(14)).apply { marginEnd = dp(6) }
-                              }
-                              val lbl = TextView(this).apply {
-                                  text = outLangText
-                                  setTextColor(Color.parseColor("#94A3B8"))
-                                  setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                              }
-                              spaceRow.addView(icon)
-                              spaceRow.addView(lbl)
-                              keyFrame.addView(spaceRow)
-                              setupSpacebarTouch(keyFrame)
-                          } else if (keyVal == "BACK") {
-                              val icon = ImageView(this).apply {
-                                  setImageResource(R.drawable.ic_backspace)
-                                  layoutParams = FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER)
-                              }
-                              keyFrame.addView(icon)
-                              setupBackspaceTouch(keyFrame)
-                          } else if (keyVal in listOf("SHIFT", "EMOJI", "ENTER")) {
-                              val resId = when (keyVal) {
-                                  "SHIFT" -> R.drawable.ic_shift
-                                  "EMOJI" -> R.drawable.ic_emoji
-                                  else -> R.drawable.ic_enter
-                              }
-                              val icon = ImageView(this).apply {
-                                  setImageResource(resId)
-                                  layoutParams = FrameLayout.LayoutParams(dp(19), dp(19), Gravity.CENTER)
-                              }
-                              keyFrame.addView(icon)
-                              keyFrame.setOnClickListener {
-                                  performKeyFeedback(it)
-                                  handleKeyTap(keyVal)
-                              }
-                          } else {
-                              val display = when (keyVal) {
-                                  "SYM1" -> "?123"
-                                  "SYM2" -> "=\\<"
-                                  "ABC" -> "ABC"
-                                  else -> if (symbolsPage == 0 && (isShift || isCapsLock)) keyVal.uppercase() else keyVal
-                              }
-
-                              val mainTv = TextView(this).apply {
-                                  text = display
-                                  gravity = Gravity.CENTER
-                                  setTextColor(Color.parseColor("#F1F5F9"))
-                                  setTextSize(
-                                      TypedValue.COMPLEX_UNIT_SP,
-                                      if (keyVal in listOf("SYM1", "SYM2", "ABC")) 13f else 19f
-                                  )
-                                  layoutParams = FrameLayout.LayoutParams(
-                                      FrameLayout.LayoutParams.MATCH_PARENT,
-                                      FrameLayout.LayoutParams.MATCH_PARENT
-                                  )
-                              }
-                              keyFrame.addView(mainTv)
-
-                              // Secondary Number & Symbol Hints
-                              if (symbolsPage == 0) {
-                                  val hint = numberHints[keyVal] ?: symbolHints[keyVal]
-                                  if (hint != null) {
-                                      val hintTv = TextView(this).apply {
-                                          text = hint
-                                          setTextColor(Color.parseColor("#64748B"))
-                                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f)
-                                          setPadding(0, dp(2), dp(4), 0)
-                                          layoutParams = FrameLayout.LayoutParams(
-                                              FrameLayout.LayoutParams.WRAP_CONTENT,
-                                              FrameLayout.LayoutParams.WRAP_CONTENT,
-                                              Gravity.TOP or Gravity.END
-                                          )
-                                      }
-                                      keyFrame.addView(hintTv)
-                                  }
-                              }
-
-                              keyFrame.setOnClickListener {
-                                  longPressPopup.visibility = View.GONE
-                                  performKeyFeedback(it)
-                                  handleKeyTap(keyVal)
-                              }
-
-                              val alts = alternateChars[keyVal]
-                              if (alts != null && symbolsPage == 0) {
-                                  keyFrame.setOnLongClickListener {
-                                      performKeyFeedback(it)
-                                      showLongPressAlternates(alts)
-                                      true
-                                  }
-                              }
-                          }
-
-                          rowLayout.addView(keyFrame)
-                      }
-                      keysContainer.addView(rowLayout)
-                  }
-              }
-
-              private fun showLongPressAlternates(alts: List<String>) {
-                  if (alts.size == 1) {
-                      commitCharacter(alts[0])
-                      return
-                  }
-                  longPressPopup.removeAllViews()
-                  alts.forEach { ch ->
-                      val btn = TextView(this).apply {
-                          text = ch
-                          gravity = Gravity.CENTER
-                          setTextColor(Color.parseColor("#F8FAFC"))
-                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-                          setPadding(dp(10), dp(4), dp(10), dp(4))
-                          setOnClickListener {
-                              performKeyFeedback(it)
-                              commitCharacter(ch)
-                              longPressPopup.visibility = View.GONE
-                          }
-                      }
-                      longPressPopup.addView(btn)
-                  }
-                  longPressPopup.visibility = View.VISIBLE
-              }
-
-              private fun setupSpacebarTouch(spaceView: View) {
-                  val touchSlop = ViewConfiguration.get(this).scaledTouchSlop
-                  var downX = 0f
-                  var lastSlideX = 0f
-                  var isSliding = false
-                  var didLongPress = false
-                  val longPressHandler = Handler(Looper.getMainLooper())
-                  val longPressRunnable = Runnable {
-                      didLongPress = true
-                      performKeyFeedback(spaceView)
-                      val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-                      imm.showInputMethodPicker()
-                  }
-
-                  spaceView.setOnTouchListener { v, event ->
-                      when (event.actionMasked) {
-                          MotionEvent.ACTION_DOWN -> {
-                              downX = event.x
-                              lastSlideX = event.x
-                              isSliding = false
-                              didLongPress = false
-                              v.isPressed = true
-                              longPressHandler.postDelayed(longPressRunnable, 550L)
-                              true
-                          }
-                          MotionEvent.ACTION_MOVE -> {
-                              val dxFromStart = event.x - downX
-                              if (!isSliding && abs(dxFromStart) > touchSlop) {
-                                  isSliding = true
-                                  longPressHandler.removeCallbacks(longPressRunnable)
-                              }
-                              if (isSliding) {
-                                  val step = dp(13).toFloat()
-                                  val delta = event.x - lastSlideX
-                                  if (abs(delta) >= step) {
-                                      val steps = (delta / step).toInt()
-                                      val keyCode = if (steps > 0) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT
-                                      repeat(abs(steps)) {
-                                          sendDownUpKeyEvents(keyCode)
-                                      }
-                                      lastSlideX += steps * step
-                                      v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                                  }
-                              }
-                              true
-                          }
-                          MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                              v.isPressed = false
-                              longPressHandler.removeCallbacks(longPressRunnable)
-                              if (event.actionMasked == MotionEvent.ACTION_UP && !isSliding && !didLongPress) {
-                                  performKeyFeedback(v)
-                                  handleSpaceTap()
-                              }
-                              true
-                          }
-                          else -> false
-                      }
-                  }
-              }
-
-              private fun setupBackspaceTouch(backView: View) {
-                  backView.setOnTouchListener { v, event ->
-                      when (event.actionMasked) {
-                          MotionEvent.ACTION_DOWN -> {
-                              v.isPressed = true
-                              backHoldStart = System.currentTimeMillis()
-                              performKeyFeedback(v)
-                              deleteOneChar()
-
-                              val fastMode = prefs().getString("backspace_speed", "normal") == "fast"
-                              val initialDelay = if (fastMode) 260L else 380L
-                              val charRepeat = if (fastMode) 35L else 55L
-                              val wordRepeat = if (fastMode) 70L else 100L
-
-                              val r = object : Runnable {
-                                  override fun run() {
-                                      val heldMs = System.currentTimeMillis() - backHoldStart
-                                      if (heldMs >= 1300L && !isEmojiSearching) {
-                                          deleteWordBeforeCursor()
-                                          backHandler.postDelayed(this, wordRepeat)
-                                      } else {
-                                          deleteOneChar()
-                                          backHandler.postDelayed(this, charRepeat)
-                                      }
-                                  }
-                              }
-                              backRunnable = r
-                              backHandler.postDelayed(r, initialDelay)
-                              true
-                          }
-                          MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                              v.isPressed = false
-                              backRunnable?.let { backHandler.removeCallbacks(it) }
-                              backRunnable = null
-                              true
-                          }
-                          else -> false
-                      }
-                  }
-              }
-
-              private fun deleteOneChar() {
-                  if (isEmojiSearching && emojiSearchQuery.isNotEmpty()) {
-                      emojiSearchQuery.deleteCharAt(emojiSearchQuery.length - 1)
-                      updateEmojiSearchUi()
-                      return
-                  }
-                  val ic = currentInputConnection ?: return
-                  val selected = ic.getSelectedText(0)
-                  if (TextUtils.isEmpty(selected)) {
-                      ic.deleteSurroundingText(1, 0)
-                      if (currentWord.isNotEmpty()) {
-                          currentWord.deleteCharAt(currentWord.length - 1)
-                      }
-                  } else {
-                      ic.commitText("", 1)
-                      currentWord.clear()
-                  }
-                  updateSuggestions()
-              }
-
-              private fun deleteWordBeforeCursor() {
-                  val ic = currentInputConnection ?: return
-                  val before = ic.getTextBeforeCursor(40, 0)?.toString() ?: ""
-                  if (before.isEmpty()) return
-                  var idx = before.length - 1
-                  while (idx >= 0 && before[idx].isWhitespace()) idx--
-                  while (idx >= 0 && !before[idx].isWhitespace()) idx--
-                  val deleteCount = (before.length - 1) - idx
-                  if (deleteCount > 0) {
-                      ic.deleteSurroundingText(deleteCount, 0)
-                  }
-                  currentWord.clear()
-                  hideSuggestions()
-              }
-
-              private fun handleSpaceTap() {
-                  if (isEmojiSearching) {
-                      emojiSearchQuery.append(" ")
-                      updateEmojiSearchUi()
-                      return
-                  }
-                  val ic = currentInputConnection ?: return
-                  val suggestionsOn = prefs().getBoolean("suggestions_enabled", true)
-                  if (suggestionsOn && !isPasswordField && currentWord.isNotEmpty()) {
-                      val typed = currentWord.toString()
-                      val correction = autoCorrections[typed.lowercase()]
-                      if (correction != null) {
-                          ic.deleteSurroundingText(typed.length, 0)
-                          ic.commitText("$correction ", 1)
-                          currentWord.clear()
-                          hideSuggestions()
-                          return
-                      }
-                  }
-                  ic.commitText(" ", 1)
-                  currentWord.clear()
-                  hideSuggestions()
-              }
-
-              private fun handleKeyTap(keyVal: String) {
-                  when (keyVal) {
-                      "SHIFT" -> {
-                          val now = System.currentTimeMillis()
-                          if (now - lastShiftTapTime < 350L) {
-                              isCapsLock = !isCapsLock
-                              isShift = isCapsLock
-                          } else if (isCapsLock) {
-                              isCapsLock = false
-                              isShift = false
-                          } else {
-                              isShift = !isShift
-                          }
-                          lastShiftTapTime = now
-                          renderKeys()
-                      }
-                      "SYM1" -> {
-                          symbolsPage = 1
-                          renderKeys()
-                      }
-                      "SYM2" -> {
-                          symbolsPage = 2
-                          renderKeys()
-                      }
-                      "ABC" -> {
-                          symbolsPage = 0
-                          renderKeys()
-                      }
-                      "EMOJI" -> {
-                          if (isEmojiOpen) closeSubPanels() else openEmojiPanel()
-                      }
-                      "ENTER" -> {
-                          if (isEmojiSearching) {
-                              isEmojiSearching = false
-                              updateEmojiSearchUi()
-                              return
-                          }
-                          currentWord.clear()
-                          hideSuggestions()
-                          val ic = currentInputConnection ?: return
-                          val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
-                              ?: EditorInfo.IME_ACTION_NONE
-                          if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
-                              ic.performEditorAction(action)
-                          } else {
-                              ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
-                              ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
-                          }
-                      }
-                      else -> {
-                          val out = if (symbolsPage == 0 && (isShift || isCapsLock)) keyVal.uppercase() else keyVal
-                          commitCharacter(out)
-                          if (symbolsPage == 0 && isShift && !isCapsLock) {
-                              isShift = false
-                              renderKeys()
-                          }
-                      }
-                  }
-              }
-
-              private fun commitCharacter(out: String) {
-                  if (isEmojiSearching) {
-                      emojiSearchQuery.append(out)
-                      updateEmojiSearchUi()
-                      return
-                  }
-                  val ic = currentInputConnection ?: return
-                  ic.commitText(out, 1)
-                  if (out.length == 1 && out[0].isLetterOrDigit()) {
-                      currentWord.append(out)
-                      updateSuggestions()
-                  } else {
-                      currentWord.clear()
-                      hideSuggestions()
-                  }
-              }
-
-              private fun performKeyFeedback(view: View) {
-                  if (prefs().getBoolean("haptic_enabled", true)) {
-                      view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                  }
-                  if (prefs().getBoolean("sound_enabled", false)) {
-                      val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-                      am?.playSoundEffect(AudioManager.FX_KEY_CLICK)
-                  }
-              }
-
-              private fun createKeyBg(normalColor: Int, strokeColor: Int, pill: Boolean): StateListDrawable {
-                  val radius = dp(if (pill) 22 else 10).toFloat()
-                  val normal = GradientDrawable().apply {
-                      setColor(normalColor)
-                      setStroke(dp(0.8f), Color.parseColor("#20263B"))
-                      cornerRadius = radius
-                  }
-                  val pressed = GradientDrawable().apply {
-                      setColor(Color.parseColor("#2A324D"))
-                      setStroke(dp(1), Color.parseColor("#60A5FA"))
-                      cornerRadius = radius
-                  }
-                  return StateListDrawable().apply {
-                      addState(intArrayOf(android.R.attr.state_pressed), pressed)
-                      addState(intArrayOf(), normal)
-                  }
-              }
-
-              private fun dp(value: Int): Int = dp(value.toFloat())
-
-              private fun dp(value: Float): Int =
-                  TypedValue.applyDimension(
-                      TypedValue.COMPLEX_UNIT_DIP,
-                      value,
-                      resources.displayMetrics
-                  ).toInt()
-          }
-          EOF
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Accept Android SDK licenses
-        run: yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: urdu-ai-keyboard-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
