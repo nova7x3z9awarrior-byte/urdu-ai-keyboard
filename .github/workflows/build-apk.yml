@@ -63,8 +63,8 @@ jobs:
                   applicationId = "com.urduai.keyboard"
                   minSdk = 24
                   targetSdk = 35
-                  versionCode = 7
-                  versionName = "3.4"
+                  versionCode = 8
+                  versionName = "3.5"
               }
 
               buildTypes {
@@ -984,16 +984,16 @@ jobs:
                   android:focusable="false"
                   android:focusableInTouchMode="false"
                   android:orientation="vertical"
-                  android:paddingTop="8dp"
-                  android:paddingBottom="8dp">
+                  android:paddingTop="6dp"
+                  android:paddingBottom="6dp">
 
-                  <!-- FLOATING VOICE / AI PILL MATCHING SCREENSHOT (#353535 + #525B73 border) -->
+                  <!-- FLOATING VOICE / AI PILL (STRAIGHT TEXT, LARGER FONT, SMOOTH SCROLL) -->
                   <LinearLayout
                       android:id="@+id/voiceBar"
                       android:layout_width="match_parent"
-                      android:layout_height="50dp"
+                      android:layout_height="52dp"
                       android:layout_marginHorizontal="8dp"
-                      android:layout_marginBottom="8dp"
+                      android:layout_marginBottom="6dp"
                       android:background="@drawable/bg_voice_bar"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
@@ -1014,23 +1014,34 @@ jobs:
                               android:src="@drawable/ic_mic" />
                       </FrameLayout>
 
-                      <TextView
-                          android:id="@+id/tvVoiceStatus"
+                      <HorizontalScrollView
+                          android:id="@+id/voiceScroll"
                           android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_marginHorizontal="12dp"
+                          android:layout_height="match_parent"
+                          android:layout_marginHorizontal="10dp"
                           android:layout_weight="1"
-                          android:ellipsize="start"
-                          android:singleLine="true"
-                          android:text="Listening in Urdu..."
-                          android:textColor="#F5F5F5"
-                          android:textSize="14sp"
-                          android:textStyle="italic" />
+                          android:fillViewport="true"
+                          android:focusable="false"
+                          android:focusableInTouchMode="false"
+                          android:scrollbars="none">
+
+                          <TextView
+                              android:id="@+id/tvVoiceStatus"
+                              android:layout_width="wrap_content"
+                              android:layout_height="match_parent"
+                              android:focusable="false"
+                              android:gravity="center_vertical"
+                              android:singleLine="true"
+                              android:text="Listening in Urdu..."
+                              android:textColor="#F5F5F5"
+                              android:textSize="17sp"
+                              android:textStyle="normal" />
+                      </HorizontalScrollView>
 
                       <FrameLayout
                           android:id="@+id/btnAiWriteToolbarMic"
-                          android:layout_width="32dp"
-                          android:layout_height="32dp"
+                          android:layout_width="34dp"
+                          android:layout_height="34dp"
                           android:layout_marginEnd="6dp"
                           android:background="@drawable/bg_voice_btn_dark"
                           android:contentDescription="Voice Input"
@@ -1053,7 +1064,7 @@ jobs:
                           android:paddingHorizontal="14dp"
                           android:text="Go"
                           android:textColor="#F5F5F5"
-                          android:textSize="12.5sp"
+                          android:textSize="13sp"
                           android:textStyle="bold"
                           android:visibility="gone" />
 
@@ -1067,7 +1078,7 @@ jobs:
                           android:paddingHorizontal="14dp"
                           android:text="Stop"
                           android:textColor="#F5F5F5"
-                          android:textSize="12.5sp"
+                          android:textSize="13sp"
                           android:textStyle="bold" />
 
                       <FrameLayout
@@ -1085,14 +1096,14 @@ jobs:
                       </FrameLayout>
                   </LinearLayout>
 
-                  <!-- TOP TOOLBAR MATCHING REFERENCE: Language Pill | Clipboard Pill | 4 AI Icons -->
+                  <!-- TOP TOOLBAR -->
                   <LinearLayout
                       android:id="@+id/controlRow"
                       android:layout_width="match_parent"
-                      android:layout_height="38dp"
+                      android:layout_height="36dp"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
-                      android:paddingHorizontal="10dp">
+                      android:paddingHorizontal="8dp">
 
                       <LinearLayout
                           android:id="@+id/btnLangSelector"
@@ -1123,7 +1134,7 @@ jobs:
                       <FrameLayout
                           android:id="@+id/btnClipboard"
                           android:layout_width="28dp"
-                          android:layout_height="32dp"
+                          android:layout_height="30dp"
                           android:background="@drawable/bg_special_rect"
                           android:contentDescription="Clipboard">
 
@@ -1141,14 +1152,14 @@ jobs:
 
                       <LinearLayout
                           android:layout_width="wrap_content"
-                          android:layout_height="32dp"
+                          android:layout_height="30dp"
                           android:gravity="center_vertical"
                           android:orientation="horizontal">
 
                           <FrameLayout
                               android:id="@+id/btnVoiceTranslate"
                               android:layout_width="34dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="6dp"
                               android:background="@drawable/bg_ai_box"
                               android:contentDescription="Voice to Translate">
@@ -1163,7 +1174,7 @@ jobs:
                           <FrameLayout
                               android:id="@+id/btnWriteTranslate"
                               android:layout_width="34dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="6dp"
                               android:background="@drawable/bg_ai_box"
                               android:contentDescription="Write to Translate">
@@ -1178,7 +1189,7 @@ jobs:
                           <FrameLayout
                               android:id="@+id/btnAiWrite"
                               android:layout_width="34dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:layout_marginEnd="6dp"
                               android:background="@drawable/bg_ai_box"
                               android:contentDescription="AI Write for Me">
@@ -1193,7 +1204,7 @@ jobs:
                           <FrameLayout
                               android:id="@+id/btnAiRefine"
                               android:layout_width="34dp"
-                              android:layout_height="32dp"
+                              android:layout_height="30dp"
                               android:background="@drawable/bg_ai_box"
                               android:contentDescription="AI Refine">
 
@@ -1210,7 +1221,7 @@ jobs:
                   <LinearLayout
                       android:id="@+id/suggestionRow"
                       android:layout_width="match_parent"
-                      android:layout_height="38dp"
+                      android:layout_height="36dp"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
                       android:paddingHorizontal="8dp"
@@ -1254,11 +1265,11 @@ jobs:
                           android:textSize="13sp" />
                   </LinearLayout>
 
-                  <!-- CLIPBOARD PANEL MATCHING SCREENSHOT (Back | Title | Toggle Icon | Pencil Icon + 2 Columns) -->
+                  <!-- CLIPBOARD PANEL -->
                   <LinearLayout
                       android:id="@+id/clipboardPanel"
                       android:layout_width="match_parent"
-                      android:layout_height="242dp"
+                      android:layout_height="226dp"
                       android:layout_marginTop="4dp"
                       android:orientation="vertical"
                       android:paddingHorizontal="10dp"
@@ -1295,7 +1306,6 @@ jobs:
                               android:textSize="18sp"
                               android:textStyle="bold" />
 
-                          <!-- Crash-proof Toggle Pill Icon -->
                           <FrameLayout
                               android:id="@+id/btnClipToggle"
                               android:layout_width="36dp"
@@ -1327,7 +1337,6 @@ jobs:
                           </FrameLayout>
                       </LinearLayout>
 
-                      <!-- Manage / Multi-Select & Undo/Redo Strip -->
                       <LinearLayout
                           android:id="@+id/clipToolsRow"
                           android:layout_width="match_parent"
@@ -1388,7 +1397,6 @@ jobs:
                           </FrameLayout>
                       </LinearLayout>
 
-                      <!-- Inline Clipboard Item Editor Bar -->
                       <LinearLayout
                           android:id="@+id/clipEditBar"
                           android:layout_width="match_parent"
@@ -1408,7 +1416,7 @@ jobs:
                               android:layout_weight="1"
                               android:maxLines="2"
                               android:textColor="#F5F5F5"
-                              android:textSize="12.5sp" />
+                              android:textSize="14sp" />
 
                           <TextView
                               android:id="@+id/btnClipEditSave"
@@ -1435,7 +1443,6 @@ jobs:
                               android:textSize="11sp" />
                       </LinearLayout>
 
-                      <!-- Full-Text Reader Card -->
                       <LinearLayout
                           android:id="@+id/clipReadCard"
                           android:layout_width="match_parent"
@@ -1495,7 +1502,6 @@ jobs:
                           </LinearLayout>
                       </LinearLayout>
 
-                      <!-- Long-Press Context Options (Paste, Pin, Edit, Read) -->
                       <LinearLayout
                           android:id="@+id/clipLongPressMenu"
                           android:layout_width="match_parent"
@@ -1557,7 +1563,6 @@ jobs:
                               android:textStyle="bold" />
                       </LinearLayout>
 
-                      <!-- 2-Column Clipboard Grid Matching Screenshot -->
                       <ScrollView
                           android:id="@+id/clipListScroll"
                           android:layout_width="match_parent"
@@ -1590,7 +1595,6 @@ jobs:
                           </LinearLayout>
                       </ScrollView>
 
-                      <!-- ONLY 3 OPTIONS AT BOTTOM WHEN ITEM SELECTED (NOTHING BELOW) -->
                       <LinearLayout
                           android:id="@+id/clipBottomThreeBar"
                           android:layout_width="match_parent"
@@ -1704,7 +1708,7 @@ jobs:
 
                       <ScrollView
                           android:layout_width="match_parent"
-                          android:layout_height="150dp"
+                          android:layout_height="146dp"
                           android:layout_marginTop="4dp"
                           android:focusable="false">
 
@@ -1721,13 +1725,21 @@ jobs:
                       android:id="@+id/keysContainer"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_marginTop="4dp"
+                      android:layout_marginTop="2dp"
                       android:focusable="false"
                       android:focusableInTouchMode="false"
                       android:orientation="vertical"
-                      android:paddingHorizontal="4dp" />
+                      android:paddingHorizontal="2dp" />
 
               </LinearLayout>
+
+              <!-- TRANSPARENT CATCH-ALL OVERLAY BACKDROP FOR AUTO-DISMISSING DROPDOWNS -->
+              <View
+                  android:id="@+id/overlayDismissCatcher"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:background="@android:color/transparent"
+                  android:visibility="gone" />
 
               <!-- LANGUAGE DROPDOWN (ا ب ج / E / RU) -->
               <LinearLayout
@@ -1736,9 +1748,9 @@ jobs:
                   android:layout_height="wrap_content"
                   android:layout_gravity="top|start"
                   android:layout_marginStart="8dp"
-                  android:layout_marginTop="42dp"
+                  android:layout_marginTop="40dp"
                   android:background="@drawable/bg_voice_bar"
-                  android:elevation="12dp"
+                  android:elevation="14dp"
                   android:orientation="vertical"
                   android:padding="6dp"
                   android:visibility="gone">
@@ -1777,11 +1789,11 @@ jobs:
                       android:textStyle="bold" />
               </LinearLayout>
 
-              <!-- KEY TAP PREVIEW BUBBLE (TRANSLATION-BASED, ZERO LAYOUT PASS) -->
+              <!-- KEY TAP PREVIEW BUBBLE -->
               <TextView
                   android:id="@+id/keyPreviewBubble"
                   android:layout_width="42dp"
-                  android:layout_height="48dp"
+                  android:layout_height="46dp"
                   android:layout_gravity="top|start"
                   android:background="@drawable/bg_key_preview"
                   android:elevation="18dp"
@@ -1791,7 +1803,7 @@ jobs:
                   android:textStyle="bold"
                   android:visibility="gone" />
 
-              <!-- SLIDE-TO-SELECT LONG-PRESS PUNCTUATION / ALTERNATE POPUP -->
+              <!-- SLIDE-TO-SELECT LONG-PRESS POPUP -->
               <LinearLayout
                   android:id="@+id/longPressPopup"
                   android:layout_width="wrap_content"
@@ -2357,11 +2369,12 @@ jobs:
               private val visitedKeys = mutableListOf<String>()
               private val trailPath = Path()
               private val minGlideDistancePx = TypedValue.applyDimension(
-                  TypedValue.COMPLEX_UNIT_DIP, 38f, context.resources.displayMetrics
+                  TypedValue.COMPLEX_UNIT_DIP, 44f, context.resources.displayMetrics
               )
 
               private var downX = 0f
               private var downY = 0f
+              private var downTime = 0L
               private var activePointerId = -1
               private var isGliding = false
               private var startedOnAlpha = false
@@ -2403,6 +2416,7 @@ jobs:
                           activePointerId = ev.getPointerId(0)
                           downX = ev.x
                           downY = ev.y
+                          downTime = System.currentTimeMillis()
                           isGliding = false
                           visitedKeys.clear()
                           trailPath.reset()
@@ -2417,6 +2431,7 @@ jobs:
                       }
                       MotionEvent.ACTION_MOVE -> {
                           if (!startedOnAlpha || ev.pointerCount > 1) return false
+                          if (System.currentTimeMillis() - downTime < 90L) return false
                           val idx = ev.findPointerIndex(activePointerId)
                           if (idx < 0) return false
                           val x = ev.getX(idx)
@@ -2735,6 +2750,8 @@ jobs:
           import android.text.Spanned
           import android.text.TextUtils
           import android.text.style.ForegroundColorSpan
+          import android.text.style.RelativeSizeSpan
+          import android.text.style.StyleSpan
           import android.util.TypedValue
           import android.view.ContextThemeWrapper
           import android.view.Gravity
@@ -2748,6 +2765,7 @@ jobs:
           import android.view.inputmethod.InputConnection
           import android.view.inputmethod.InputMethodManager
           import android.widget.FrameLayout
+          import android.widget.HorizontalScrollView
           import android.widget.ImageView
           import android.widget.LinearLayout
           import android.widget.ScrollView
@@ -2777,6 +2795,7 @@ jobs:
               private lateinit var voiceBar: LinearLayout
               private lateinit var voiceMicRing: FrameLayout
               private lateinit var ivVoiceBarIcon: ImageView
+              private lateinit var voiceScroll: HorizontalScrollView
               private lateinit var tvVoiceStatus: TextView
               private lateinit var btnAiWriteToolbarMic: FrameLayout
               private lateinit var btnGoWriteTranslate: TextView
@@ -2797,6 +2816,7 @@ jobs:
               private lateinit var tvSug2: TextView
               private lateinit var tvSug3: TextView
 
+              private lateinit var overlayDismissCatcher: View
               private lateinit var langDropdown: LinearLayout
               private lateinit var optUrduDefault: TextView
               private lateinit var optEnglish: TextView
@@ -2852,11 +2872,13 @@ jobs:
               private var clipEditBuffer = StringBuilder()
               private var lastAppPackage = ""
 
-              // Fast in-place label update cache (no full view rebuild on shift!)
+              // Fast caches for zero-lag typing
               private val alphaLabelRefs = mutableListOf<Pair<String, TextView>>()
+              private val keyCoordCache = HashMap<View, RectF>()
               private var shiftIconView: ImageView? = null
               private var cachedVibrator: Vibrator? = null
               private var cachedAudioManager: AudioManager? = null
+              private val feedbackExecutor = Executors.newSingleThreadExecutor()
 
               private var currentWord = StringBuilder()
               private var toolbarTextBuffer = StringBuilder()
@@ -2870,7 +2892,7 @@ jobs:
                   override fun run() {
                       cursorVisible = !cursorVisible
                       renderToolbarBufferWithCursor()
-                      cursorHandler.postDelayed(this, 520L)
+                      cursorHandler.postDelayed(this, 500L)
                   }
               }
 
@@ -2983,6 +3005,7 @@ jobs:
                   stopButtonBlink()
                   releaseRecorder()
                   executor.shutdownNow()
+                  feedbackExecutor.shutdownNow()
               }
 
               override fun onCreateInputView(): View {
@@ -2994,6 +3017,7 @@ jobs:
                   voiceBar = rootView.findViewById(R.id.voiceBar)
                   voiceMicRing = rootView.findViewById(R.id.voiceMicRing)
                   ivVoiceBarIcon = rootView.findViewById(R.id.ivVoiceBarIcon)
+                  voiceScroll = rootView.findViewById(R.id.voiceScroll)
                   tvVoiceStatus = rootView.findViewById(R.id.tvVoiceStatus)
                   btnAiWriteToolbarMic = rootView.findViewById(R.id.btnAiWriteToolbarMic)
                   btnGoWriteTranslate = rootView.findViewById(R.id.btnGoWriteTranslate)
@@ -3014,6 +3038,7 @@ jobs:
                   tvSug2 = rootView.findViewById(R.id.tvSug2)
                   tvSug3 = rootView.findViewById(R.id.tvSug3)
 
+                  overlayDismissCatcher = rootView.findViewById(R.id.overlayDismissCatcher)
                   langDropdown = rootView.findViewById(R.id.langDropdown)
                   optUrduDefault = rootView.findViewById(R.id.optUrduDefault)
                   optEnglish = rootView.findViewById(R.id.optEnglish)
@@ -3047,6 +3072,7 @@ jobs:
 
                   keysContainer.onGlideStart = {
                       keyPreviewBubble.visibility = View.GONE
+                      dismissFloatingOverlays()
                   }
                   keysContainer.onGlideFinished = { visited ->
                       handleGlideResult(visited)
@@ -3078,8 +3104,7 @@ jobs:
                   undoStack.clear()
                   redoStack.clear()
                   hideSuggestions()
-                  langDropdown.visibility = View.GONE
-                  longPressPopup.visibility = View.GONE
+                  dismissFloatingOverlays()
                   keyPreviewBubble.visibility = View.GONE
 
                   if (switchedApp) {
@@ -3117,16 +3142,44 @@ jobs:
                   stopButtonBlink()
                   currentWord.clear()
                   hideSuggestions()
-                  langDropdown.visibility = View.GONE
-                  longPressPopup.visibility = View.GONE
+                  dismissFloatingOverlays()
                   keyPreviewBubble.visibility = View.GONE
+              }
+
+              private fun dismissFloatingOverlays() {
+                  if (langDropdown.visibility != View.GONE) {
+                      langDropdown.visibility = View.GONE
+                  }
+                  if (overlayDismissCatcher.visibility != View.GONE) {
+                      overlayDismissCatcher.visibility = View.GONE
+                  }
+                  if (longPressPopup.visibility != View.GONE) {
+                      longPressPopup.visibility = View.GONE
+                  }
+              }
+
+              private fun toggleLangDropdown() {
+                  val show = langDropdown.visibility != View.VISIBLE
+                  if (show) {
+                      longPressPopup.visibility = View.GONE
+                      langDropdown.visibility = View.VISIBLE
+                      overlayDismissCatcher.visibility = View.VISIBLE
+                  } else {
+                      dismissFloatingOverlays()
+                  }
               }
 
               private fun applyTheme() {
                   val isLight = prefs().getString("kb_theme", "dark") == "light"
                   rootFrame.setBackgroundColor(Color.parseColor(if (isLight) "#ECEFF4" else "#1E1E1E"))
                   val glidePref = prefs().getBoolean("glide_enabled", true)
-                  keysContainer.glideEnabled = glidePref && !isUrduInput && symbolsPage == 0 && !isEmojiOpen && !isClipboardOpen
+                  keysContainer.glideEnabled = glidePref &&
+                      !isUrduInput &&
+                      symbolsPage == 0 &&
+                      !isEmojiOpen &&
+                      !isClipboardOpen &&
+                      !isWriteTranslateMode &&
+                      !isAiWriteToolbarOpen
               }
 
               private fun applyAutoCapitalization(info: EditorInfo?) {
@@ -3153,34 +3206,40 @@ jobs:
               }
 
               private fun setupControls() {
+                  overlayDismissCatcher.setOnTouchListener { _, _ ->
+                      dismissFloatingOverlays()
+                      true
+                  }
+
                   btnLangSelector.setOnClickListener {
-                      langDropdown.visibility = if (langDropdown.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+                      toggleLangDropdown()
                   }
                   btnLangSelector.setOnLongClickListener {
+                      dismissFloatingOverlays()
                       openAppSettings()
                       true
                   }
 
                   optUrduDefault.setOnClickListener {
                       setOutputLang("urdu_default")
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                   }
                   optEnglish.setOnClickListener {
                       setOutputLang("english")
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                   }
                   optRomanUrdu.setOnClickListener {
                       setOutputLang("roman_urdu")
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                   }
 
                   btnClipboard.setOnClickListener {
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                       if (isClipboardOpen) closeSubPanels() else openClipboardPanel()
                   }
 
                   btnVoiceTranslate.setOnClickListener {
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                       if (isTranslating) return@setOnClickListener
                       if (isRecording && activeVoiceMode == "translate") {
                           stopAudioAndProcess()
@@ -3190,7 +3249,7 @@ jobs:
                   }
 
                   btnWriteTranslate.setOnClickListener {
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                       if (isTranslating) return@setOnClickListener
                       if (isWriteTranslateMode) {
                           if (toolbarTextBuffer.isNotEmpty()) submitWriteToTranslate()
@@ -3201,7 +3260,7 @@ jobs:
                   }
 
                   btnAiWrite.setOnClickListener {
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                       if (isTranslating) return@setOnClickListener
                       if (isRecording && activeVoiceMode == "ai_write") {
                           stopAudioAndProcess()
@@ -3213,6 +3272,7 @@ jobs:
                   }
 
                   btnAiWriteToolbarMic.setOnClickListener {
+                      dismissFloatingOverlays()
                       if (isTranslating) return@setOnClickListener
                       if (isRecording && activeVoiceMode == "ai_write") {
                           stopAudioAndProcess()
@@ -3222,25 +3282,29 @@ jobs:
                   }
 
                   btnAiRefine.setOnClickListener {
-                      langDropdown.visibility = View.GONE
+                      dismissFloatingOverlays()
                       if (isTranslating || isRecording) return@setOnClickListener
                       refineCurrentFieldText()
                   }
 
                   btnGoWriteTranslate.setOnClickListener {
+                      dismissFloatingOverlays()
                       if (isAiWriteToolbarOpen) submitAiWriteText()
                       else submitWriteToTranslate()
                   }
 
                   btnStopVoice.setOnClickListener {
+                      dismissFloatingOverlays()
                       if (isRecording) stopAudioAndProcess()
                   }
 
                   btnCancelVoice.setOnClickListener {
+                      dismissFloatingOverlays()
                       cancelVoiceOrWriteMode()
                   }
 
                   rootView.findViewById<View>(R.id.btnCloseClipboard).setOnClickListener {
+                      dismissFloatingOverlays()
                       selectedClipIndex = -1
                       editingClipIndex = -1
                       stopCursorBlink()
@@ -3331,6 +3395,7 @@ jobs:
                   }
 
                   val sugClick = View.OnClickListener { v ->
+                      dismissFloatingOverlays()
                       val chosen = (v as TextView).text.toString()
                       if (chosen.isNotEmpty()) applyWordSuggestion(chosen)
                   }
@@ -3382,12 +3447,12 @@ jobs:
                   optRomanUrdu.setTextColor(if (lang == "roman_urdu") Color.parseColor("#93C5FD") else Color.parseColor("#F5F5F5"))
               }
 
-              // ================= VISIBLE BLINKING CURSOR FOR TOOLBAR TYPING =================
+              // ================= BIGGER VISIBLE BLINKING CURSOR & FAST NON-ITALIC TEXT =================
               private fun startCursorBlink() {
                   stopCursorBlink()
                   cursorVisible = true
                   renderToolbarBufferWithCursor()
-                  cursorHandler.postDelayed(cursorRunnable, 520L)
+                  cursorHandler.postDelayed(cursorRunnable, 500L)
               }
 
               private fun stopCursorBlink() {
@@ -3401,6 +3466,8 @@ jobs:
                       val span = SpannableString("$txt$cursorChar")
                       if (cursorVisible) {
                           span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                          span.setSpan(RelativeSizeSpan(1.22f), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                          span.setSpan(StyleSpan(Typeface.BOLD), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                       }
                       tvClipEditDraft.text = span
                       return
@@ -3412,6 +3479,8 @@ jobs:
                           val span = SpannableString("$cursorChar$hint")
                           if (cursorVisible) {
                               span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(RelativeSizeSpan(1.25f), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(StyleSpan(Typeface.BOLD), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
                           span.setSpan(ForegroundColorSpan(Color.parseColor("#BDBDBD")), 1, span.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           tvVoiceStatus.text = span
@@ -3419,8 +3488,11 @@ jobs:
                           val span = SpannableString("$txt$cursorChar")
                           if (cursorVisible) {
                               span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(RelativeSizeSpan(1.25f), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(StyleSpan(Typeface.BOLD), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
                           tvVoiceStatus.text = span
+                          voiceScroll.post { voiceScroll.fullScroll(View.FOCUS_RIGHT) }
                       }
                   }
               }
@@ -3464,6 +3536,7 @@ jobs:
                   symbolsPage = 0
                   toolbarTextBuffer.clear()
                   startButtonBlink(btnAiWrite)
+                  applyTheme()
                   renderKeys()
 
                   voiceBar.visibility = View.VISIBLE
@@ -3498,6 +3571,7 @@ jobs:
                           isAiWriteToolbarOpen = false
                           toolbarTextBuffer.clear()
                           stopButtonBlink()
+                          applyTheme()
                           handleAiOutputResult(result)
                       }
                   }
@@ -3595,6 +3669,7 @@ jobs:
                           isTranslating = false
                           isAiWriteToolbarOpen = false
                           stopButtonBlink()
+                          applyTheme()
                           handleAiOutputResult(result)
                       }
                   }
@@ -3618,6 +3693,7 @@ jobs:
                   symbolsPage = 0
                   toolbarTextBuffer.clear()
                   startButtonBlink(btnWriteTranslate)
+                  applyTheme()
                   renderKeys()
 
                   voiceBar.visibility = View.VISIBLE
@@ -3651,6 +3727,7 @@ jobs:
                           isWriteTranslateMode = false
                           toolbarTextBuffer.clear()
                           stopButtonBlink()
+                          applyTheme()
                           handleAiOutputResult(result)
                       }
                   }
@@ -3780,6 +3857,7 @@ jobs:
                   stopMicAnimation()
                   stopButtonBlink()
                   releaseRecorder()
+                  applyTheme()
                   collapseVoiceBar()
               }
 
@@ -3802,7 +3880,7 @@ jobs:
               private fun collapseVoiceBar() {
                   stopCursorBlink()
                   stopButtonBlink()
-                  voiceBar.animate().alpha(0f).setDuration(140).withEndAction {
+                  voiceBar.animate().alpha(0f).setDuration(130).withEndAction {
                       voiceBar.visibility = View.GONE
                       voiceBar.alpha = 1f
                       rootView.requestLayout()
@@ -4190,6 +4268,7 @@ jobs:
                           setTextColor(Color.parseColor(if (idx == activeEmojiCategory) "#93C5FD" else "#BDBDBD"))
                           layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                           setOnClickListener {
+                              dismissFloatingOverlays()
                               activeEmojiCategory = idx
                               renderEmojiTabs()
                               renderEmojiGrid()
@@ -4243,6 +4322,7 @@ jobs:
                               val em = rowItems[i].ch
                               tv.text = em
                               tv.setOnClickListener {
+                                  dismissFloatingOverlays()
                                   performKeyFeedback(it)
                                   currentInputConnection?.commitText(em, 1)
                                   recordEdit("", em)
@@ -4280,6 +4360,7 @@ jobs:
                                   marginEnd = dp(4)
                               }
                               setOnClickListener {
+                                  dismissFloatingOverlays()
                                   performKeyFeedback(it)
                                   insertPngSticker(st)
                               }
@@ -4469,7 +4550,6 @@ jobs:
                   }
               }
 
-              // ================= FAST IN-PLACE SHIFT UPDATE (NO REBUILD LAG!) =================
               private fun updateShiftVisualsFast() {
                   if (isUrduInput && symbolsPage == 0) {
                       renderKeys()
@@ -4488,7 +4568,7 @@ jobs:
                   )
               }
 
-              // ================= KEYBOARD LAYOUTS (EXACT REFERENCE SPEC) =================
+              // ================= WIDER KEYBOARD PROPORTIONS MATCHING SCREENSHOT =================
               private val numberRow = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")
 
               private val enAlphaRows = listOf(
@@ -4530,18 +4610,18 @@ jobs:
                   val mode = prefs().getString("one_handed", "off") ?: "off"
                   val pad = dp(52)
                   when (mode) {
-                      "left" -> keysContainer.setPadding(dp(4), 0, pad, 0)
-                      "right" -> keysContainer.setPadding(pad, 0, dp(4), 0)
-                      else -> keysContainer.setPadding(dp(4), 0, dp(4), 0)
+                      "left" -> keysContainer.setPadding(dp(2), 0, pad, 0)
+                      "right" -> keysContainer.setPadding(pad, 0, dp(2), 0)
+                      else -> keysContainer.setPadding(dp(2), 0, dp(2), 0)
                   }
               }
 
               private fun getKeyHeightDp(): Int {
                   val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
                   val base = when (prefs().getString("kb_height", "normal")) {
-                      "compact" -> 42
-                      "tall" -> 52
-                      else -> 46
+                      "compact" -> 38
+                      "tall" -> 46
+                      else -> 42
                   }
                   return if (isLandscape) (base * 0.78f).toInt() else base
               }
@@ -4549,6 +4629,7 @@ jobs:
               private fun renderKeys() {
                   keysContainer.removeAllViews()
                   alphaLabelRefs.clear()
+                  keyCoordCache.clear()
                   shiftIconView = null
                   applyOneHandedPadding()
                   applyTheme()
@@ -4566,6 +4647,7 @@ jobs:
 
                   val keyHeight = dp(getKeyHeightDp())
                   val alphaViews = mutableListOf<Pair<String, View>>()
+                  val allKeyFrames = mutableListOf<View>()
                   val robotoFace = Typeface.create("sans-serif", Typeface.NORMAL)
 
                   rows.forEachIndexed { rowIndex, rowKeys ->
@@ -4574,31 +4656,32 @@ jobs:
                           orientation = LinearLayout.HORIZONTAL
                           layoutParams = LinearLayout.LayoutParams(
                               LinearLayout.LayoutParams.MATCH_PARENT,
-                              if (showNumRow && rowIndex == 0) dp(34) else keyHeight
+                              if (showNumRow && rowIndex == 0) dp(32) else keyHeight
                           ).apply {
-                              topMargin = dp(6)
+                              topMargin = dp(4.5f)
                           }
                           if (isAlphaRow2) {
-                              setPadding(dp(18), 0, dp(18), 0)
+                              setPadding(dp(12), 0, dp(12), 0)
                           }
                       }
 
                       rowKeys.forEach { keyVal ->
                           val weight = when (keyVal) {
-                              "SHIFT", "BACK", "SYM1", "SYM2", "ABC" -> 1.45f
+                              "SHIFT", "BACK", "SYM1", "SYM2", "ABC" -> 1.42f
                               "EMOJI" -> 1.0f
-                              ",", ".", "،", "۔", "<", ">" -> 0.9f
-                              "ENTER" -> 1.55f
-                              "SPACE" -> 3.9f
+                              ",", ".", "،", "۔", "<", ">" -> 0.88f
+                              "ENTER" -> 1.48f
+                              "SPACE" -> 3.85f
                               else -> 1.0f
                           }
 
                           val keyFrame = FrameLayout(this).apply {
                               layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
-                                  marginStart = dp(2.5f)
-                                  marginEnd = dp(2.5f)
+                                  marginStart = dp(1.6f)
+                                  marginEnd = dp(1.6f)
                               }
                           }
+                          allKeyFrames.add(keyFrame)
 
                           val isSpecialSlate = keyVal in listOf("SHIFT", "BACK", "SYM1", "SYM2", "ABC", ",", ".", "،", "۔", "<", ">", "ENTER")
                           val normKeyBg = Color.parseColor(if (isLight) "#FFFFFF" else "#383838")
@@ -4634,7 +4717,7 @@ jobs:
                           } else if (keyVal == "BACK") {
                               val icon = ImageView(this).apply {
                                   setImageResource(R.drawable.ic_backspace)
-                                  layoutParams = FrameLayout.LayoutParams(dp(21), dp(21), Gravity.CENTER)
+                                  layoutParams = FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER)
                               }
                               keyFrame.addView(icon)
                               setupBackspaceTouch(keyFrame)
@@ -4646,7 +4729,7 @@ jobs:
                               }
                               val icon = ImageView(this).apply {
                                   setImageResource(resId)
-                                  layoutParams = FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER)
+                                  layoutParams = FrameLayout.LayoutParams(dp(19), dp(19), Gravity.CENTER)
                               }
                               if (keyVal == "SHIFT") {
                                   shiftIconView = icon
@@ -4662,6 +4745,7 @@ jobs:
                               keyFrame.setOnTouchListener { v, event ->
                                   when (event.actionMasked) {
                                       MotionEvent.ACTION_DOWN -> {
+                                          dismissFloatingOverlays()
                                           v.isPressed = true
                                           performKeyFeedback(v)
                                           handleKeyTap(keyVal)
@@ -4711,7 +4795,7 @@ jobs:
                                           typeface = robotoFace
                                           setTextColor(hintCol)
                                           setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f)
-                                          setPadding(0, dp(2), dp(5), 0)
+                                          setPadding(0, dp(1.5f), dp(4), 0)
                                           layoutParams = FrameLayout.LayoutParams(
                                               FrameLayout.LayoutParams.WRAP_CONTENT,
                                               FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -4731,12 +4815,24 @@ jobs:
                       keysContainer.addView(rowLayout)
                   }
 
+                  // Pre-cache all key coordinates once for zero-lag typing & glide
                   keysContainer.post {
+                      val parentLoc = IntArray(2)
+                      val rootLoc = IntArray(2)
+                      keysContainer.getLocationInWindow(parentLoc)
+                      rootFrame.getLocationInWindow(rootLoc)
+
+                      allKeyFrames.forEach { kv ->
+                          val loc = IntArray(2)
+                          kv.getLocationInWindow(loc)
+                          val rx = (loc[0] - rootLoc[0]).toFloat()
+                          val ry = (loc[1] - rootLoc[1]).toFloat()
+                          keyCoordCache[kv] = RectF(rx, ry, rx + kv.width, ry + kv.height)
+                      }
+
                       val boxes = alphaViews.map { (ch, view) ->
                           val loc = IntArray(2)
-                          val parentLoc = IntArray(2)
                           view.getLocationInWindow(loc)
-                          keysContainer.getLocationInWindow(parentLoc)
                           val left = (loc[0] - parentLoc[0]).toFloat()
                           val top = (loc[1] - parentLoc[1]).toFloat()
                           KeyHitBox(ch, RectF(left, top, left + view.width, top + view.height))
@@ -4745,22 +4841,21 @@ jobs:
                   }
               }
 
-              // ================= ZERO-LAYOUT KEY PREVIEW + SLIDE-TO-SELECT POPUP =================
+              // ================= ULTRA-FAST CACHED KEY PREVIEW + SLIDE POPUP =================
               private fun showKeyPreviewFast(anchor: View, label: String) {
-                  val anchorLoc = IntArray(2)
-                  val rootLoc = IntArray(2)
-                  anchor.getLocationInWindow(anchorLoc)
-                  rootFrame.getLocationInWindow(rootLoc)
+                  val rect = keyCoordCache[anchor]
+                  if (rect == null || rootFrame.width <= 0) return
 
                   keyPreviewBubble.text = label
-                  val centerX = (anchorLoc[0] - rootLoc[0]) + anchor.width / 2f
-                  val topY = (anchorLoc[1] - rootLoc[1]).toFloat()
+                  val centerX = rect.centerX()
                   val targetX = (centerX - dp(21)).coerceIn(dp(4).toFloat(), (rootFrame.width - dp(46)).coerceAtLeast(dp(4)).toFloat())
-                  val targetY = (topY - dp(50)).coerceAtLeast(dp(2).toFloat())
+                  val targetY = (rect.top - dp(48)).coerceAtLeast(dp(2).toFloat())
 
                   keyPreviewBubble.translationX = targetX
                   keyPreviewBubble.translationY = targetY
-                  keyPreviewBubble.visibility = View.VISIBLE
+                  if (keyPreviewBubble.visibility != View.VISIBLE) {
+                      keyPreviewBubble.visibility = View.VISIBLE
+                  }
               }
 
               private fun setupAlphaOrCharKeyTouch(
@@ -4789,6 +4884,7 @@ jobs:
                   view.setOnTouchListener { v, event ->
                       when (event.actionMasked) {
                           MotionEvent.ACTION_DOWN -> {
+                              dismissFloatingOverlays()
                               v.isPressed = true
                               didLongPress = false
                               if (showTapBubble) showKeyPreviewFast(v, labelView.text.toString())
@@ -4861,15 +4957,11 @@ jobs:
                   longPressPopup.visibility = View.VISIBLE
 
                   longPressPopup.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-                  val anchorLoc = IntArray(2)
-                  val rootLoc = IntArray(2)
-                  anchor.getLocationInWindow(anchorLoc)
-                  rootFrame.getLocationInWindow(rootLoc)
-
+                  val rect = keyCoordCache[anchor]
                   val popupW = longPressPopup.measuredWidth
                   val popupH = longPressPopup.measuredHeight
-                  val anchorCenterX = (anchorLoc[0] - rootLoc[0]) + anchor.width / 2f
-                  val anchorTopY = (anchorLoc[1] - rootLoc[1]).toFloat()
+                  val anchorCenterX = rect?.centerX() ?: (rootFrame.width / 2f)
+                  val anchorTopY = rect?.top ?: (rootFrame.height / 2f)
 
                   longPressPopup.translationX = (anchorCenterX - popupW / 2f).coerceIn(dp(6).toFloat(), (rootFrame.width - popupW - dp(6)).coerceAtLeast(dp(6)).toFloat())
                   longPressPopup.translationY = (anchorTopY - popupH - dp(6)).coerceAtLeast(dp(2).toFloat())
@@ -4911,6 +5003,7 @@ jobs:
                   spaceView.setOnTouchListener { v, event ->
                       when (event.actionMasked) {
                           MotionEvent.ACTION_DOWN -> {
+                              dismissFloatingOverlays()
                               downX = event.x
                               lastSlideX = event.x
                               isSliding = false
@@ -4961,6 +5054,7 @@ jobs:
                   backView.setOnTouchListener { v, event ->
                       when (event.actionMasked) {
                           MotionEvent.ACTION_DOWN -> {
+                              dismissFloatingOverlays()
                               v.isPressed = true
                               downX = event.x
                               lastSwipeX = event.x
@@ -4975,15 +5069,15 @@ jobs:
                                       val heldMs = System.currentTimeMillis() - backHoldStart
                                       if (heldMs >= 1200L && !isEmojiSearching && !isWriteTranslateMode && !isAiWriteToolbarOpen && editingClipIndex < 0) {
                                           deleteWordBeforeCursor()
-                                          backHandler.postDelayed(this, 90L)
+                                          backHandler.postDelayed(this, 85L)
                                       } else {
                                           deleteOneChar()
-                                          backHandler.postDelayed(this, 52L)
+                                          backHandler.postDelayed(this, 48L)
                                       }
                                   }
                               }
                               backRunnable = r
-                              backHandler.postDelayed(r, 360L)
+                              backHandler.postDelayed(r, 340L)
                               true
                           }
                           MotionEvent.ACTION_MOVE -> {
@@ -5219,30 +5313,38 @@ jobs:
               }
 
               private fun performKeyFeedback(view: View) {
-                  if (prefs().getBoolean("haptic_enabled", true)) {
+                  val hapticOn = prefs().getBoolean("haptic_enabled", true)
+                  val soundOn = prefs().getBoolean("sound_enabled", false)
+                  if (hapticOn) {
                       val strength = prefs().getString("vib_strength", "medium") ?: "medium"
                       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && cachedVibrator != null) {
                           val ms = when (strength) {
-                              "light" -> 8L
-                              "strong" -> 22L
-                              else -> 13L
+                              "light" -> 7L
+                              "strong" -> 20L
+                              else -> 12L
                           }
                           val amp = when (strength) {
                               "light" -> 50
-                              "strong" -> 185
+                              "strong" -> 180
                               else -> 110
                           }
-                          try {
-                              cachedVibrator?.vibrate(VibrationEffect.createOneShot(ms, amp))
-                          } catch (_: Exception) {
-                              view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                          feedbackExecutor.execute {
+                              try {
+                                  cachedVibrator?.vibrate(VibrationEffect.createOneShot(ms, amp))
+                              } catch (_: Exception) {
+                              }
                           }
                       } else {
                           view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
                       }
                   }
-                  if (prefs().getBoolean("sound_enabled", false)) {
-                      cachedAudioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK)
+                  if (soundOn) {
+                      feedbackExecutor.execute {
+                          try {
+                              cachedAudioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK)
+                          } catch (_: Exception) {
+                          }
+                      }
                   }
               }
 
