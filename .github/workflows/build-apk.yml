@@ -31,7 +31,7 @@ jobs:
                   mavenCentral()
               }
           }
-          rootProject.name = "UrduAIKeyboard"
+          rootProject.name = "KalamKeyboard"
           include(":app")
           EOF
 
@@ -63,8 +63,8 @@ jobs:
                   applicationId = "com.urduai.keyboard"
                   minSdk = 24
                   targetSdk = 35
-                  versionCode = 8
-                  versionName = "3.5"
+                  versionCode = 9
+                  versionName = "3.6"
               }
 
               buildTypes {
@@ -102,7 +102,7 @@ jobs:
                   android:allowBackup="false"
                   android:icon="@drawable/ic_launcher"
                   android:roundIcon="@drawable/ic_launcher"
-                  android:label="Urdu AI Keyboard"
+                  android:label="Kalam Keyboard"
                   android:networkSecurityConfig="@xml/network_security_config"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.Material3.Dark.NoActionBar">
@@ -119,7 +119,7 @@ jobs:
                   <service
                       android:name=".AiKeyboardService"
                       android:exported="true"
-                      android:label="Urdu AI Keyboard"
+                      android:label="Kalam Keyboard"
                       android:permission="android.permission.BIND_INPUT_METHOD">
                       <intent-filter>
                           <action android:name="android.view.InputMethod" />
@@ -154,7 +154,7 @@ jobs:
           <input-method xmlns:android="http://schemas.android.com/apk/res/android"
               android:settingsActivity="com.urduai.keyboard.MainActivity">
               <subtype
-                  android:label="English / Urdu (AI)"
+                  android:label="English / Urdu"
                   android:imeSubtypeLocale="en_US"
                   android:imeSubtypeMode="keyboard" />
           </input-method>
@@ -174,28 +174,25 @@ jobs:
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
+              <!-- Minimal Deep Slate Squircle -->
               <path
-                  android:fillColor="#FFFFFF"
+                  android:fillColor="#1C2029"
                   android:pathData="M24,6h60c9.94,0 18,8.06 18,18v60c0,9.94 -8.06,18 -18,18H24c-9.94,0 -18,-8.06 -18,-18V24C6,14.06 14.06,6 24,6z" />
+              <!-- Minimal Sculpted Keycap Outer Edge -->
               <path
-                  android:fillColor="#1A66FF"
-                  android:pathData="M6,48c0,-5.52 4.48,-10 10,-10h76c5.52,0 10,4.48 10,10v36c0,9.94 -8.06,18 -18,18H24c-9.94,0 -18,-8.06 -18,-18V48z" />
+                  android:fillColor="#2A303E"
+                  android:pathData="M30,22h48c5.52,0 10,4.48 10,10v44c0,5.52 -4.48,10 -10,10H30c-5.52,0 -10,-4.48 -10,-10V32C20,26.48 24.48,22 30,22z" />
+              <!-- Inner Keycap Face -->
               <path
-                  android:fillColor="#DCE8FF"
-                  android:pathData="M18,53h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H18c-1.66,0 -3,-1.34 -3,-3v-7C15,54.34 16.34,53 18,53zM35,53h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H35c-1.66,0 -3,-1.34 -3,-3v-7C32,54.34 33.34,53 35,53zM62,53h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H62c-1.66,0 -3,-1.34 -3,-3v-7C59,54.34 60.34,53 62,53zM79,53h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H79c-1.66,0 -3,-1.34 -3,-3v-7C76,54.34 77.34,53 79,53zM18,69h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H18c-1.66,0 -3,-1.34 -3,-3v-7C15,70.34 16.34,69 18,69zM35,69h11c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H35c-1.66,0 -3,-1.34 -3,-3v-7C32,70.34 33.34,69 35,69zM52,69h10c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H52c-1.66,0 -3,-1.34 -3,-3v-7C49,70.34 50.34,69 52,69zM68,69h10c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3H68c-1.66,0 -3,-1.34 -3,-3v-7C65,70.34 66.34,69 68,69zM83,69h8c1.66,0 3,1.34 3,3v7c0,1.66 -1.34,3 -3,3h-8c-1.66,0 -3,-1.34 -3,-3v-7C80,70.34 81.34,69 83,69zM32,86h44c2.21,0 4,1.79 4,4v2c0,2.21 -1.79,4 -4,4H32c-2.21,0 -4,-1.79 -4,-4v-2C28,87.79 29.79,86 32,86z" />
+                  android:fillColor="#343B4C"
+                  android:pathData="M32,26h44c3.87,0 7,3.13 7,7v36c0,3.87 -3.13,7 -7,7H32c-3.87,0 -7,-3.13 -7,-7V33C25,29.13 28.13,26 32,26z" />
+              <!-- Clean Geometric Kalam Nib / K-Mark -->
               <path
-                  android:fillColor="#0F172A"
-                  android:fillAlpha="0.18"
-                  android:pathData="M35,16h38c4.42,0 8,3.58 8,8v22c0,3.8 -2.6,7.1 -6.3,8L54,65L33.3,54C29.6,53.1 27,49.8 27,46V24C27,19.58 30.58,16 35,16z" />
+                  android:fillColor="#F5F5F5"
+                  android:pathData="M38,37h6v28h-6z" />
               <path
-                  android:fillColor="#FFFFFF"
-                  android:pathData="M35,13h38c4.42,0 8,3.58 8,8v22c0,3.8 -2.6,7.1 -6.3,8L54,62L33.3,51C29.6,50.1 27,46.8 27,43V21C27,16.58 30.58,13 35,13z" />
-              <path
-                  android:fillColor="#1A66FF"
-                  android:pathData="M54,20l3.2,9.8L67,33l-9.8,3.2L54,46l-3.2,-9.8L41,33l9.8,-3.2z" />
-              <path
-                  android:fillColor="#7C3AED"
-                  android:pathData="M67,20l1.4,3.6L72,25l-3.6,1.4L67,30l-1.4,-3.6L62,25l3.6,-1.4z" />
+                  android:fillColor="#A8C7FA"
+                  android:pathData="M48,51l14,-14h7L54.5,51.5L70,65h-7.5L48,51z" />
           </vector>
           EOF
 
@@ -205,6 +202,15 @@ jobs:
               <solid android:color="#353535" />
               <stroke android:width="1.2dp" android:color="#525B73" />
               <corners android:radius="28dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_popup_grid.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#2E3038" />
+              <stroke android:width="1dp" android:color="#444854" />
+              <corners android:radius="20dp" />
           </shape>
           EOF
 
@@ -524,7 +530,7 @@ jobs:
                           <TextView
                               android:layout_width="wrap_content"
                               android:layout_height="wrap_content"
-                              android:text="Urdu AI Keyboard"
+                              android:text="Kalam Keyboard"
                               android:textColor="#F5F5F5"
                               android:textSize="21sp"
                               android:textStyle="bold" />
@@ -551,7 +557,7 @@ jobs:
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:text="QUICK SETUP"
-                          android:textColor="#93C5FD"
+                          android:textColor="#A8C7FA"
                           android:textSize="11sp"
                           android:textStyle="bold" />
 
@@ -615,7 +621,7 @@ jobs:
                               android:layout_height="wrap_content"
                               android:layout_weight="1"
                               android:text="ENCRYPTED GEMINI AI SETTINGS"
-                              android:textColor="#93C5FD"
+                              android:textColor="#A8C7FA"
                               android:textSize="11sp"
                               android:textStyle="bold" />
 
@@ -624,7 +630,7 @@ jobs:
                               android:layout_width="wrap_content"
                               android:layout_height="wrap_content"
                               android:text="Get Free Key ↗"
-                              android:textColor="#60A5FA"
+                              android:textColor="#A8C7FA"
                               android:textSize="12sp"
                               android:textStyle="bold" />
                       </LinearLayout>
@@ -749,7 +755,7 @@ jobs:
                           android:layout_width="match_parent"
                           android:layout_height="44dp"
                           android:layout_marginTop="12dp"
-                          android:backgroundTint="#1A66FF"
+                          android:backgroundTint="#2563EB"
                           android:text="Save AI &amp; Keyboard Settings"
                           android:textColor="#FFFFFF"
                           android:textStyle="bold" />
@@ -767,7 +773,7 @@ jobs:
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:text="TYPING &amp; LAYOUT PREFERENCES"
-                          android:textColor="#93C5FD"
+                          android:textColor="#A8C7FA"
                           android:textSize="11sp"
                           android:textStyle="bold" />
 
@@ -969,7 +975,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/layout/keyboard_view.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+          <com.urduai.keyboard.KeyboardRootLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:id="@+id/rootFrame"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
@@ -987,7 +993,7 @@ jobs:
                   android:paddingTop="6dp"
                   android:paddingBottom="6dp">
 
-                  <!-- FLOATING VOICE / AI PILL (STRAIGHT TEXT, LARGER FONT, SMOOTH SCROLL) -->
+                  <!-- FLOATING VOICE / AI PILL -->
                   <LinearLayout
                       android:id="@+id/voiceBar"
                       android:layout_width="match_parent"
@@ -1248,7 +1254,7 @@ jobs:
                           android:background="@drawable/bg_special_rect"
                           android:gravity="center"
                           android:maxLines="1"
-                          android:textColor="#93C5FD"
+                          android:textColor="#A8C7FA"
                           android:textSize="13sp"
                           android:textStyle="bold" />
 
@@ -1733,15 +1739,7 @@ jobs:
 
               </LinearLayout>
 
-              <!-- TRANSPARENT CATCH-ALL OVERLAY BACKDROP FOR AUTO-DISMISSING DROPDOWNS -->
-              <View
-                  android:id="@+id/overlayDismissCatcher"
-                  android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:background="@android:color/transparent"
-                  android:visibility="gone" />
-
-              <!-- LANGUAGE DROPDOWN (ا ب ج / E / RU) -->
+              <!-- LANGUAGE DROPDOWN (SITS IN PLACE, NEVER STRETCHES WINDOW) -->
               <LinearLayout
                   android:id="@+id/langDropdown"
                   android:layout_width="154dp"
@@ -1749,7 +1747,7 @@ jobs:
                   android:layout_gravity="top|start"
                   android:layout_marginStart="8dp"
                   android:layout_marginTop="40dp"
-                  android:background="@drawable/bg_voice_bar"
+                  android:background="@drawable/bg_popup_grid"
                   android:elevation="14dp"
                   android:orientation="vertical"
                   android:padding="6dp"
@@ -1803,20 +1801,60 @@ jobs:
                   android:textStyle="bold"
                   android:visibility="gone" />
 
-              <!-- SLIDE-TO-SELECT LONG-PRESS POPUP -->
+              <!-- 2-ROW SLIDE-TO-SELECT PUNCTUATION / ALTERNATE POPUP -->
               <LinearLayout
                   android:id="@+id/longPressPopup"
                   android:layout_width="wrap_content"
-                  android:layout_height="44dp"
+                  android:layout_height="wrap_content"
                   android:layout_gravity="top|start"
-                  android:background="@drawable/bg_voice_bar"
-                  android:elevation="18dp"
-                  android:gravity="center"
-                  android:orientation="horizontal"
-                  android:paddingHorizontal="6dp"
+                  android:background="@drawable/bg_popup_grid"
+                  android:elevation="20dp"
+                  android:orientation="vertical"
+                  android:padding="8dp"
                   android:visibility="gone" />
 
-          </FrameLayout>
+          </com.urduai.keyboard.KeyboardRootLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/urduai/keyboard/KeyboardRootLayout.kt
+          package com.urduai.keyboard
+
+          import android.content.Context
+          import android.util.AttributeSet
+          import android.view.MotionEvent
+          import android.view.View
+          import android.widget.FrameLayout
+
+          class KeyboardRootLayout @JvmOverloads constructor(
+              context: Context,
+              attrs: AttributeSet? = null
+          ) : FrameLayout(context, attrs) {
+
+              var dropdownView: View? = null
+              var anchorView: View? = null
+              var onOutsideDropdownTap: (() -> Unit)? = null
+
+              override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+                  if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+                      val dd = dropdownView
+                      if (dd != null && dd.visibility == View.VISIBLE) {
+                          val inDropdown = isPointInside(dd, ev.rawX, ev.rawY)
+                          val inAnchor = anchorView?.let { isPointInside(it, ev.rawX, ev.rawY) } ?: false
+                          if (!inDropdown && !inAnchor) {
+                              onOutsideDropdownTap?.invoke()
+                          }
+                      }
+                  }
+                  return false
+              }
+
+              private fun isPointInside(v: View, rawX: Float, rawY: Float): Boolean {
+                  val loc = IntArray(2)
+                  v.getLocationOnScreen(loc)
+                  return rawX >= loc[0] && rawX <= loc[0] + v.width &&
+                      rawY >= loc[1] && rawY <= loc[1] + v.height
+              }
+          }
           EOF
 
           cat << 'EOF' > app/src/main/java/com/urduai/keyboard/SecurePrefs.kt
@@ -2380,7 +2418,7 @@ jobs:
               private var startedOnAlpha = false
 
               private val trailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                  color = Color.parseColor("#60A5FA")
+                  color = Color.parseColor("#A8C7FA")
                   style = Paint.Style.STROKE
                   strokeWidth = 9f
                   strokeCap = Paint.Cap.ROUND
@@ -2790,7 +2828,7 @@ jobs:
 
           class AiKeyboardService : InputMethodService() {
 
-              private lateinit var rootFrame: FrameLayout
+              private lateinit var rootFrame: KeyboardRootLayout
               private lateinit var rootView: View
               private lateinit var voiceBar: LinearLayout
               private lateinit var voiceMicRing: FrameLayout
@@ -2816,7 +2854,6 @@ jobs:
               private lateinit var tvSug2: TextView
               private lateinit var tvSug3: TextView
 
-              private lateinit var overlayDismissCatcher: View
               private lateinit var langDropdown: LinearLayout
               private lateinit var optUrduDefault: TextView
               private lateinit var optEnglish: TextView
@@ -2871,8 +2908,8 @@ jobs:
               private var editingClipIndex = -1
               private var clipEditBuffer = StringBuilder()
               private var lastAppPackage = ""
+              private var ignoreNextSelectionDismiss = false
 
-              // Fast caches for zero-lag typing
               private val alphaLabelRefs = mutableListOf<Pair<String, TextView>>()
               private val keyCoordCache = HashMap<View, RectF>()
               private var shiftIconView: ImageView? = null
@@ -2923,17 +2960,22 @@ jobs:
                   "y" to "6", "u" to "7", "i" to "8", "o" to "9", "p" to "0"
               )
 
-              private val alternateChars = mapOf(
-                  "q" to listOf("1"), "w" to listOf("2"), "e" to listOf("3", "é", "è"),
-                  "r" to listOf("4"), "t" to listOf("5"), "y" to listOf("6"),
-                  "u" to listOf("7", "ú", "ü"), "i" to listOf("8", "í", "ï"), "o" to listOf("9", "ó", "ö"),
-                  "p" to listOf("0"),
-                  "a" to listOf("@", "á", "à", "ä"), "s" to listOf("#", "ß", "$"),
-                  "d" to listOf("$", "°"), "f" to listOf("_"), "g" to listOf("&"),
-                  "h" to listOf("-"), "j" to listOf("+"), "k" to listOf("(", "["), "l" to listOf(")", "]"),
-                  "z" to listOf("*"), "x" to listOf("\""), "c" to listOf("'", "ç"),
-                  "v" to listOf(":"), "b" to listOf(";"), "n" to listOf("!", "ñ"), "m" to listOf("?"),
-                  "." to listOf(":", ",", "?", "!", ";", "-", "\"", "'", "/")
+              private val periodRows = listOf(
+                  listOf("&", "%", "+", "\"", "-", ":", "'", "@"),
+                  listOf(";", "/", "(", ")", "#", "!", ",", "?")
+              )
+
+              private val alternateCharRows = mapOf(
+                  "q" to listOf(listOf("1")), "w" to listOf(listOf("2")), "e" to listOf(listOf("3", "é", "è")),
+                  "r" to listOf(listOf("4")), "t" to listOf(listOf("5")), "y" to listOf(listOf("6")),
+                  "u" to listOf(listOf("7", "ú", "ü")), "i" to listOf(listOf("8", "í", "ï")), "o" to listOf(listOf("9", "ó", "ö")),
+                  "p" to listOf(listOf("0")),
+                  "a" to listOf(listOf("@", "á", "à", "ä")), "s" to listOf(listOf("#", "ß", "$")),
+                  "d" to listOf(listOf("$", "°")), "f" to listOf(listOf("_")), "g" to listOf(listOf("&")),
+                  "h" to listOf(listOf("-")), "j" to listOf(listOf("+")), "k" to listOf(listOf("(", "[")), "l" to listOf(listOf(")", "]")),
+                  "z" to listOf(listOf("*")), "x" to listOf(listOf("\"")), "c" to listOf(listOf("'", "ç")),
+                  "v" to listOf(listOf(":")), "b" to listOf(listOf(";")), "n" to listOf(listOf("!", "ñ")), "m" to listOf(listOf("?")),
+                  "." to periodRows
               )
 
               private val stickers = listOf(
@@ -3038,7 +3080,6 @@ jobs:
                   tvSug2 = rootView.findViewById(R.id.tvSug2)
                   tvSug3 = rootView.findViewById(R.id.tvSug3)
 
-                  overlayDismissCatcher = rootView.findViewById(R.id.overlayDismissCatcher)
                   langDropdown = rootView.findViewById(R.id.langDropdown)
                   optUrduDefault = rootView.findViewById(R.id.optUrduDefault)
                   optEnglish = rootView.findViewById(R.id.optEnglish)
@@ -3070,6 +3111,12 @@ jobs:
                   emojiGridContainer = rootView.findViewById(R.id.emojiGridContainer)
                   keysContainer = rootView.findViewById(R.id.keysContainer)
 
+                  rootFrame.dropdownView = langDropdown
+                  rootFrame.anchorView = btnLangSelector
+                  rootFrame.onOutsideDropdownTap = {
+                      dismissFloatingOverlays()
+                  }
+
                   keysContainer.onGlideStart = {
                       keyPreviewBubble.visibility = View.GONE
                       dismissFloatingOverlays()
@@ -3091,6 +3138,21 @@ jobs:
                       captureSystemClipboard()
                       if (isClipboardOpen) renderClipboardList()
                   }, 120)
+              }
+
+              override fun onUpdateSelection(
+                  oldSelStart: Int, oldSelEnd: Int,
+                  newSelStart: Int, newSelEnd: Int,
+                  candidatesStart: Int, candidatesEnd: Int
+              ) {
+                  super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+                  if (ignoreNextSelectionDismiss) {
+                      ignoreNextSelectionDismiss = false
+                      return
+                  }
+                  if (langDropdown.visibility == View.VISIBLE) {
+                      dismissFloatingOverlays()
+                  }
               }
 
               override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -3150,23 +3212,14 @@ jobs:
                   if (langDropdown.visibility != View.GONE) {
                       langDropdown.visibility = View.GONE
                   }
-                  if (overlayDismissCatcher.visibility != View.GONE) {
-                      overlayDismissCatcher.visibility = View.GONE
-                  }
                   if (longPressPopup.visibility != View.GONE) {
                       longPressPopup.visibility = View.GONE
                   }
               }
 
               private fun toggleLangDropdown() {
-                  val show = langDropdown.visibility != View.VISIBLE
-                  if (show) {
-                      longPressPopup.visibility = View.GONE
-                      langDropdown.visibility = View.VISIBLE
-                      overlayDismissCatcher.visibility = View.VISIBLE
-                  } else {
-                      dismissFloatingOverlays()
-                  }
+                  longPressPopup.visibility = View.GONE
+                  langDropdown.visibility = if (langDropdown.visibility == View.VISIBLE) View.GONE else View.VISIBLE
               }
 
               private fun applyTheme() {
@@ -3206,11 +3259,6 @@ jobs:
               }
 
               private fun setupControls() {
-                  overlayDismissCatcher.setOnTouchListener { _, _ ->
-                      dismissFloatingOverlays()
-                      true
-                  }
-
                   btnLangSelector.setOnClickListener {
                       toggleLangDropdown()
                   }
@@ -3442,12 +3490,12 @@ jobs:
                   optEnglish.text = if (lang == "english") "✓ E  English" else "   E  English"
                   optRomanUrdu.text = if (lang == "roman_urdu") "✓ RU  Roman Urdu" else "   RU  Roman Urdu"
 
-                  optUrduDefault.setTextColor(if (lang == "urdu_default") Color.parseColor("#93C5FD") else Color.parseColor("#F5F5F5"))
-                  optEnglish.setTextColor(if (lang == "english") Color.parseColor("#93C5FD") else Color.parseColor("#F5F5F5"))
-                  optRomanUrdu.setTextColor(if (lang == "roman_urdu") Color.parseColor("#93C5FD") else Color.parseColor("#F5F5F5"))
+                  optUrduDefault.setTextColor(if (lang == "urdu_default") Color.parseColor("#A8C7FA") else Color.parseColor("#F5F5F5"))
+                  optEnglish.setTextColor(if (lang == "english") Color.parseColor("#A8C7FA") else Color.parseColor("#F5F5F5"))
+                  optRomanUrdu.setTextColor(if (lang == "roman_urdu") Color.parseColor("#A8C7FA") else Color.parseColor("#F5F5F5"))
               }
 
-              // ================= BIGGER VISIBLE BLINKING CURSOR & FAST NON-ITALIC TEXT =================
+              // ================= BIGGER VISIBLE BLINKING CURSOR =================
               private fun startCursorBlink() {
                   stopCursorBlink()
                   cursorVisible = true
@@ -3465,7 +3513,7 @@ jobs:
                       val txt = clipEditBuffer.toString()
                       val span = SpannableString("$txt$cursorChar")
                       if (cursorVisible) {
-                          span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                          span.setSpan(ForegroundColorSpan(Color.parseColor("#A8C7FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           span.setSpan(RelativeSizeSpan(1.22f), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           span.setSpan(StyleSpan(Typeface.BOLD), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                       }
@@ -3478,7 +3526,7 @@ jobs:
                           val hint = if (isAiWriteToolbarOpen) "Type or tap mic to AI-write..." else "Type Roman Urdu, tap Go..."
                           val span = SpannableString("$cursorChar$hint")
                           if (cursorVisible) {
-                              span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(ForegroundColorSpan(Color.parseColor("#A8C7FA")), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                               span.setSpan(RelativeSizeSpan(1.25f), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                               span.setSpan(StyleSpan(Typeface.BOLD), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
@@ -3487,7 +3535,7 @@ jobs:
                       } else {
                           val span = SpannableString("$txt$cursorChar")
                           if (cursorVisible) {
-                              span.setSpan(ForegroundColorSpan(Color.parseColor("#60A5FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                              span.setSpan(ForegroundColorSpan(Color.parseColor("#A8C7FA")), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                               span.setSpan(RelativeSizeSpan(1.25f), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                               span.setSpan(StyleSpan(Typeface.BOLD), txt.length, txt.length + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                           }
@@ -3788,6 +3836,7 @@ jobs:
                               if (refined.isNotEmpty()) {
                                   val activeIc = currentInputConnection
                                   if (activeIc != null) {
+                                      ignoreNextSelectionDismiss = true
                                       activeIc.beginBatchEdit()
                                       activeIc.finishComposingText()
                                       if (!hasSelection) {
@@ -3824,6 +3873,7 @@ jobs:
                           val ic = currentInputConnection
                           if (ic != null) {
                               val insertion = "$textToInsert "
+                              ignoreNextSelectionDismiss = true
                               ic.beginBatchEdit()
                               ic.finishComposingText()
                               ic.commitText(insertion, 1)
@@ -3934,6 +3984,7 @@ jobs:
                       return
                   }
                   val action = undoStack.removeLast()
+                  ignoreNextSelectionDismiss = true
                   ic.beginBatchEdit()
                   if (action.inserted.isNotEmpty()) ic.deleteSurroundingText(action.inserted.length, 0)
                   if (action.deleted.isNotEmpty()) ic.commitText(action.deleted, 1)
@@ -3945,6 +3996,7 @@ jobs:
                   val ic = currentInputConnection ?: return
                   if (redoStack.isEmpty()) return
                   val action = redoStack.removeLast()
+                  ignoreNextSelectionDismiss = true
                   ic.beginBatchEdit()
                   if (action.deleted.isNotEmpty()) ic.deleteSurroundingText(action.deleted.length, 0)
                   if (action.inserted.isNotEmpty()) ic.commitText(action.inserted, 1)
@@ -3952,7 +4004,7 @@ jobs:
                   undoStack.addLast(action)
               }
 
-              // ================= CRASH-PROOF 2-COLUMN CLIPBOARD =================
+              // ================= 2-COLUMN CLIPBOARD =================
               private fun captureSystemClipboard() {
                   if (isPasswordField || isCapturingClip || !prefs().getBoolean("clip_capture_enabled", true)) return
                   isCapturingClip = true
@@ -4093,7 +4145,7 @@ jobs:
                                   )
                               )
                               if (isSelected) {
-                                  setStroke(dp(1.5f).coerceAtLeast(1), Color.parseColor("#93C5FD"))
+                                  setStroke(dp(1.5f).coerceAtLeast(1), Color.parseColor("#A8C7FA"))
                               }
                               cornerRadius = dp(12).toFloat()
                           }
@@ -4120,7 +4172,7 @@ jobs:
                           if (item.pinned) {
                               val pinTag = TextView(this).apply {
                                   text = "PINNED"
-                                  setTextColor(Color.parseColor("#93C5FD"))
+                                  setTextColor(Color.parseColor("#A8C7FA"))
                                   setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f)
                                   setTypeface(null, Typeface.BOLD)
                               }
@@ -4143,6 +4195,7 @@ jobs:
                               selectedClipIndex = -1
                               renderClipboardList()
                           } else {
+                              ignoreNextSelectionDismiss = true
                               currentInputConnection?.commitText(item.text, 1)
                               recordEdit("", item.text)
                               selectedClipIndex = -1
@@ -4165,6 +4218,7 @@ jobs:
                   val items = loadClipboardItems()
                   if (selectedClipIndex in items.indices) {
                       val txt = items[selectedClipIndex].text
+                      ignoreNextSelectionDismiss = true
                       currentInputConnection?.commitText(txt, 1)
                       recordEdit("", txt)
                       selectedClipIndex = -1
@@ -4265,7 +4319,7 @@ jobs:
                           gravity = Gravity.CENTER
                           setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
                           setTypeface(null, Typeface.BOLD)
-                          setTextColor(Color.parseColor(if (idx == activeEmojiCategory) "#93C5FD" else "#BDBDBD"))
+                          setTextColor(Color.parseColor(if (idx == activeEmojiCategory) "#A8C7FA" else "#BDBDBD"))
                           layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                           setOnClickListener {
                               dismissFloatingOverlays()
@@ -4324,6 +4378,7 @@ jobs:
                               tv.setOnClickListener {
                                   dismissFloatingOverlays()
                                   performKeyFeedback(it)
+                                  ignoreNextSelectionDismiss = true
                                   currentInputConnection?.commitText(em, 1)
                                   recordEdit("", em)
                                   saveEmojiUsage(em)
@@ -4380,6 +4435,7 @@ jobs:
 
                   if (!supportsPng) {
                       val fallback = "${st.emoji} ${st.label}"
+                      ignoreNextSelectionDismiss = true
                       ic.commitText(fallback, 1)
                       recordEdit("", fallback)
                       return
@@ -4513,6 +4569,7 @@ jobs:
                       word.replaceFirstChar { it.uppercase() }
                   } else word
                   val inserted = "$finalWord "
+                  ignoreNextSelectionDismiss = true
                   ic.beginBatchEdit()
                   ic.commitText(inserted, 1)
                   ic.endBatchEdit()
@@ -4532,6 +4589,7 @@ jobs:
                   val ic = currentInputConnection ?: return
                   val finalWord = if (isShift || isCapsLock) best.replaceFirstChar { it.uppercase() } else best
                   val inserted = "$finalWord "
+                  ignoreNextSelectionDismiss = true
                   ic.beginBatchEdit()
                   ic.commitText(inserted, 1)
                   ic.endBatchEdit()
@@ -4561,14 +4619,14 @@ jobs:
                   }
                   shiftIconView?.setColorFilter(
                       when {
-                          isCapsLock -> Color.parseColor("#93C5FD")
+                          isCapsLock -> Color.parseColor("#A8C7FA")
                           isShift -> Color.parseColor("#60A5FA")
                           else -> Color.parseColor("#F5F5F5")
                       }
                   )
               }
 
-              // ================= WIDER KEYBOARD PROPORTIONS MATCHING SCREENSHOT =================
+              // ================= EXACT KEYBOARD LAYOUT & PIXEL SPACING =================
               private val numberRow = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")
 
               private val enAlphaRows = listOf(
@@ -4652,20 +4710,23 @@ jobs:
 
                   rows.forEachIndexed { rowIndex, rowKeys ->
                       val isAlphaRow2 = (!showNumRow && rowIndex == 1 || showNumRow && rowIndex == 2) && symbolsPage == 0
+                      val isBottomRow = rowIndex == rows.lastIndex
+
                       val rowLayout = LinearLayout(this).apply {
                           orientation = LinearLayout.HORIZONTAL
                           layoutParams = LinearLayout.LayoutParams(
                               LinearLayout.LayoutParams.MATCH_PARENT,
                               if (showNumRow && rowIndex == 0) dp(32) else keyHeight
                           ).apply {
-                              topMargin = dp(4.5f)
+                              // Exact 20 px vertical spacing between rows
+                              topMargin = if (rowIndex == 0) dp(4) else 20
                           }
                           if (isAlphaRow2) {
                               setPadding(dp(12), 0, dp(12), 0)
                           }
                       }
 
-                      rowKeys.forEach { keyVal ->
+                      rowKeys.forEachIndexed { colIndex, keyVal ->
                           val weight = when (keyVal) {
                               "SHIFT", "BACK", "SYM1", "SYM2", "ABC" -> 1.42f
                               "EMOJI" -> 1.0f
@@ -4677,8 +4738,14 @@ jobs:
 
                           val keyFrame = FrameLayout(this).apply {
                               layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, weight).apply {
-                                  marginStart = dp(1.6f)
-                                  marginEnd = dp(1.6f)
+                                  if (isBottomRow) {
+                                      // Exact 10 px horizontal gap between ?123 -> , -> Emoji -> Spacebar -> . -> Enter
+                                      marginStart = 0
+                                      marginEnd = if (colIndex < rowKeys.lastIndex) 10 else 0
+                                  } else {
+                                      marginStart = dp(1.6f)
+                                      marginEnd = dp(1.6f)
+                                  }
                               }
                           }
                           allKeyFrames.add(keyFrame)
@@ -4735,7 +4802,7 @@ jobs:
                                   shiftIconView = icon
                                   icon.setColorFilter(
                                       when {
-                                          isCapsLock -> Color.parseColor("#93C5FD")
+                                          isCapsLock -> Color.parseColor("#A8C7FA")
                                           isShift -> Color.parseColor("#60A5FA")
                                           else -> Color.parseColor("#F5F5F5")
                                       }
@@ -4815,7 +4882,6 @@ jobs:
                       keysContainer.addView(rowLayout)
                   }
 
-                  // Pre-cache all key coordinates once for zero-lag typing & glide
                   keysContainer.post {
                       val parentLoc = IntArray(2)
                       val rootLoc = IntArray(2)
@@ -4841,7 +4907,7 @@ jobs:
                   }
               }
 
-              // ================= ULTRA-FAST CACHED KEY PREVIEW + SLIDE POPUP =================
+              // ================= KEY PREVIEW + 2-ROW SLIDE POPUP (AUTO-DISMISS) =================
               private fun showKeyPreviewFast(anchor: View, label: String) {
                   val rect = keyCoordCache[anchor]
                   if (rect == null || rootFrame.width <= 0) return
@@ -4865,19 +4931,23 @@ jobs:
                   showTapBubble: Boolean,
                   longPressMs: Long
               ) {
-                  val alts = if (!isUrduInput && symbolsPage == 0) alternateChars[keyVal] else null
+                  val altGrid = if (!isUrduInput && symbolsPage == 0) alternateCharRows[keyVal] else null
+                  val flatAlts = altGrid?.flatten() ?: emptyList()
                   val lpHandler = Handler(Looper.getMainLooper())
                   var didLongPress = false
                   var selectedAltIndex = 0
                   var altViews = listOf<TextView>()
+                  val rowCount = altGrid?.size ?: 1
+                  val colCount = altGrid?.firstOrNull()?.size ?: 1
 
                   val lpRunnable = Runnable {
-                      if (alts != null) {
+                      if (altGrid != null && flatAlts.isNotEmpty()) {
                           didLongPress = true
                           keyPreviewBubble.visibility = View.GONE
-                          selectedAltIndex = 0
+                          // Default to ',' on '.' popup (row 2 col 7 -> index 14), else 0
+                          selectedAltIndex = if (keyVal == "." && flatAlts.size > 14) 14 else 0
                           performKeyFeedback(view)
-                          altViews = showSlideLongPressPopup(view, alts, selectedAltIndex)
+                          altViews = showTwoRowSlidePopup(view, altGrid, selectedAltIndex)
                       }
                   }
 
@@ -4888,19 +4958,25 @@ jobs:
                               v.isPressed = true
                               didLongPress = false
                               if (showTapBubble) showKeyPreviewFast(v, labelView.text.toString())
-                              if (alts != null) lpHandler.postDelayed(lpRunnable, longPressMs)
+                              if (altGrid != null) lpHandler.postDelayed(lpRunnable, longPressMs)
                               true
                           }
                           MotionEvent.ACTION_MOVE -> {
-                              if (didLongPress && alts != null && altViews.isNotEmpty()) {
+                              if (didLongPress && altViews.isNotEmpty()) {
                                   val popupLoc = IntArray(2)
                                   longPressPopup.getLocationOnScreen(popupLoc)
-                                  val relX = event.rawX - popupLoc[0]
+                                  val relX = (event.rawX - popupLoc[0]).coerceIn(0f, longPressPopup.width.toFloat())
+                                  val relY = (event.rawY - popupLoc[1]).coerceIn(0f, longPressPopup.height.toFloat())
                                   val totalW = longPressPopup.width.coerceAtLeast(1)
-                                  val idx = ((relX / totalW) * altViews.size).toInt().coerceIn(0, altViews.size - 1)
+                                  val totalH = longPressPopup.height.coerceAtLeast(1)
+
+                                  val c = ((relX / totalW) * colCount).toInt().coerceIn(0, colCount - 1)
+                                  val r = ((relY / totalH) * rowCount).toInt().coerceIn(0, rowCount - 1)
+                                  val idx = (r * colCount + c).coerceIn(0, altViews.size - 1)
+
                                   if (idx != selectedAltIndex) {
                                       selectedAltIndex = idx
-                                      highlightAltItem(altViews, selectedAltIndex)
+                                      highlightAltCircle(altViews, selectedAltIndex)
                                       v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                                   }
                               }
@@ -4910,8 +4986,8 @@ jobs:
                               v.isPressed = false
                               keyPreviewBubble.visibility = View.GONE
                               lpHandler.removeCallbacks(lpRunnable)
-                              if (didLongPress && alts != null) {
-                                  val chosen = alts.getOrElse(selectedAltIndex) { alts.first() }
+                              if (didLongPress && flatAlts.isNotEmpty()) {
+                                  val chosen = flatAlts.getOrElse(selectedAltIndex) { flatAlts.first() }
                                   longPressPopup.visibility = View.GONE
                                   commitCharacter(chosen)
                                   didLongPress = false
@@ -4935,25 +5011,37 @@ jobs:
                   }
               }
 
-              private fun showSlideLongPressPopup(anchor: View, alts: List<String>, selectedIdx: Int): List<TextView> {
+              private fun showTwoRowSlidePopup(
+                  anchor: View,
+                  grid: List<List<String>>,
+                  selectedIdx: Int
+              ): List<TextView> {
                   longPressPopup.removeAllViews()
                   val created = mutableListOf<TextView>()
-                  alts.forEach { ch ->
-                      val tv = TextView(this).apply {
-                          text = ch
+
+                  grid.forEach { rowItems ->
+                      val rowLayout = LinearLayout(this).apply {
+                          orientation = LinearLayout.HORIZONTAL
                           gravity = Gravity.CENTER
-                          setTextColor(Color.parseColor("#F5F5F5"))
-                          setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-                          setTypeface(null, Typeface.BOLD)
-                          layoutParams = LinearLayout.LayoutParams(dp(34), dp(34)).apply {
-                              marginStart = dp(2)
-                              marginEnd = dp(2)
-                          }
                       }
-                      created.add(tv)
-                      longPressPopup.addView(tv)
+                      rowItems.forEach { ch ->
+                          val tv = TextView(this).apply {
+                              text = ch
+                              gravity = Gravity.CENTER
+                              setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f)
+                              setTypeface(Typeface.create("sans-serif", Typeface.NORMAL))
+                              layoutParams = LinearLayout.LayoutParams(dp(34), dp(36)).apply {
+                                  marginStart = dp(1)
+                                  marginEnd = dp(1)
+                              }
+                          }
+                          created.add(tv)
+                          rowLayout.addView(tv)
+                      }
+                      longPressPopup.addView(rowLayout)
                   }
-                  highlightAltItem(created, selectedIdx)
+
+                  highlightAltCircle(created, selectedIdx)
                   longPressPopup.visibility = View.VISIBLE
 
                   longPressPopup.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
@@ -4963,20 +5051,24 @@ jobs:
                   val anchorCenterX = rect?.centerX() ?: (rootFrame.width / 2f)
                   val anchorTopY = rect?.top ?: (rootFrame.height / 2f)
 
-                  longPressPopup.translationX = (anchorCenterX - popupW / 2f).coerceIn(dp(6).toFloat(), (rootFrame.width - popupW - dp(6)).coerceAtLeast(dp(6)).toFloat())
-                  longPressPopup.translationY = (anchorTopY - popupH - dp(6)).coerceAtLeast(dp(2).toFloat())
+                  val maxX = (rootFrame.width - popupW - dp(8)).coerceAtLeast(dp(8)).toFloat()
+                  val maxY = (rootFrame.height - popupH - dp(8)).coerceAtLeast(dp(4)).toFloat()
+                  longPressPopup.translationX = (anchorCenterX - popupW / 2f).coerceIn(dp(8).toFloat(), maxX)
+                  longPressPopup.translationY = (anchorTopY - popupH - dp(8)).coerceIn(dp(4).toFloat(), maxY)
                   return created
               }
 
-              private fun highlightAltItem(views: List<TextView>, activeIdx: Int) {
+              private fun highlightAltCircle(views: List<TextView>, activeIdx: Int) {
                   views.forEachIndexed { idx, tv ->
                       if (idx == activeIdx) {
                           tv.background = GradientDrawable().apply {
-                              setColor(Color.parseColor("#414B68"))
-                              cornerRadius = dp(10).toFloat()
+                              shape = GradientDrawable.OVAL
+                              setColor(Color.parseColor("#A8C7FA"))
                           }
+                          tv.setTextColor(Color.parseColor("#111827"))
                       } else {
                           tv.background = null
+                          tv.setTextColor(Color.parseColor("#F5F5F5"))
                       }
                   }
               }
@@ -5125,6 +5217,7 @@ jobs:
                       return
                   }
                   val ic = currentInputConnection ?: return
+                  ignoreNextSelectionDismiss = true
                   val selected = ic.getSelectedText(0)
                   if (TextUtils.isEmpty(selected)) {
                       val deletedChar = ic.getTextBeforeCursor(1, 0)?.toString() ?: ""
@@ -5151,6 +5244,7 @@ jobs:
                   val deleteCount = (before.length - 1) - idx
                   if (deleteCount > 0) {
                       val deleted = before.takeLast(deleteCount)
+                      ignoreNextSelectionDismiss = true
                       ic.deleteSurroundingText(deleteCount, 0)
                       recordEdit(deleted, "")
                   }
@@ -5181,6 +5275,7 @@ jobs:
                   if (doubleSpaceEnabled && currentWord.isEmpty() && now - lastSpaceTapTime < 350L) {
                       val before = ic.getTextBeforeCursor(2, 0)?.toString() ?: ""
                       if (before.endsWith(" ") && !before.endsWith(". ")) {
+                          ignoreNextSelectionDismiss = true
                           ic.beginBatchEdit()
                           ic.deleteSurroundingText(1, 0)
                           ic.commitText(". ", 1)
@@ -5199,6 +5294,7 @@ jobs:
                   if (suggestionsOn && !isPasswordField && currentWord.isNotEmpty()) {
                       val correction = DictionaryManager.getCorrectionOrShortcut(prefs(), completedWord)
                       if (correction != null) {
+                          ignoreNextSelectionDismiss = true
                           ic.beginBatchEdit()
                           ic.deleteSurroundingText(completedWord.length, 0)
                           ic.commitText("$correction ", 1)
@@ -5214,6 +5310,7 @@ jobs:
                       }
                   }
 
+                  ignoreNextSelectionDismiss = true
                   ic.commitText(" ", 1)
                   recordEdit("", " ")
                   currentWord.clear()
@@ -5259,6 +5356,7 @@ jobs:
                           currentWord.clear()
                           hideSuggestions()
                           val ic = currentInputConnection ?: return
+                          ignoreNextSelectionDismiss = true
                           val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
                               ?: EditorInfo.IME_ACTION_NONE
                           if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
@@ -5296,6 +5394,7 @@ jobs:
                       return
                   }
                   val ic = currentInputConnection ?: return
+                  ignoreNextSelectionDismiss = true
                   ic.commitText(out, 1)
                   recordEdit("", out)
 
@@ -5386,18 +5485,4 @@ jobs:
           java-version: 17
 
       - name: Accept Android SDK licenses
-        run: yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.10.2'
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: urdu-ai-keyboard-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+        run: yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdk
